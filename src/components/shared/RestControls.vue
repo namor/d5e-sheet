@@ -113,7 +113,7 @@ function useResource(key: string, name: string) {
     return
   }
   if (result.healed != null) {
-    notice.value = t('rest.secondWindHealed', { hp: result.healed })
+    notice.value = t('rest.healed', { hp: result.healed })
     return
   }
   if (result.recoveredLevels != null) {

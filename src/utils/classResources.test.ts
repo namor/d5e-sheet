@@ -97,6 +97,53 @@ describe('privilegi di classe 2014', () => {
     expect(c.featureUsesSpent).toEqual({})
   })
 
+  it('il Dragonide 2014 ha il soffio 1/riposo breve; il Mezzorco ha Resistenza implacabile 1/lungo', () => {
+    const breath = sheet({ race: 'dragonborn', className: 'fighter', level: 1 })
+    expect(named('breath-weapon', breath)?.max).toBe(1)
+    expect(named('breath-weapon', breath)?.recharge).toBe('short')
+    expect(named('breath-weapon', sheet({ variant: 'dnd2024', race: 'dragonborn', level: 1 }))?.recharge).toBe('long')
+    expect(named('relentless-endurance', sheet({ race: 'half-orc', level: 1 }))?.max).toBe(1)
+    expect(named('relentless-endurance', sheet({ race: 'half-orc', level: 1 }))?.key).toBe('half-orc:relentless-endurance')
+    expect(named('relentless-endurance', sheet({ variant: 'dnd2024', race: 'orc', level: 1 }))?.key).toBe('orc:relentless-endurance')
+    expect(named('relentless-endurance', sheet({ race: 'human', level: 1 }))).toBeUndefined()
+    expect(named('stonecunning', sheet({ race: 'dwarf', subrace: 'hill-dwarf', level: 1 }))).toBeUndefined()
+  })
+
+  it('Integrità del corpo del monaco Open Hand cura 3 × livello e si ricarica col lungo', () => {
+    const key = resourceKey('monk', 'wholeness-of-body')
+    const c = sheet({
+      className: 'monk', subclass: 'open-hand', level: 6, currentHp: 10, maxHp: 40,
+    })
+    expect(named('wholeness-of-body', c)?.max).toBe(1)
+    expect(expendResource(c, key)).toEqual({ ok: true, healed: 18 })
+    expect(c.currentHp).toBe(28)
+    expect(named('wholeness-of-body', sheet({ className: 'monk', subclass: 'open-hand', level: 5 }))).toBeUndefined()
+  })
+
+  it('i privilegi SRD a tetto di usi seguono sottoclasse e ricarica', () => {
+    expect(named('dark-ones-own-luck', sheet({
+      className: 'warlock', subclass: 'fiend', level: 6,
+    }))?.recharge).toBe('short')
+    expect(named('hurl-through-hell', sheet({
+      className: 'warlock', subclass: 'fiend', level: 14,
+    }))?.max).toBe(1)
+    expect(named('holy-nimbus', sheet({
+      className: 'paladin', subclass: 'devotion', level: 20,
+    }))?.max).toBe(1)
+    expect(named('draconic-presence', sheet({
+      className: 'sorcerer', subclass: 'draconic', level: 18,
+    }))?.max).toBe(1)
+    expect(named('signature-spells', sheet({
+      className: 'wizard', subclass: 'evocation', level: 20,
+    }))?.max).toBe(2)
+    expect(named('signature-spells', sheet({
+      className: 'wizard', subclass: 'evocation', level: 20,
+    }))?.recharge).toBe('short')
+    expect(named('dark-ones-own-luck', sheet({
+      className: 'warlock', subclass: 'fiend', level: 5,
+    }))).toBeUndefined()
+  })
+
   it('il livello di classe sul multiclasse è quello della classe, non il totale', () => {
     const c = sheet({
       className: 'fighter',

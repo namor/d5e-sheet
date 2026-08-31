@@ -54,6 +54,7 @@ export const rowanAshwood: CharacterData = {
     'Druid Circle: Circle of the Land',
     'Bonus Cantrip',
     'Natural Recovery',
+    'Circle Spells',
   ],
   backstory: 'Rowan once lived as a simple woodcutter in a farming village on the edge of the Thornweald, until the night a dying treant collapsed at the edge of his field and whispered the secret language of the forest into his ear. Overwhelmed by the sudden flood of primal awareness, he abandoned his home and retreated deep into the wilderness to study the druidic arts under the guidance of the ancient spirits that dwell in root and stone. For seven years he lived alone, eating only what the land offered and learning to shape-shift into the creatures he shared the forest with. He emerged changed, quiet and watchful, dedicated to maintaining the delicate balance between civilization and the wild.',
   age: '34',

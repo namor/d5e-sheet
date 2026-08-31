@@ -40,6 +40,7 @@ export type ResourceCharacter = Pick<
 
 export type ResourceEffect =
   | 'second-wind'
+  | 'wholeness-of-body'
   | 'arcane-recovery'
   | 'natural-recovery'
   | 'eldritch-master'
@@ -119,6 +120,14 @@ const RACIAL: readonly RacialResourceDef[] = [
   },
   {
     id: 'breath-weapon', raceId: 'dragonborn', name: 'Breath Weapon',
+    edition: 'dnd5e', recharge: 'short', max: () => 1,
+  },
+  {
+    id: 'relentless-endurance', raceId: 'half-orc', name: 'Relentless Endurance',
+    edition: 'dnd5e', recharge: 'long', max: () => 1,
+  },
+  {
+    id: 'breath-weapon', raceId: 'dragonborn', name: 'Breath Weapon',
     edition: 'dnd2024', recharge: 'long', max: char => proficiencyBonus(char.level),
   },
   {
@@ -192,6 +201,10 @@ const RESOURCES: readonly ResourceDef[] = [
   },
   { id: 'ki', classId: 'monk', name: 'Ki', minLevel: 2, recharge: 'short', max: level => level },
   {
+    id: 'wholeness-of-body', classId: 'monk', subclassId: 'open-hand', name: 'Wholeness of Body',
+    minLevel: 6, recharge: 'long', max: () => 1, effect: 'wholeness-of-body',
+  },
+  {
     id: 'divine-sense', classId: 'paladin', name: 'Divine Sense', minLevel: 1,
     recharge: 'long', max: (_level, char) => Math.max(0, 1 + abilityMod(char, 'cha')),
   },
@@ -208,12 +221,20 @@ const RESOURCES: readonly ResourceDef[] = [
     recharge: 'long', max: (_level, char) => atLeast(abilityMod(char, 'cha'), 1),
   },
   {
+    id: 'holy-nimbus', classId: 'paladin', subclassId: 'devotion', name: 'Holy Nimbus',
+    minLevel: 20, recharge: 'long', max: () => 1,
+  },
+  {
     id: 'stroke-of-luck', classId: 'rogue', name: 'Stroke of Luck', minLevel: 20,
     recharge: 'short', max: () => 1,
   },
   {
     id: 'font-of-magic', classId: 'sorcerer', name: 'Font of Magic', minLevel: 2,
     recharge: 'long', max: level => level,
+  },
+  {
+    id: 'draconic-presence', classId: 'sorcerer', subclassId: 'draconic', name: 'Draconic Presence',
+    minLevel: 18, recharge: 'long', max: () => 1,
   },
   {
     id: 'mystic-arcanum-6', classId: 'warlock', name: 'Mystic Arcanum (6th level)',
@@ -236,8 +257,20 @@ const RESOURCES: readonly ResourceDef[] = [
     recharge: 'long', max: () => 1, effect: 'eldritch-master',
   },
   {
+    id: 'dark-ones-own-luck', classId: 'warlock', subclassId: 'fiend', name: 'Dark One\'s Own Luck',
+    minLevel: 6, recharge: 'short', max: () => 1,
+  },
+  {
+    id: 'hurl-through-hell', classId: 'warlock', subclassId: 'fiend', name: 'Hurl Through Hell',
+    minLevel: 14, recharge: 'long', max: () => 1,
+  },
+  {
     id: 'arcane-recovery', classId: 'wizard', name: 'Arcane Recovery', minLevel: 1,
     recharge: 'long', max: () => 1, effect: 'arcane-recovery',
+  },
+  {
+    id: 'signature-spells', classId: 'wizard', name: 'Signature Spells', minLevel: 20,
+    recharge: 'short', max: () => 2,
   },
 ]
 
@@ -371,6 +404,12 @@ export function expendResource(
   if (def?.effect === 'second-wind') {
     const fighterLv = classLevel(char, 'fighter')
     const healed = Math.max(0, 6 + fighterLv)
+    char.currentHp = Math.min(char.maxHp, char.currentHp + healed)
+    return { ok: true, healed }
+  }
+  if (def?.effect === 'wholeness-of-body') {
+    const monkLv = classLevel(char, 'monk')
+    const healed = Math.max(0, 3 * monkLv)
     char.currentHp = Math.min(char.maxHp, char.currentHp + healed)
     return { ok: true, healed }
   }

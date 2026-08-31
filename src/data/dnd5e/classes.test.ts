@@ -46,4 +46,27 @@ describe('dnd5e class features', () => {
       }
     }
   })
+
+  it('fills the SRD subclass features that the class table only names as placeholders', () => {
+    const EXPECTED: Record<string, number[]> = {
+      berserker: [3, 6, 10, 14],
+      lore: [3, 6, 14],
+      life: [1, 2, 6, 8, 17],
+      land: [2, 3, 6, 10, 14],
+      champion: [3, 7, 10, 15, 18],
+      'open-hand': [3, 6, 11, 17],
+      devotion: [3, 7, 15, 20],
+      hunter: [3, 7, 11, 15],
+      thief: [3, 9, 13, 17],
+      draconic: [1, 6, 14, 18],
+      fiend: [1, 6, 10, 14],
+      evocation: [2, 6, 10, 14],
+    }
+    for (const cls of classes) {
+      for (const sub of cls.subclasses) {
+        const levels = [...new Set(sub.features.map(f => f.level))].sort((a, b) => a - b)
+        expect(levels, sub.id).toEqual(EXPECTED[sub.id])
+      }
+    }
+  })
 })

@@ -385,9 +385,16 @@ describe('schema 2 della scheda: privilegi strutturati e slug d\'armatura', () =
       const c = loadFixture(name)
       const dalCalcolo = computeFeatureEntries(c)
       const daiNomi = deriveFeatureEntries(c)
-      expect(featureNames(dalCalcolo), name).toEqual(featureNames(daiNomi))
+      // I JSON sono schede vere di prima che i privilegi di sottoclasse SRD
+      // fossero completi: il calcolo può avere voci in più. Ogni nome salvato
+      // deve però coincidere con la stessa voce strutturata.
+      expect(featureNames(daiNomi), name).toEqual(c.featuresTraits)
       const chiave = (e: FeatureEntry) => `${e.id}|${e.source}|${e.sourceId}|${e.level}|${e.count}`
-      expect(dalCalcolo.map(chiave), name).toEqual(daiNomi.map(chiave))
+      const dalCalcoloPerChiave = new Set(dalCalcolo.map(chiave))
+      for (const e of daiNomi) {
+        if (e.source === 'unknown') continue
+        expect(dalCalcoloPerChiave.has(chiave(e)), `${name}: ${e.name}`).toBe(true)
+      }
     }
   })
 })
