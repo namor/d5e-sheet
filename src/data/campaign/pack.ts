@@ -351,6 +351,14 @@ export const campaignAllow = {
   classes: pack.classesAllow,
 }
 
+/** Tratti di specie della campagna: testo dal foglio, non da MotM. */
+export const campaignTraitDescriptions: Readonly<Record<string, string>> = {
+  'fey-step':
+    'As a bonus action, teleport 30 feet to an unoccupied space you can see. You can use this trait a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest. At 3rd level a seasonal extra applies (save DC 8 + proficiency bonus + Wisdom modifier). Autumn: up to two creatures within 10 feet must succeed on a Wisdom save or be charmed for 1 minute (ends if you or your allies damage them). Winter: one creature within 5 feet must succeed on a Wisdom save or be frightened of you until the end of your next turn. Spring: you can also teleport one willing creature you can see within 5 feet of your start or end space, to within 5 feet of you. Summer: each creature of your choice within 5 feet takes fire damage equal to your proficiency bonus.',
+  'eladrin-season':
+    'Your current season is flavor that changes when you finish a Trance: Autumn (peace and goodwill), Winter (sorrow), Spring (cheer and celebration), or Summer (boldness and aggression).',
+}
+
 /** Sheet facts used by the Samira blog character — not imported at runtime by getters. */
 export const samiraSheet = pack.samira
 
