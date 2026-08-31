@@ -4510,6 +4510,13 @@
         "refresh": ""
       },
       {
+        "name": "Keen Senses",
+        "description": "You are proficient in Perception.",
+        "origin": "Species",
+        "timing": "Other",
+        "refresh": ""
+      },
+      {
         "name": "Fey Ancestry",
         "description": "Advantage on saves to avoid or end Charmed.",
         "origin": "Species",

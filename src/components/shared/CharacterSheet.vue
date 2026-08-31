@@ -236,7 +236,10 @@ const haPersonalita = computed(() => Boolean(
         </div>
         <div>
           <p class="text-xs text-stone-400 uppercase">{{ t('review.charRace') }}</p>
-          <p class="text-stone-200">{{ gt.raceName(char.race) }}</p>
+          <p class="text-stone-200">
+            {{ gt.raceName(char.race) }}
+            <span v-if="char.subrace" class="text-xs text-stone-400"> ({{ gt.subraceName(char.subrace) }})</span>
+          </p>
         </div>
         <div>
           <p class="text-xs text-stone-400 uppercase">{{ t('review.charBackground') }}</p>
@@ -261,7 +264,11 @@ const haPersonalita = computed(() => Boolean(
       </div>
       <div class="bsc-stat bg-stone-800 border-stone-700 rounded-lg">
         <p class="bsc-stat__label normal-case">{{ t('review.speed') }}</p>
-        <p class="bsc-stat__value text-2xl font-bold text-stone-200">{{ feetToMeters(char.speed) }}m</p>
+        <p
+          class="bsc-stat__value text-2xl font-bold text-stone-200"
+          :aria-label="`${char.speed} ft, ${feetToMeters(char.speed)}m`"
+        >{{ char.speed }} ft</p>
+        <p class="text-xs text-stone-500">{{ feetToMeters(char.speed) }}m</p>
       </div>
       <div class="bsc-stat bg-stone-800 border-red-700/30 rounded-lg">
         <p class="bsc-stat__label normal-case">{{ t('review.hp') }}</p>

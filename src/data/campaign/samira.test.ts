@@ -1,9 +1,13 @@
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
+import { mount } from '@vue/test-utils'
+import { createI18n } from 'vue-i18n'
 import { useCharacterStore } from '@/stores/character'
 import { getClasses, getRaces, getSpells, preloadVariantData } from '../index'
 import { bonusAbilita } from '@/domain/scheda'
 import { samiraAlNadim } from './samira'
+import CharacterSheet from '@/components/shared/CharacterSheet.vue'
+import messaggiEn from '@/i18n/locales/en.json'
 
 const ABILITIES = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const
 const FINALS = { str: 12, dex: 14, con: 12, int: 12, wis: 17, cha: 13 }
@@ -64,6 +68,22 @@ describe('Samira al-Nadim', () => {
     expect(samiraAlNadim.skillProficiencies).toContain('insight')
     expect(samiraAlNadim.skillExpertise).toContain('insight')
     expect(bonusAbilita(samiraAlNadim, 'insight', 'wis')).toBe(9)
+    expect(samiraAlNadim.speed).toBe(30)
+    expect(samiraAlNadim.size).toBe('Medium')
+    expect(samiraAlNadim.featuresTraits).toContain('Keen Senses')
+    expect(samiraAlNadim.featuresTraits).toContain('Fey Step')
+  })
+
+  it('shows 30 ft on the sheet, not only the metric conversion', () => {
+    const i18n = createI18n({ legacy: false, locale: 'en', messages: { en: messaggiEn } })
+    const t = mount(CharacterSheet, {
+      props: { char: samiraAlNadim },
+      global: { plugins: [i18n] },
+    }).text().replace(/\s+/g, ' ')
+    expect(t).toMatch(/30 ft/)
+    expect(t).toContain('9m')
+    expect(t).toContain('Eladrin')
+    expect(t).toContain('Keen Senses')
   })
 
   it('round-trips through importJson / exportJson', () => {
