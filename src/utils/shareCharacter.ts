@@ -73,6 +73,11 @@ export const COMPACT_KEYS = {
   brawlingMoves: 'bm',
   misdeeds: 'md',
   spellsKnownLimit: 'skl',
+  hitDiceSpent: 'hds',
+  spellSlotsExpended: 'sse',
+  pactSlotsExpended: 'pse',
+  featureUsesSpent: 'fus',
+  tempHp: 'thp',
 } satisfies Partial<Record<keyof CharacterData, string>>
 
 const REVERSE_KEYS: Record<string, string> = Object.fromEntries(

@@ -1228,5 +1228,28 @@
     "experiencePoints": "Punti Esperienza",
     "proficiencies": "Competenze in tiri salvezza e abilità",
     "proficienciesHint": "Classe e background ne hanno già concesse: qui aggiungi o togli quelle che la tua scheda ha in più o in meno."
+  },
+  "rest": {
+    "title": "Riposo",
+    "hint": "Riposo breve: spendi dadi vita, recuperi il Patto Magico e i privilegi a ricarica breve. Riposo lungo: tutti i PF, metà dei dadi vita (tutti nel 2024), ogni slot e privilegio di classe. Serve almeno 1 PF per il riposo lungo.",
+    "hitDice": "Dadi vita {remaining}/{total} ({die})",
+    "roll": "Tiro",
+    "rollHint": "Risultato opzionale del d{die}; vuoto usa la media.",
+    "spendHitDie": "Spendi un dado vita",
+    "shortRest": "Riposo breve",
+    "longRest": "Riposo lungo",
+    "healed": "Recuperati {hp} PF.",
+    "noHitDice": "Nessun dado vita rimasto.",
+    "shortRestDone": "Riposo breve finito. Slot del Patto Magico e privilegi a ricarica breve recuperati.",
+    "longRestDone": "Riposo lungo finito.",
+    "longRestBlocked": "Per un riposo lungo serve almeno 1 punto ferita.",
+    "expendSlot": "Spendi uno slot di livello {level}, ne restano {remaining} su {max}",
+    "expendPact": "Spendi uno slot del Patto Magico, ne restano {remaining} su {max}",
+    "classResources": "Privilegi di classe",
+    "expendResource": "Usa {name}, ne restano {remaining} su {max}",
+    "usedResource": "Usato: {name}.",
+    "noUses": "{name}: nessun uso rimasto.",
+    "secondWindHealed": "Recuperare energie: recuperati {hp} PF.",
+    "slotRecovery": "{name}: recuperati {levels} livelli di slot."
   }
 }

@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { CharacterData } from '@/stores/character'
 import { formatModifier, feetToMeters, proficiencyBonus, computeArmorClass, spellSaveDC, spellAttackBonus } from '@/utils/calculations'
+import { hitDiceRemaining, totalHitDice } from '@/utils/rest'
 import { CARATTERISTICHE, punteggioTotale, modificatori, tiroSalvezza, bonusAbilita } from '@/domain/scheda'
 import { SKILLS } from '@/data/dnd5e/skills'
 import { getSpells, getApocalisseRules, getWhacksLevels } from '@/data'
@@ -122,6 +123,9 @@ const classeELivello = computed(() => classiMultiple.value.length >= 2
 const dadiVita = computed(() => classiMultiple.value.length >= 2
   ? classiMultiple.value.map(c => `${c.level}d${c.hitDie}`).join(' + ')
   : `${props.char.level}d${props.char.hitDie}`)
+const dadiVitaRimanenti = computed(() =>
+  `${hitDiceRemaining(props.char)}/${totalHitDice(props.char)} · ${dadiVita.value}`,
+)
 
 // Le sezioni d'ambientazione: rissa e Batoste di Brancalonia, Marchio,
 // Virtù e Peccato di Apocalisse. Stavano nel solo riepilogo, e i 41
@@ -261,11 +265,11 @@ const haPersonalita = computed(() => Boolean(
       </div>
       <div class="bsc-stat bg-stone-800 border-red-700/30 rounded-lg">
         <p class="bsc-stat__label normal-case">{{ t('review.hp') }}</p>
-        <p class="bsc-stat__value text-2xl font-bold text-red-400">{{ char.maxHp }}</p>
+        <p class="bsc-stat__value text-2xl font-bold text-red-400">{{ char.currentHp }}/{{ char.maxHp }}</p>
       </div>
       <div class="bsc-stat bg-stone-800 border-stone-700 rounded-lg">
         <p class="bsc-stat__label normal-case">{{ t('review.hitDie') }}</p>
-        <p class="bsc-stat__value text-lg font-bold text-stone-200">{{ dadiVita }}</p>
+        <p class="bsc-stat__value text-lg font-bold text-stone-200">{{ dadiVitaRimanenti }}</p>
       </div>
       <div class="bsc-stat bg-stone-800 border-stone-700 rounded-lg">
         <p class="bsc-stat__label normal-case">{{ t('review.proficiencyBonus') }}</p>

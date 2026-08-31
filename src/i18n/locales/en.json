@@ -1228,5 +1228,28 @@
     "experiencePoints": "Experience Points",
     "proficiencies": "Saving throw and skill proficiencies",
     "proficienciesHint": "Class and background already grant some: add or remove whatever your sheet has on top of those."
+  },
+  "rest": {
+    "title": "Rest",
+    "hint": "Short rest: spend hit dice, recover Pact Magic and short-rest features. Long rest: all HP, half your hit dice (all of them in 2024), every spell slot and class feature. You need at least 1 HP to take a long rest.",
+    "hitDice": "Hit dice {remaining}/{total} ({die})",
+    "roll": "Roll",
+    "rollHint": "Optional d{die} result; leave empty to use the average.",
+    "spendHitDie": "Spend a hit die",
+    "shortRest": "Short rest",
+    "longRest": "Long rest",
+    "healed": "Regained {hp} HP.",
+    "noHitDice": "No hit dice left, or none to spend.",
+    "shortRestDone": "Short rest finished. Pact Magic and short-rest features recovered.",
+    "longRestDone": "Long rest finished.",
+    "longRestBlocked": "A long rest needs at least 1 hit point.",
+    "expendSlot": "Expend a level {level} slot, {remaining} of {max} remaining",
+    "expendPact": "Expend a Pact Magic slot, {remaining} of {max} remaining",
+    "classResources": "Class features",
+    "expendResource": "Use {name}, {remaining} of {max} remaining",
+    "usedResource": "Used {name}.",
+    "noUses": "{name}: no uses left.",
+    "secondWindHealed": "Second Wind: regained {hp} HP.",
+    "slotRecovery": "{name}: restored {levels} levels of spell slots."
   }
 }

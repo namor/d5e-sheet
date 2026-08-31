@@ -18,6 +18,7 @@ import type { AbilityScores } from '@/stores/character'
 import { computeArmorClass, feetToMeters } from '@/utils/calculations'
 import { useGameTerms } from '@/composables/useGameTerms'
 import { SKILLS } from '@/data/dnd5e/skills'
+import RestControls from '@/components/shared/RestControls.vue'
 
 const { t } = useI18n()
 const characterStore = useCharacterStore()
@@ -160,6 +161,8 @@ const skills = computed(() =>
     <p v-else class="mt-2 text-xs text-stone-500">
       {{ t('manual.hpAutoNotice', { die: `${char.level}d${char.hitDie}` }) }}
     </p>
+
+    <RestControls />
 
     <!-- CA, velocità, esperienza -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">

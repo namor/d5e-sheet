@@ -3,6 +3,17 @@ import { ref, computed, watch } from 'vue'
 import type { GameVariant } from './app'
 import { GAME_VARIANTS, LEGACY_GAME_VARIANTS } from './app'
 import { modifier, proficiencyBonus, hpPerLevel, totalHp, computeArmorClass, armorIdFromName } from '@/utils/calculations'
+import {
+  clampHitDiceSpent,
+  expendPactSlot as applyExpendPactSlot,
+  expendSpellSlot as applyExpendSpellSlot,
+  longRest as applyLongRest,
+  restorePactSlot as applyRestorePactSlot,
+  restoreSpellSlot as applyRestoreSpellSlot,
+  shortRest as applyShortRest,
+  spendHitDie as applySpendHitDie,
+} from '@/utils/rest'
+import { expendResource as applyExpendResource } from '@/utils/classResources'
 import { getMaxLevel, getClasses, getRaces, getBackgrounds } from '@/data'
 
 export interface AbilityScores {
@@ -147,6 +158,20 @@ export interface CharacterData {
   currentHp: number
   tempHp: number
   /**
+   * Dadi vita già spesi in questa giornata. I rimanenti sono il livello
+   * (o la somma dei livelli sul multiclasse) meno questo numero. Assente = 0.
+   */
+  hitDiceSpent?: number
+  /** Slot di ogni livello già lanciati oggi. Chiavi 1–9. Assente = nessuno. */
+  spellSlotsExpended?: Record<number, number>
+  /** Slot del Patto Magico già lanciati; tornano col riposo breve. Assente = 0. */
+  pactSlotsExpended?: number
+  /**
+   * Usi già spesi dei privilegi di classe (Ira, Ki, Incanalare divinità, …).
+   * Chiave `classe:id`, es. `fighter:second-wind`. Assente = nessuno.
+   */
+  featureUsesSpent?: Record<string, number>
+  /**
    * I PF sono stati scritti a mano e non vanno ricalcolati. Serve a chi
    * ricopia una scheda già giocata: il totale sulla carta viene dai tiri del
    * dado vita fatti al tavolo, non dalla media che usa il generatore, e senza
@@ -232,6 +257,10 @@ function createEmptyCharacter(): CharacterData {
     maxHp: 0,
     currentHp: 0,
     tempHp: 0,
+    hitDiceSpent: 0,
+    spellSlotsExpended: {},
+    pactSlotsExpended: 0,
+    featureUsesSpent: {},
     hpManual: false,
     armorClassOverride: 0,
     speed: 30,
@@ -677,6 +706,41 @@ export function coerceCharacter(raw: unknown): CharacterData {
       (safeRaw.armorClassOverride as number) < 0 ||
       (safeRaw.armorClassOverride as number) > 99) {
     delete safeRaw.armorClassOverride
+  }
+  if (!Number.isInteger(safeRaw.hitDiceSpent) || (safeRaw.hitDiceSpent as number) < 0) {
+    delete safeRaw.hitDiceSpent
+  } else {
+    safeRaw.hitDiceSpent = Math.min(20, safeRaw.hitDiceSpent as number)
+  }
+  if (!Number.isInteger(safeRaw.pactSlotsExpended) || (safeRaw.pactSlotsExpended as number) < 0) {
+    delete safeRaw.pactSlotsExpended
+  } else {
+    safeRaw.pactSlotsExpended = Math.min(20, safeRaw.pactSlotsExpended as number)
+  }
+  if (isRecord(safeRaw.spellSlotsExpended)) {
+    const slots: Record<number, number> = {}
+    for (const [key, value] of Object.entries(safeRaw.spellSlotsExpended)) {
+      const level = Number(key)
+      if (!Number.isInteger(level) || level < 1 || level > 9) continue
+      if (typeof value === 'number' && Number.isInteger(value) && value > 0) {
+        slots[level] = Math.min(20, value)
+      }
+    }
+    safeRaw.spellSlotsExpended = slots
+  } else {
+    delete safeRaw.spellSlotsExpended
+  }
+  if (isRecord(safeRaw.featureUsesSpent)) {
+    const spent: Record<string, number> = {}
+    for (const [key, value] of Object.entries(safeRaw.featureUsesSpent)) {
+      if (typeof key !== 'string' || !/^[a-z0-9:-]+$/.test(key) || key.length > 80) continue
+      if (typeof value === 'number' && Number.isInteger(value) && value > 0) {
+        spent[key] = Math.min(99, value)
+      }
+    }
+    safeRaw.featureUsesSpent = spent
+  } else {
+    delete safeRaw.featureUsesSpent
   }
 
   for (const [key, value] of Object.entries(safeRaw)) {
@@ -1160,6 +1224,7 @@ export const useCharacterStore = defineStore('character', () => {
     const hpLost = hpPerLevel(hitDieForLevel, conMod)
     char.maxHp = Math.max(1, char.maxHp - hpLost)
     char.currentHp = Math.min(char.currentHp, char.maxHp)
+    clampHitDiceSpent(char)
 
     // Scendendo si può finire sotto il livello di sblocco della sottoclasse:
     // va revocata prima di ricalcolare i privilegi, altrimenti la scheda
@@ -1207,6 +1272,38 @@ export const useCharacterStore = defineStore('character', () => {
     return result
   }
 
+  function spendHitDie(roll?: number, die?: number) {
+    return applySpendHitDie(character.value, { roll, die })
+  }
+
+  function shortRest() {
+    applyShortRest(character.value)
+  }
+
+  function longRest() {
+    return applyLongRest(character.value)
+  }
+
+  function expendSpellSlot(level: number, maxAtLevel: number) {
+    return applyExpendSpellSlot(character.value, level, maxAtLevel)
+  }
+
+  function restoreSpellSlot(level: number) {
+    return applyRestoreSpellSlot(character.value, level)
+  }
+
+  function expendPactSlot(maxSlots: number) {
+    return applyExpendPactSlot(character.value, maxSlots)
+  }
+
+  function restorePactSlot() {
+    return applyRestorePactSlot(character.value)
+  }
+
+  function expendResource(key: string, amount?: number) {
+    return applyExpendResource(character.value, key, amount)
+  }
+
   return {
     character,
     savedCharacters,
@@ -1231,6 +1328,14 @@ export const useCharacterStore = defineStore('character', () => {
     levelDown,
     exportJson,
     importJson,
+    spendHitDie,
+    shortRest,
+    longRest,
+    expendSpellSlot,
+    restoreSpellSlot,
+    expendPactSlot,
+    restorePactSlot,
+    expendResource,
   }
 }, {
   persist: {
