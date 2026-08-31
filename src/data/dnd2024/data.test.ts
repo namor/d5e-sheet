@@ -292,6 +292,9 @@ describe('incantesimi 2024', () => {
     expect(new Set(list.map(s => s.id)).size, 'id duplicati').toBe(list.length)
     expect(names).not.toContain('Blade Ward')
     expect(names).not.toContain('Feeblemind')
+    expect(names).not.toContain('Friends')
+    expect(names).not.toContain('Thorn Whip')
+    expect(names).not.toContain('Branding Smite')
   })
 
   it('ha metadati completi su ogni incantesimo aggiunto', async () => {

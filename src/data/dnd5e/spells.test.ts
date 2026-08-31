@@ -68,6 +68,14 @@ describe('incantesimi D&D 5e (SRD 5.1)', () => {
       ['Counterspell', 3, ['sorcerer', 'warlock', 'wizard']],
       ['Revivify', 3, ['cleric', 'paladin']],
       ['Wish', 9, ['sorcerer', 'wizard']],
+      ['Find Familiar', 1, ['wizard']],
+      ['Goodberry', 1, ['druid', 'ranger']],
+      ['Animal Friendship', 1, ['bard', 'druid', 'ranger']],
+      ['Friends', 0, ['bard', 'sorcerer', 'warlock', 'wizard']],
+      ['Thorn Whip', 0, ['druid']],
+      ['Phantasmal Force', 2, ['bard', 'sorcerer', 'wizard']],
+      ['Feign Death', 3, ['bard', 'cleric', 'druid', 'wizard']],
+      ['Branding Smite', 2, ['paladin']],
     ]
     for (const [name, level, classes] of expected) {
       const s = byName.get(name)

@@ -74,21 +74,18 @@ const CLASS_OVERRIDES: Record<string, string[]> = {
 }
 
 /** Incantesimi usciti dall'SRD nel passaggio al 2024. */
-const REMOVED_IN_2024 = new Set<string>(['Blade Ward', 'Feeblemind'])
+const REMOVED_IN_2024 = new Set<string>(['Blade Ward', 'Branding Smite', 'Feeblemind', 'Friends', 'Thorn Whip'])
 
 /** Applica gli scostamenti 2024 alla lista incantesimi di base. */
 export function toDnd2024Spells(base: readonly Spell[]): Spell[] {
+  const extraByName = new Map(dnd2024OnlySpells.map(s => [s.name, s]))
   const adjusted = base
-    .filter(s => !REMOVED_IN_2024.has(s.name))
+    .filter(s => !REMOVED_IN_2024.has(s.name) && !extraByName.has(s.name))
     .map(s => {
       const classes = CLASS_OVERRIDES[s.name]
       return classes ? { ...s, classes } : s
     })
-  // I 23 che esistono solo nel 2024 si aggiungono in coda, ordinati per
-  // livello e nome come il resto della lista.
-  const known = new Set(adjusted.map(s => s.name))
-  const extra = dnd2024OnlySpells.filter(s => !known.has(s.name))
-  return [...adjusted, ...extra].sort((a, b) => a.level - b.level || a.name.localeCompare(b.name))
+  return [...adjusted, ...dnd2024OnlySpells].sort((a, b) => a.level - b.level || a.name.localeCompare(b.name))
 }
 
 export const dnd2024SpellListChanges = {
