@@ -3,20 +3,20 @@ import { samiraSheet } from './pack'
 
 /**
  * Samira al-Nadim — Eladrin Cleric (Clarity Domain) Level 6
- * Campaign character from the DM sheet.
+ * Live D&D Beyond character 152939718 (campaign The Regrettables).
  */
 export const samiraAlNadim: CharacterData = {
   id: 'blog-cleric-elf-samira-al-nadim',
   variant: 'dnd5e',
   name: 'Samira al-Nadim',
-  playerName: '',
+  playerName: 'princenamor',
   race: 'elf',
   subrace: 'eladrin',
   className: 'cleric',
   subclass: 'clarity',
   level: 6,
   background: 'sage',
-  alignment: 'tn',
+  alignment: 'ln',
   experiencePoints: samiraSheet.xp,
   // Point-buy 12/13/12/12/12/13; ASI +1 DEX +2 WIS stored in abilityScores (14/14);
   // custom racialBonuses wis+3 → finals 12/14/12/12/17/13.
@@ -37,11 +37,30 @@ export const samiraAlNadim: CharacterData = {
   equipment: [
     'Scale Mail',
     'Shield',
+    'Dagger',
+    'Longsword',
+    'Warhammer',
     'Yklwa',
+    'Backpack',
+    'Clothes, Common',
     'Emblem',
+    "Calligrapher's Supplies",
+    'Shovel',
+    'Pot, Iron',
+    'Pouch',
+    'Potion of Healing ×2',
+    'Holy Water',
+    'Bedroll',
+    'Mess Kit',
+    'Rations (1 day) ×10',
+    'Rations (1 day) ×6',
+    'Rope, Hempen (50 feet)',
+    'Tinderbox',
+    'Torch ×10',
+    'Waterskin',
     "Poisoner's Kit",
   ],
-  coins: { cp: 0, sp: 0, ep: 0, gp: 0, pp: 0 },
+  coins: { cp: 57, sp: 11, ep: 0, gp: 115, pp: 30 },
   personalityTraits: '',
   ideals: '',
   bonds: '',

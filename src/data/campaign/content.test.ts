@@ -10,6 +10,10 @@ describe('campaign overlay content', () => {
     await preloadVariantData('dnd5e')
   })
 
+  it('spell allow-list has no empty junk names', () => {
+    expect(campaignAllow.spells.filter(n => !catalogKey(n))).toEqual([])
+  })
+
   it('keeps Fireball from the SRD and on the sheet allow-list', () => {
     expect(campaignAllow.spells.some(n => catalogKey(n) === 'fireball')).toBe(true)
     expect(getSpells('dnd5e').some(s => s.name === 'Fireball' || s.id === '3-fireball')).toBe(true)
@@ -52,5 +56,15 @@ describe('campaign overlay content', () => {
 
   it('keeps sage on the background allow list', () => {
     expect(getBackgrounds('dnd5e').some(b => b.id === 'sage')).toBe(true)
+  })
+
+  it('still offers a full SRD fighter, not only campaign extras', () => {
+    const races = getRaces('dnd5e')
+    const cls = getClasses('dnd5e').find(c => c.id === 'fighter')
+    expect(races.some(r => r.id === 'human')).toBe(true)
+    expect(races.some(r => r.id === 'elf')).toBe(true)
+    expect(cls?.subclasses.some(s => s.id === 'champion')).toBe(true)
+    expect(getBackgrounds('dnd5e').some(b => b.id === 'soldier')).toBe(true)
+    expect(getSpells('dnd5e').some(s => s.name === 'Fireball')).toBe(true)
   })
 })

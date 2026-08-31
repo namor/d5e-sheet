@@ -492,7 +492,6 @@
     "Reverse Gravity",
     "Sequester",
     "Simulacrum",
-    "`",
     "Teleport",
     "Temple of the Gods",
     "Unbalanced Divergence",
@@ -4446,6 +4445,7 @@
     "skillsProf": [
       "arcana",
       "history",
+      "insight",
       "medicine",
       "perception",
       "persuasion"
@@ -4478,16 +4478,21 @@
     "eladrinSeason": "Autumn",
     "cantrips": [
       "Guidance",
-      "Mending",
       "Thaumaturgy",
-      "Toll the Dead"
+      "Toll the Dead",
+      "Mending"
     ],
     "spellsPrepared": [
       "Command",
       "Cure Wounds",
-      "Detect Magic",
       "Guiding Bolt",
-      "Inflict Wounds"
+      "Inflict Wounds",
+      "Locate Object",
+      "Spiritual Weapon",
+      "Warding Bond",
+      "Magic Circle",
+      "Revivify",
+      "Spirit Guardians"
     ],
     "features": [
       {
@@ -4513,7 +4518,7 @@
       },
       {
         "name": "Fey Step",
-        "description": "BA: teleport 30 ft to a space you can see, then apply your current season. Save DC 15 (WIS). 3/long rest. CURRENT: Autumn.\n• Autumn — up to 2 creatures within 10 ft: WIS save or Charmed 1 min\n• Winter — 1 creature within 5 ft: WIS save or Frightened of you until the end of your next turn\n• Spring — also teleport 1 willing creature you can see within 5 ft of your start or end space, to within 5 ft of you\n• Summer — each creature of your choice within 5 ft takes fire damage equal to your proficiency bonus (now 3)",
+        "description": "BA: teleport 30 ft to an unoccupied space you can see. Proficiency bonus times per long rest (3 at 6th). At 3rd, seasonal extra; save DC 14 (8+PB+WIS). CURRENT: Autumn.\n• Autumn — up to 2 creatures within 10 ft: WIS save or Charmed 1 min (ends if you or allies damage them)\n• Winter — 1 creature within 5 ft: WIS save or Frightened of you until the end of your next turn\n• Spring — also teleport 1 willing creature you can see within 5 ft of your start or end space, to within 5 ft of you\n• Summer — each creature of your choice within 5 ft takes fire damage equal to your proficiency bonus (now 3)",
         "origin": "Species",
         "timing": "Bonus Action",
         "refresh": "Long Rest"
@@ -4534,7 +4539,7 @@
       },
       {
         "name": "Spellcasting",
-        "description": "WIS prepared caster. Spell save DC 15, spell attack +7. Rituals. Holy symbol focus.",
+        "description": "WIS prepared caster. Spell save DC 14, spell attack +6. Rituals. Holy symbol focus.",
         "origin": "Class",
         "timing": "Other",
         "refresh": ""
@@ -4562,14 +4567,14 @@
       },
       {
         "name": "Turn Undead",
-        "description": "Action: undead within 30 ft. that see/hear you, WIS DC 15 or turned 1 min (ends if damaged).",
+        "description": "Action: undead within 30 ft. that see/hear you, WIS DC 14 or turned 1 min (ends if damaged).",
         "origin": "Class",
         "timing": "Action",
         "refresh": "Short Rest"
       },
       {
         "name": "Arcane Abjuration",
-        "description": "Action: one celestial, elemental, fey, or fiend within 30 ft. WIS DC 15 or turned 1 min. At 5th, CR 1/2 or lower may be banished.",
+        "description": "Action: one celestial, elemental, fey, or fiend within 30 ft. WIS DC 14 or turned 1 min. At 5th, CR 1/2 or lower may be banished.",
         "origin": "Class",
         "timing": "Action",
         "refresh": "Short Rest"
@@ -4596,7 +4601,7 @@
         "refresh": "Long Rest"
       }
     ],
-    "xp": 9000,
+    "xp": 900,
     "hpManual": true,
     "pointBuy": {
       "str": 12,

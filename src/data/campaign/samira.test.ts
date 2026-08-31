@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll, beforeEach } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { useCharacterStore } from '@/stores/character'
 import { getClasses, getRaces, getSpells, preloadVariantData } from '../index'
+import { bonusAbilita } from '@/domain/scheda'
 import { samiraAlNadim } from './samira'
 
 const ABILITIES = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const
@@ -38,6 +39,31 @@ describe('Samira al-Nadim', () => {
   it('includes Toll the Dead in the campaign spell catalog', () => {
     expect(getSpells('dnd5e').some(s => s.name === 'Toll the Dead')).toBe(true)
     expect(samiraAlNadim.cantrips).toContain('Toll the Dead')
+  })
+
+  it('matches the live D&D Beyond sheet: XP, alignment, coins, prepared list', () => {
+    expect(samiraAlNadim.experiencePoints).toBe(900)
+    expect(samiraAlNadim.alignment).toBe('ln')
+    expect(samiraAlNadim.playerName).toBe('princenamor')
+    expect(samiraAlNadim.coins).toEqual({ cp: 57, sp: 11, ep: 0, gp: 115, pp: 30 })
+    expect(samiraAlNadim.spellsPrepared).toEqual([
+      'Command',
+      'Cure Wounds',
+      'Guiding Bolt',
+      'Inflict Wounds',
+      'Locate Object',
+      'Spiritual Weapon',
+      'Warding Bond',
+      'Magic Circle',
+      'Revivify',
+      'Spirit Guardians',
+    ])
+    expect(samiraAlNadim.spellsPrepared).not.toContain('Detect Magic')
+    expect(samiraAlNadim.equipment).toContain('Yklwa')
+    expect(samiraAlNadim.equipment).toContain('Potion of Healing ×2')
+    expect(samiraAlNadim.skillProficiencies).toContain('insight')
+    expect(samiraAlNadim.skillExpertise).toContain('insight')
+    expect(bonusAbilita(samiraAlNadim, 'insight', 'wis')).toBe(9)
   })
 
   it('round-trips through importJson / exportJson', () => {
