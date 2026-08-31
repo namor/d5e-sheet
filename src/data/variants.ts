@@ -1,4 +1,4 @@
-import type { GameVariant } from '@/stores/app'
+import { GAME_VARIANTS, type GameVariant } from '@/stores/app'
 
 /**
  * Descrittore di una variante di gioco: tutto ciò che l'interfaccia deve sapere
@@ -39,8 +39,8 @@ export interface DescrittoreVariante {
 const DRIVETHRU_WOTC = 'https://www.drivethrurpg.com/en/publisher/44/wizards-of-the-coast?affiliate_id=2960765'
 
 /**
- * `Record<GameVariant, ...>` e non `Record<string, ...>`: aggiungere una quinta
- * variante a GAME_VARIANTS senza descriverla qui non compila più.
+ * `Record<GameVariant, ...>` e non `Record<string, ...>`: aggiungere una
+ * variante (anche legacy) senza descriverla qui non compila più.
  */
 export const VARIANT_INFO: Record<GameVariant, DescrittoreVariante> = {
   dnd5e: {
@@ -114,8 +114,5 @@ export function variantInfo(variant: GameVariant | undefined): DescrittoreVarian
   return VARIANT_INFO[variant ?? 'dnd5e'] ?? VARIANT_INFO.dnd5e
 }
 
-/**
- * Ordine delle schede in home: prima le due ambientazioni italiane, poi le due
- * edizioni di D&D su cui sono costruite.
- */
-export const HOME_VARIANT_ORDER: readonly GameVariant[] = ['brancalonia', 'apocalisse', 'dnd5e', 'dnd2024']
+/** Schede in home: solo le varianti di prodotto. */
+export const HOME_VARIANT_ORDER: readonly GameVariant[] = GAME_VARIANTS

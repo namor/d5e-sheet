@@ -2,13 +2,15 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
 /**
- * Elenco delle varianti di gioco. Unica fonte di verità: le liste bianche di
- * `importJson` e di ShareView leggono da qui, così una quinta variante non
- * resta fuori da metà dell'app come era successo a 'dnd2024'.
+ * Varianti offerte dal prodotto. Unica fonte di verità per home, passo 1,
+ * importJson e ShareView: una quinta variante non resta fuori da metà
+ * dell'app come era successo a 'dnd2024'.
  */
-export const GAME_VARIANTS = ['dnd5e', 'dnd2024', 'brancalonia', 'apocalisse'] as const
+export const GAME_VARIANTS = ['dnd5e', 'dnd2024'] as const
+/** Dati e schede blog restano nel repo; non compaiono sui selettori. */
+export const LEGACY_GAME_VARIANTS = ['brancalonia', 'apocalisse'] as const
 
-export type GameVariant = typeof GAME_VARIANTS[number]
+export type GameVariant = typeof GAME_VARIANTS[number] | typeof LEGACY_GAME_VARIANTS[number]
 export type ThemeMode = 'light' | 'dark' | 'auto'
 
 /**

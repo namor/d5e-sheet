@@ -39,6 +39,7 @@ import { morthosGrimsoul } from './dnd5e/morthos-grimsoul'
 import { fernWildbloom } from './dnd5e/fern-wildbloom'
 import { skarFlamerage } from './dnd5e/skar-flamerage'
 import { marcoFortunato } from './dnd5e/marco-fortunato'
+import { samiraAlNadim } from '../campaign/samira'
 
 // ─── Brancalonia Character Imports ──────────────────────────────────────────
 
@@ -105,7 +106,7 @@ import { cronistaOblio } from './apocalisse/cronista-oblio'
 // ─── Character Registry ─────────────────────────────────────────────────────
 
 export const blogCharacters: BlogCharacter[] = [
-  // ── D&D 5e (23 characters) ─────────────────────────────────────────────
+  // ── D&D 5e (24 characters) ─────────────────────────────────────────────
   {
     slug: 'ranger-elf-elara-nightwhisper',
     variant: 'dnd5e',
@@ -243,6 +244,12 @@ export const blogCharacters: BlogCharacter[] = [
     variant: 'dnd5e',
     characterData: marcoFortunato,
     tags: ['human', 'bard', 'college-of-lore', 'dnd5e'],
+  },
+  {
+    slug: 'cleric-elf-samira-al-nadim',
+    variant: 'dnd5e',
+    characterData: samiraAlNadim,
+    tags: ['elf', 'eladrin', 'cleric', 'clarity', 'dnd5e', 'campaign'],
   },
 
   // ── Brancalonia (21 characters) ─────────────────────────────────────────

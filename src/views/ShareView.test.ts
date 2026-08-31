@@ -108,4 +108,28 @@ describe('apertura di un link di condivisione', () => {
     const wrapper = await openShareLink(encoded)
     expect(wrapper.text()).toContain('share.error')
   })
+
+  it('un link brancalonia o apocalisse resta un errore', async () => {
+    const char = generateRandomCharacter('dnd5e')
+    for (const variant of ['brancalonia', 'apocalisse'] as const) {
+      const wrapper = await openShareLink(encodeCharacterToUrl({ ...char, variant }))
+      expect(wrapper.text(), variant).toContain('share.error')
+    }
+  })
+
+  it('un link con valori annidati del tipo sbagliato non modifica lo store', async () => {
+    const store = useCharacterStore()
+    store.character.name = 'Mio'
+
+    const char = generateRandomCharacter('dnd5e')
+    const encoded = encodeCharacterToUrl({
+      ...char,
+      abilityScores: { ...char.abilityScores, str: '30' },
+    } as unknown as typeof char)
+    const wrapper = await openShareLink(encoded)
+
+    expect(wrapper.text()).toContain('share.error')
+    expect(wrapper.find('[role="alertdialog"]').exists()).toBe(false)
+    expect(store.character.name).toBe('Mio')
+  })
 })

@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { createApp, nextTick } from 'vue'
 import { setActivePinia, createPinia } from 'pinia'
 import { createPersistedState } from 'pinia-plugin-persistedstate'
-import { useAppStore, furthestAllowedStep } from './app'
+import { useAppStore, furthestAllowedStep, GAME_VARIANTS, LEGACY_GAME_VARIANTS } from './app'
 
 /** Archivio finto: in jsdom `localStorage` non è pilotabile dai test. */
 function memoryStorage() {
@@ -29,6 +29,11 @@ function reload(storage: Storage) {
 describe('useAppStore', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
+  })
+
+  it('offre solo D&D 2014 e 2024', () => {
+    expect([...GAME_VARIANTS]).toEqual(['dnd5e', 'dnd2024'])
+    expect([...LEGACY_GAME_VARIANTS]).toEqual(['brancalonia', 'apocalisse'])
   })
 
   it('initializes with step 0 and 9 total steps', () => {

@@ -12,7 +12,7 @@
   },
   "home": {
     "welcome": "Benvenuto nel Character Builder",
-    "description": "Crea e gestisci i tuoi personaggi per D&D 5e, D&D 2024, Brancalonia e Apocalisse. Funziona interamente nel browser, senza registrazione e senza inviare dati a nessun server.",
+    "description": "Crea e gestisci i tuoi personaggi per D&D 5e (2014) e D&D 2024. Funziona interamente nel browser, senza registrazione e senza inviare dati a nessun server.",
     "startButton": "Crea un Nuovo Personaggio",
     "randomButton": "Casuale",
     "randomDnd5e": "Casuale D&D 5e",
@@ -424,7 +424,7 @@
     },
     "meta": {
       "listTitle": "Personaggi Pronti | D&D Character Builder",
-      "listDescription": "Sfoglia e scarica personaggi pronti per D&D 5e, D&D 2024, Brancalonia e Apocalisse. Schede PDF gratuite, esportazione JSON e altro."
+      "listDescription": "Sfoglia e scarica personaggi pronti per D&D 5e e D&D 2024. Schede PDF gratuite, esportazione JSON e altro."
     },
     "characters": {
       "ranger-elf-elara-nightwhisper": {
@@ -702,6 +702,11 @@
         "eyes": "Marroni caldi",
         "hair": "Castani e ricci",
         "skin": "Olivastra"
+      },
+      "cleric-elf-samira-al-nadim": {
+        "description": "Samira al-Nadim è una Chierica Eladrin di livello 6 del Clarity Domain: una saggia che legge attraverso i veli e combatte con una yklwa in armatura a scaglie.",
+        "bio": "Eladrin d'autunno di vent'anni, Samira tiene le abitudini di una ricercatrice e i voti di una chierica. Clarity le ha insegnato Luminous Insight, a scacciare le creature d'altri piani e a strappare i mutaforma dalle loro maschere. Prepara Command, Cure Wounds, Detect Magic, Guiding Bolt e Inflict Wounds, e tra i trucchetti porta Toll the Dead.",
+        "hair": "Bianchi"
       },
       "barbarian-morgant-ruggo-testagrossa": {
         "description": "Ruggo Testagrossa è un Morgante Barbaro (Pagano) di livello 4, un colosso nato tra le montagne della Bassa Brancalonia. Figlio di una morgante e di un contadino temerario, risolve i problemi a randellate e non rifiuta mai una sfida, soprattutto se c'è del vino in palio.",

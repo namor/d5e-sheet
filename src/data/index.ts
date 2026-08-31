@@ -7,15 +7,29 @@ import type { Background } from './dnd5e/backgrounds'
 import type { Spell } from './dnd5e/spells'
 import type { EquipmentSet } from './dnd5e/equipment'
 import type { Condition } from './dnd5e/conditions'
+import type { CasterType } from './dnd5e/rules'
 import type { BrancaloniaSubclass } from './brancalonia/classes'
 import type { BrancaloniaRules, WhacksLevel } from './brancalonia/rules'
 import type { ApocalisseSubclass } from './apocalisse/classes'
 import type { ApocalisseRules } from './apocalisse/rules'
+import { applyCatalog, applyNested } from './campaign/apply'
+import { applySpellOverlay, campaignOverlay } from './campaign/pack'
 
 // ─── Build Hash for Cache Invalidation ──────────────────────────────────────
 declare const __BUILD_HASH__: string
 const BUILD_HASH = typeof __BUILD_HASH__ !== 'undefined' ? __BUILD_HASH__ : 'dev'
 const CACHE_PREFIX = `gamedata:v${BUILD_HASH}:`
+
+type MulticlassCaster = {
+  classId: string
+  level: number
+  casterType: CasterType | null
+}
+
+type MulticlassSpellSlots = {
+  slots: Record<number, number>
+  pactSlots: Record<number, number>
+}
 
 // ─── localStorage Helpers ───────────────────────────────────────────────────
 
@@ -59,10 +73,8 @@ let _dnd5eSpells: readonly Spell[] | null = null
 let _dnd5eEquipment: EquipmentSet | null = null
 // Le condizioni delle regole 2014: le usano dnd5e, Brancalonia e Apocalisse.
 let _dnd5eConditions: readonly Condition[] | null = null
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-let _dnd5eGetSpellSlotsForLevel: ((casterType: any, level: number) => Record<number, number>) | null = null
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-let _dnd5eGetMulticlassSpellSlots: ((classes: any[]) => { slots: Record<number, number>; pactSlots: Record<number, number> }) | null = null
+let _dnd5eGetSpellSlotsForLevel: ((casterType: CasterType, level: number) => Record<number, number>) | null = null
+let _dnd5eGetMulticlassSpellSlots: ((classes: MulticlassCaster[]) => MulticlassSpellSlots) | null = null
 
 // Brancalonia
 let _brancaRaces: readonly Race[] | null = null
@@ -97,8 +109,7 @@ let _toDnd24Spells: ((base: readonly Spell[]) => Spell[]) | null = null
 let _dnd24HalfCasterSlots: ((level: number) => Record<number, number>) | null = null
 // Nel multiclasse 2024 i livelli dei semi-incantatori si arrotondano per
 // eccesso, non per difetto: il conto e' un altro e vive nel modulo 2024.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-let _dnd24MulticlassSpellSlots: ((classes: any[]) => { slots: Record<number, number>; pactSlots: Record<number, number> }) | null = null
+let _dnd24MulticlassSpellSlots: ((classes: MulticlassCaster[]) => MulticlassSpellSlots) | null = null
 // Colonna «Incantesimi preparati» delle tabelle di classe 2024: una funzione,
 // quindi fuori dalla cache di localStorage come `_toDnd24Spells`.
 let _dnd24Prepared: ((classId: string, level: number) => number | null) | null = null
@@ -614,12 +625,28 @@ export function isVariantLoaded(variant: GameVariant): boolean {
 
 // ─── Races ──────────────────────────────────────────────────────────────────
 
+function overlayRaces(base: readonly Race[]): readonly Race[] {
+  if (!base.length) return base
+  return applyNested(applyCatalog(base, campaignOverlay.races), 'subraces', campaignOverlay.subraces)
+}
+
+function overlayClasses(base: readonly CharacterClass[]): readonly CharacterClass[] {
+  if (!base.length) return base
+  return applyNested(applyCatalog(base, campaignOverlay.classes), 'subclasses', campaignOverlay.subclasses)
+}
+
+function overlayBackgrounds(base: readonly Background[]): readonly Background[] {
+  if (!base.length) return base
+  return applyCatalog(base, campaignOverlay.backgrounds)
+}
+
 export function getRaces(variant: GameVariant): readonly Race[] {
+  // ponytail: the sheet is a 2014 campaign. 2024 stays the SRD species list.
   if (variant === 'dnd2024') return _dnd24Species ?? []
   switch (variant) {
     case 'brancalonia': return _brancaRaces ?? []
     case 'apocalisse': return _apoRaces ?? []
-    default: return _dnd5eRaces ?? []
+    default: return overlayRaces(_dnd5eRaces ?? [])
   }
 }
 
@@ -719,7 +746,7 @@ export function getClasses(variant: GameVariant): readonly CharacterClass[] {
       })
     }
     default:
-      return _dnd5eClasses
+      return overlayClasses(_dnd5eClasses)
   }
 }
 
@@ -737,7 +764,7 @@ export function getBackgrounds(variant: GameVariant): readonly Background[] {
   switch (variant) {
     case 'brancalonia': return _brancaBackgrounds ?? []
     case 'apocalisse': return _apoBackgrounds ?? []
-    default: return _dnd5eBackgrounds ?? []
+    default: return overlayBackgrounds(_dnd5eBackgrounds ?? [])
   }
 }
 
@@ -825,8 +852,13 @@ export function getMaxLevel(variant: GameVariant): number {
 
 // ─── Equipment ──────────────────────────────────────────────────────────────
 
-export function getEquipment(_variant: GameVariant): EquipmentSet {
-  return _dnd5eEquipment ?? { simpleWeapons: [], martialWeapons: [], armor: [], packs: [] }
+export function getEquipment(variant: GameVariant): EquipmentSet {
+  const empty: EquipmentSet = { simpleWeapons: [], martialWeapons: [], armor: [], packs: [] }
+  const base = _dnd5eEquipment ?? empty
+  if ((variant !== 'dnd5e' && variant !== 'dnd2024') || !base.simpleWeapons.length) return base
+  const have = new Set(base.simpleWeapons.map(w => w.name))
+  const extra = campaignOverlay.equipment.simpleWeapons.filter(w => !have.has(w.name))
+  return extra.length ? { ...base, simpleWeapons: [...base.simpleWeapons, ...extra] } : base
 }
 
 // ─── Spells ─────────────────────────────────────────────────────────────────
@@ -840,9 +872,11 @@ export function getSpells(variant: GameVariant): readonly Spell[] {
   if (variant === 'dnd2024') {
     if (!_toDnd24Spells || base.length === 0) return base
     if (!_dnd24Spells) _dnd24Spells = _toDnd24Spells(base)
+    // ponytail: 2024 stays the SRD 5.2.1 list. Homebrew is a 2014 campaign overlay.
     return _dnd24Spells
   }
-  return base
+  if (variant !== 'dnd5e' || !base.length) return base
+  return applySpellOverlay(base)
 }
 
 /**
@@ -978,11 +1012,10 @@ export function getSpellsKnownCount(
  * Get multiclass spell slots. Wraps the function from dnd5e/rules
  * so step components don't need direct imports.
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function getMulticlassSpellSlots(
-  classes: { classId: string; level: number; casterType: any }[],
+  classes: MulticlassCaster[],
   variant: GameVariant = 'dnd5e',
-): { slots: Record<number, number>; pactSlots: Record<number, number> } {
+): MulticlassSpellSlots {
   // Il 2024 conta i semi-incantatori per eccesso: senza la variante un
   // paladino 1/mago 1 restava un incantatore di 1º livello invece che di 2º.
   if (variant === 'dnd2024' && _dnd24MulticlassSpellSlots) return _dnd24MulticlassSpellSlots(classes)

@@ -128,15 +128,22 @@ export function generateRandomCharacter(variant: GameVariant, forcedLevel?: numb
   // Random rolls stay in the 1-10 band for playability; the variant cap always wins.
   const level = Math.min(forcedLevel ?? randomInt(1, Math.min(maxLevel, 10)), maxLevel)
 
-  // Pick random race
-  const races = getRaces(variant)
+  // Pick random race. Skip campaign stubs with no traits (Chitinoid, Heartbound,
+  // …): they stay in the wizard, but a random sheet needs real features.
+  const races = getRaces(variant).filter(r =>
+    r.traits.length > 0 || r.subraces.some(s => s.traits.length > 0),
+  )
   const race = pick(races)
-  const subrace = race.subraces.length > 0 ? pick(race.subraces) : null
+  const liveSubs = race.subraces.filter(s =>
+    s.traits.length > 0 || Object.keys(s.abilityBonuses).length > 0)
+  const subChoices = liveSubs.length > 0 ? liveSubs : race.subraces
+  const subrace = subChoices.length > 0 ? pick(subChoices) : null
 
   // Pick random class
-  const classes = getClasses(variant)
+  const classes = getClasses(variant).filter(c => c.features.length > 0)
   const cls = pick(classes)
-  const subclass = cls.subclasses.length > 0 && level >= cls.subclassLevel ? pick(cls.subclasses) : null
+  const liveSc = cls.subclasses.filter(s => s.features.length > 0)
+  const subclass = liveSc.length > 0 && level >= cls.subclassLevel ? pick(liveSc) : null
 
   // Roll ability scores and assign intelligently
   const { totals } = rollAbilityScores()

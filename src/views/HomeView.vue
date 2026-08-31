@@ -1,20 +1,49 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useCharacterStore } from '@/stores/character'
 import { useAppStore } from '@/stores/app'
 import type { GameVariant } from '@/stores/app'
-import { generateRandomCharacter } from '@/utils/randomCharacter'
 import { preloadVariantData, ensureStepData } from '@/data'
-import { useGameTerms } from '@/composables/useGameTerms'
 import { VARIANT_INFO, HOME_VARIANT_ORDER, variantInfo } from '@/data/variants'
 
-const { t } = useI18n()
+type TranslateGameTerm = typeof import('@/i18n/gameTerms')['translateGameTerm']
+
+const { t, locale } = useI18n()
 const router = useRouter()
 const characterStore = useCharacterStore()
 const appStore = useAppStore()
-const gt = useGameTerms()
+const translateGameTerm = shallowRef<TranslateGameTerm | null>(null)
+const gameTermsSettled = ref(false)
+let gameTermsLoading = false
+
+watch(
+  () => characterStore.savedCharacters.length,
+  async count => {
+    if (count > 0 && !translateGameTerm.value && !gameTermsLoading) {
+      gameTermsLoading = true
+      gameTermsSettled.value = false
+      try {
+        translateGameTerm.value = (await import('@/i18n/gameTerms')).translateGameTerm
+      } catch (error) {
+        console.error('Failed to load game-term translations:', error)
+      } finally {
+        gameTermsLoading = false
+        gameTermsSettled.value = true
+      }
+    }
+  },
+  { immediate: true },
+)
+
+function savedRaceName(name: string): string {
+  return translateGameTerm.value?.(name, locale.value, 'race') ?? name
+}
+
+function savedClassName(name: string, variant: GameVariant): string {
+  return translateGameTerm.value?.(name, locale.value, 'class', variant) ?? name
+}
 
 const fileInputDnd5e = ref<HTMLInputElement | null>(null)
 const fileInputDnd2024 = ref<HTMLInputElement | null>(null)
@@ -41,6 +70,7 @@ async function randomChar(variant: GameVariant) {
   appStore.setTranscribing(false)
   // WSG 3.8: Preload data before generating random character
   await preloadVariantData(variant)
+  const { generateRandomCharacter } = await import('@/utils/randomCharacter')
   const char = generateRandomCharacter(variant)
   characterStore.character = char
   appStore.setStep(8)
@@ -216,8 +246,8 @@ const variants = HOME_VARIANT_ORDER.map(v => VARIANT_INFO[v])
           >
             <div>
               <span class="font-medium text-amber-400">{{ char.name || t('common.unnamed') }}</span>
-              <span class="text-stone-500 ml-2">
-                {{ gt.raceName(char.race) }} {{ gt.className(char.className, char.variant) }} Lv.{{ char.level }}
+              <span v-if="gameTermsSettled" class="text-stone-500 ml-2">
+                {{ savedRaceName(char.race) }} {{ savedClassName(char.className, char.variant) }} Lv.{{ char.level }}
               </span>
             </div>
             <span

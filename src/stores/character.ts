@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed, watch } from 'vue'
 import type { GameVariant } from './app'
-import { GAME_VARIANTS } from './app'
+import { GAME_VARIANTS, LEGACY_GAME_VARIANTS } from './app'
 import { modifier, proficiencyBonus, hpPerLevel, totalHp, computeArmorClass, armorIdFromName } from '@/utils/calculations'
 import { getMaxLevel, getClasses, getRaces, getBackgrounds } from '@/data'
 
@@ -501,7 +501,7 @@ function variantDataReady(char: CharacterData): boolean {
  * come sono stati salvati, e i due campi nuovi si affiancano.
  */
 export function syncDerivedFields(c: CharacterData): void {
-  if (!Array.isArray((c as any).featuresTraits)) (c as any).featuresTraits = []
+  if (!Array.isArray(c.featuresTraits)) c.featuresTraits = []
 
   // Schema 1 → 2. Lo slug d'armatura si ricava sempre: la tabella delle
   // armature è importata staticamente, non dipende dal caricamento della
@@ -520,16 +520,247 @@ export function syncDerivedFields(c: CharacterData): void {
 }
 
 export function migrateCharacter(c: CharacterData) {
-  if ((c as any).sessionNotes === undefined) (c as any).sessionNotes = ''
-  if (!Array.isArray((c as any).classes)) (c as any).classes = []
-  if (typeof (c as any).spellsKnownLimit !== 'number') (c as any).spellsKnownLimit = 0
-  // Una scheda salvata prima della trascrizione a mano non li ha: i valori di
-  // partenza sono quelli che lasciano tutto com'era, cioè PF ricalcolati e
-  // CA calcolata.
-  if (typeof (c as any).hpManual !== 'boolean') (c as any).hpManual = false
-  if (typeof (c as any).armorClassOverride !== 'number') (c as any).armorClassOverride = 0
+  Object.assign(c, coerceCharacter(c))
   syncDerivedFields(c)
   clampToMaxLevel(c)
+}
+
+export type CharacterImportResult = {
+  data: CharacterData
+  warnings: string[]
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+/**
+ * Completa una scheda parziale e ripara i tipi provenienti da storage o input
+ * esterno. Non consulta i cataloghi delle varianti: durante l'idratazione non
+ * sono ancora caricati.
+ */
+export function coerceCharacter(raw: unknown): CharacterData {
+  if (!isRecord(raw)) return createEmptyCharacter()
+
+  const abilities = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const
+
+  const empty = createEmptyCharacter()
+  const emptyRecord = empty as unknown as Record<string, unknown>
+  const safeRaw: Record<string, unknown> = {}
+
+  // Copy only known fields whose top-level runtime type matches the schema.
+  for (const [key, value] of Object.entries(raw)) {
+    if (!Object.hasOwn(emptyRecord, key)) continue
+    const fallback = emptyRecord[key]
+    if (Array.isArray(fallback)) {
+      if (Array.isArray(value)) safeRaw[key] = value
+    } else if (isRecord(fallback)) {
+      if (isRecord(value)) safeRaw[key] = value
+    } else if (typeof fallback === 'number') {
+      if (typeof value === 'number' && Number.isFinite(value)) safeRaw[key] = value
+    } else if (typeof value === typeof fallback) {
+      safeRaw[key] = value
+    }
+  }
+
+  const stringArrayFields = [
+    'skillProficiencies', 'skillExpertise', 'savingThrowProficiencies',
+    'languages', 'proficienciesOther', 'equipment', 'featuresTraits',
+    'cantrips', 'spellsKnown', 'spellsPrepared', 'brawlingMoves',
+  ] as const
+  for (const field of stringArrayFields) {
+    if (Array.isArray(safeRaw[field])) {
+      safeRaw[field] = (safeRaw[field] as unknown[]).filter(
+        (item): item is string => typeof item === 'string' && item.length < 500,
+      )
+    }
+  }
+
+  const scores = { ...empty.abilityScores }
+  if (isRecord(safeRaw.abilityScores)) {
+    for (const ability of abilities) {
+      const score = safeRaw.abilityScores[ability]
+      if (typeof score === 'number' && Number.isFinite(score)) scores[ability] = score
+    }
+  }
+  safeRaw.abilityScores = scores
+
+  if (isRecord(safeRaw.racialBonuses)) {
+    const bonuses: Partial<AbilityScores> = {}
+    for (const ability of abilities) {
+      const bonus = safeRaw.racialBonuses[ability]
+      if (typeof bonus === 'number' && Number.isFinite(bonus)) bonuses[ability] = bonus
+    }
+    safeRaw.racialBonuses = bonuses
+  }
+
+  if (isRecord(safeRaw.coins)) {
+    const coins = { ...empty.coins }
+    for (const denomination of Object.keys(coins) as (keyof CharacterData['coins'])[]) {
+      const amount = safeRaw.coins[denomination]
+      if (typeof amount === 'number' && Number.isFinite(amount) && amount >= 0) {
+        coins[denomination] = Math.trunc(amount)
+      }
+    }
+    safeRaw.coins = coins
+  }
+
+  if (Array.isArray(safeRaw.weapons)) {
+    safeRaw.weapons = safeRaw.weapons
+      .filter((weapon): weapon is { name: string; damage: string; attackBonus?: unknown } =>
+        isRecord(weapon) && typeof weapon.name === 'string' && typeof weapon.damage === 'string',
+      )
+      .map(weapon => ({
+        name: weapon.name.slice(0, 500),
+        attackBonus: typeof weapon.attackBonus === 'number' && Number.isFinite(weapon.attackBonus)
+          ? weapon.attackBonus
+          : 0,
+        damage: weapon.damage.slice(0, 500),
+      }))
+  }
+
+  if (Array.isArray(safeRaw.classes)) {
+    safeRaw.classes = safeRaw.classes
+      .filter((entry): entry is {
+        classId: string
+        level: number
+        subclass?: unknown
+        hitDie?: unknown
+      } =>
+        isRecord(entry) &&
+        typeof entry.classId === 'string' &&
+        typeof entry.level === 'number' &&
+        Number.isFinite(entry.level),
+      )
+      .map(entry => ({
+        classId: entry.classId.slice(0, 500),
+        subclass: typeof entry.subclass === 'string' ? entry.subclass.slice(0, 500) : '',
+        level: entry.level,
+        hitDie: typeof entry.hitDie === 'number' && Number.isFinite(entry.hitDie)
+          ? entry.hitDie
+          : empty.hitDie,
+      }))
+  }
+
+  if (Array.isArray(safeRaw.featureEntries)) {
+    const featureSources: readonly FeatureSource[] = [
+      'race', 'subrace', 'class', 'subclass', 'background', 'unknown',
+    ]
+    safeRaw.featureEntries = safeRaw.featureEntries
+      .filter((entry): entry is {
+        id: string
+        name: string
+        level: number
+        source?: unknown
+        sourceId?: unknown
+        count?: unknown
+      } =>
+        isRecord(entry) &&
+        typeof entry.id === 'string' &&
+        typeof entry.name === 'string' &&
+        typeof entry.level === 'number',
+      )
+      .map(entry => ({
+        id: entry.id.slice(0, 500),
+        name: entry.name.slice(0, 500),
+        source: featureSources.includes(entry.source as FeatureSource) ? entry.source : 'unknown',
+        sourceId: typeof entry.sourceId === 'string' ? entry.sourceId.slice(0, 500) : '',
+        level: Number.isFinite(entry.level) ? entry.level : 0,
+        count: Number.isInteger(entry.count) && (entry.count as number) > 0
+          ? Math.min(entry.count as number, 20)
+          : 1,
+      }))
+  }
+
+  if (typeof safeRaw.hpManual !== 'boolean') delete safeRaw.hpManual
+  if (!Number.isInteger(safeRaw.armorClassOverride) ||
+      (safeRaw.armorClassOverride as number) < 0 ||
+      (safeRaw.armorClassOverride as number) > 99) {
+    delete safeRaw.armorClassOverride
+  }
+
+  for (const [key, value] of Object.entries(safeRaw)) {
+    if (typeof value === 'string' && value.length > 5000) {
+      safeRaw[key] = value.slice(0, 5000)
+    }
+  }
+
+  const data: CharacterData = {
+    ...empty,
+    ...(safeRaw as Partial<CharacterData>),
+    id: typeof raw.id === 'string' && raw.id.length < 100 ? raw.id : crypto.randomUUID(),
+    // ponytail: hydrate still accepts LEGACY so localStorage/blog chars keep
+    // their variant; importJson/sanitize is the product gate.
+    variant: typeof raw.variant === 'string' &&
+      ((GAME_VARIANTS as readonly string[]).includes(raw.variant)
+        || (LEGACY_GAME_VARIANTS as readonly string[]).includes(raw.variant))
+      ? raw.variant as GameVariant
+      : empty.variant,
+  }
+
+  return data
+}
+
+/**
+ * Valida i campi identitari richiesti da un import o da un link condiviso,
+ * quindi applica la stessa coercizione usata dall'idratazione.
+ */
+export function sanitizeCharacter(raw: unknown): CharacterImportResult {
+  if (!isRecord(raw)) throw new Error('JSON_NOT_OBJECT')
+
+  const warnings: string[] = []
+  const errors: string[] = []
+  const abilities = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const
+
+  if (!raw.variant || !(GAME_VARIANTS as readonly string[]).includes(raw.variant as string)) {
+    errors.push('MISSING_VARIANT')
+  }
+
+  const requiredStrings: (keyof CharacterData)[] = ['race', 'className']
+  for (const field of requiredStrings) {
+    const value = raw[field]
+    if (typeof value !== 'string' || value.trim() === '') {
+      errors.push(`MISSING_${field.toUpperCase()}`)
+    }
+  }
+
+  if (!Number.isInteger(raw.level) || (raw.level as number) < 1 || (raw.level as number) > 20) {
+    errors.push('INVALID_LEVEL')
+  }
+
+  if (!isRecord(raw.abilityScores)) {
+    errors.push('MISSING_ABILITY_SCORES')
+  } else {
+    for (const ability of abilities) {
+      const score = raw.abilityScores[ability]
+      if (!Number.isInteger(score) || (score as number) < 1 || (score as number) > 30) {
+        errors.push('INVALID_ABILITY_SCORES')
+        break
+      }
+    }
+  }
+
+  const arrayFields: (keyof CharacterData)[] = [
+    'skillProficiencies', 'languages', 'equipment', 'featuresTraits',
+    'cantrips', 'spellsKnown', 'spellsPrepared', 'weapons', 'classes',
+  ]
+  for (const field of arrayFields) {
+    if (raw[field] !== undefined && !Array.isArray(raw[field])) {
+      errors.push(`INVALID_${field.toUpperCase()}`)
+    }
+  }
+
+  if (errors.length > 0) throw new Error('VALIDATION:' + errors.join(','))
+
+  const data = coerceCharacter(raw)
+  if (clampToMaxLevel(data)) warnings.push('WARN_LEVEL_CLAMPED')
+  syncDerivedFields(data)
+
+  if (!data.name) warnings.push('WARN_NO_NAME')
+  if (!data.background) warnings.push('WARN_NO_BACKGROUND')
+  if (data.maxHp <= 0) warnings.push('WARN_NO_HP')
+
+  return { data, warnings }
 }
 
 /**
@@ -587,7 +818,15 @@ export const useCharacterStore = defineStore('character', () => {
   // Migration: add new fields to existing saved characters
   // Runs as a watcher so it fires AFTER pinia-plugin-persistedstate hydrates from localStorage
   function migrateCharacters() {
-    for (const c of savedCharacters.value) migrateCharacter(c)
+    if (!Array.isArray(savedCharacters.value)) {
+      savedCharacters.value = []
+      return
+    }
+    for (let i = savedCharacters.value.length - 1; i >= 0; i--) {
+      const saved = savedCharacters.value[i]
+      if (!isRecord(saved)) savedCharacters.value.splice(i, 1)
+      else migrateCharacter(saved)
+    }
   }
   migrateCharacters()
   // Not `{ once: true }`: another tab or a manual restore can replace the
@@ -955,159 +1194,17 @@ export const useCharacterStore = defineStore('character', () => {
    * Validates and imports a JSON character.
    * Returns { data, warnings } on success, throws with user-friendly messages on failure.
    */
-  function importJson(json: string): { data: CharacterData; warnings: string[] } {
-    let raw: Record<string, unknown>
+  function importJson(json: string): CharacterImportResult {
+    let raw: unknown
     try {
       raw = JSON.parse(json)
     } catch {
       throw new Error('JSON_PARSE_ERROR')
     }
 
-    if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
-      throw new Error('JSON_NOT_OBJECT')
-    }
-
-    const warnings: string[] = []
-    const errors: string[] = []
-
-    // Validate variant
-    if (!raw.variant || !(GAME_VARIANTS as readonly string[]).includes(raw.variant as string)) {
-      errors.push('MISSING_VARIANT')
-    }
-
-    // Validate required string fields
-    const requiredStrings: (keyof CharacterData)[] = ['race', 'className']
-    for (const field of requiredStrings) {
-      if (!raw[field] || typeof raw[field] !== 'string' || (raw[field] as string).trim() === '') {
-        errors.push(`MISSING_${field.toUpperCase()}`)
-      }
-    }
-
-    // Validate level
-    if (raw.level === undefined || typeof raw.level !== 'number' || raw.level < 1 || raw.level > 20) {
-      errors.push('INVALID_LEVEL')
-    }
-
-    // Validate ability scores
-    const abilities = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const
-    if (!raw.abilityScores || typeof raw.abilityScores !== 'object') {
-      errors.push('MISSING_ABILITY_SCORES')
-    } else {
-      const scores = raw.abilityScores as Record<string, unknown>
-      for (const ab of abilities) {
-        if (typeof scores[ab] !== 'number' || (scores[ab] as number) < 1 || (scores[ab] as number) > 30) {
-          errors.push('INVALID_ABILITY_SCORES')
-          break
-        }
-      }
-    }
-
-    // Validate arrays that should be arrays
-    const arrayFields: (keyof CharacterData)[] = [
-      'skillProficiencies', 'languages', 'equipment', 'featuresTraits',
-      'cantrips', 'spellsKnown', 'spellsPrepared', 'weapons', 'classes',
-    ]
-    for (const field of arrayFields) {
-      if (raw[field] !== undefined && !Array.isArray(raw[field])) {
-        errors.push(`INVALID_${field.toUpperCase()}`)
-      }
-    }
-
-    if (errors.length > 0) {
-      throw new Error('VALIDATION:' + errors.join(','))
-    }
-
-    // Build a valid character, filling in defaults for missing optional fields
-    // Only copy known CharacterData properties (whitelist approach)
-    const empty = createEmptyCharacter()
-    const allowedKeys = new Set(Object.keys(empty))
-    const safeRaw: Record<string, unknown> = {}
-    for (const [key, value] of Object.entries(raw)) {
-      if (allowedKeys.has(key)) safeRaw[key] = value
-    }
-
-    // Deep-validate array contents: string arrays should contain only strings
-    const stringArrayFields = [
-      'skillProficiencies', 'skillExpertise', 'savingThrowProficiencies',
-      'languages', 'proficienciesOther', 'equipment', 'featuresTraits',
-      'cantrips', 'spellsKnown', 'spellsPrepared', 'brawlingMoves',
-    ] as const
-    for (const field of stringArrayFields) {
-      if (Array.isArray(safeRaw[field])) {
-        safeRaw[field] = (safeRaw[field] as unknown[]).filter(
-          (item): item is string => typeof item === 'string' && item.length < 500
-        )
-      }
-    }
-
-    // Validate weapons array contents
-    if (Array.isArray(safeRaw.weapons)) {
-      safeRaw.weapons = (safeRaw.weapons as unknown[]).filter((w): w is Weapon =>
-        typeof w === 'object' && w !== null &&
-        typeof (w as Record<string, unknown>).name === 'string' &&
-        typeof (w as Record<string, unknown>).damage === 'string'
-      )
-    }
-
-    // Validate classes array contents
-    if (Array.isArray(safeRaw.classes)) {
-      safeRaw.classes = (safeRaw.classes as unknown[]).filter((c): c is ClassEntry =>
-        typeof c === 'object' && c !== null &&
-        typeof (c as Record<string, unknown>).classId === 'string' &&
-        typeof (c as Record<string, unknown>).level === 'number'
-      )
-    }
-
-    // Validate featureEntries array contents. Un import è testo che arriva da
-    // fuori: le voci malformate si scartano invece di finire nella scheda, e
-    // quel che resta viene comunque riallineato dalla migrazione qui sotto.
-    if (Array.isArray(safeRaw.featureEntries)) {
-      safeRaw.featureEntries = (safeRaw.featureEntries as unknown[]).filter((e): e is FeatureEntry =>
-        typeof e === 'object' && e !== null &&
-        typeof (e as Record<string, unknown>).id === 'string' &&
-        typeof (e as Record<string, unknown>).name === 'string' &&
-        typeof (e as Record<string, unknown>).level === 'number'
-      )
-    }
-
-    // I due campi della trascrizione a mano arrivano dal whitelist come tutti
-    // gli altri, ma senza tipo: un `hpManual: "si"` congelerebbe i PF di
-    // chiunque apra quel file, e una CA negativa finirebbe stampata sul PDF.
-    if (typeof safeRaw.hpManual !== 'boolean') delete safeRaw.hpManual
-    if (!Number.isInteger(safeRaw.armorClassOverride) ||
-        (safeRaw.armorClassOverride as number) < 0 ||
-        (safeRaw.armorClassOverride as number) > 99) {
-      delete safeRaw.armorClassOverride
-    }
-
-    // Truncate long strings to prevent abuse
-    for (const [key, value] of Object.entries(safeRaw)) {
-      if (typeof value === 'string' && value.length > 5000) {
-        safeRaw[key] = (value as string).slice(0, 5000)
-      }
-    }
-
-    const data: CharacterData = {
-      ...empty,
-      ...(safeRaw as Partial<CharacterData>),
-      id: (typeof raw.id === 'string' && raw.id.length < 100) ? raw.id : crypto.randomUUID(),
-      variant: raw.variant as GameVariant,
-    }
-
-    // Characters exported before a variant's level cap was lowered are clamped,
-    // not rejected, so an older sheet still imports.
-    if (clampToMaxLevel(data)) warnings.push('WARN_LEVEL_CLAMPED')
-    // Un export scritto con lo schema 1 non ha né lo slug d'armatura né le voci
-    // strutturate: si ricavano da quello che c'è, senza toccare gli originali.
-    syncDerivedFields(data)
-
-    // Add warnings for optional missing fields
-    if (!data.name) warnings.push('WARN_NO_NAME')
-    if (!data.background) warnings.push('WARN_NO_BACKGROUND')
-    if (data.maxHp <= 0) warnings.push('WARN_NO_HP')
-
-    character.value = data
-    return { data, warnings }
+    const result = sanitizeCharacter(raw)
+    character.value = result.data
+    return result
   }
 
   return {
@@ -1144,7 +1241,11 @@ export const useCharacterStore = defineStore('character', () => {
     // ref, quindi un `watch` su `character` non scatterebbe mai: la migrazione
     // di ciò che rientra dallo storage va agganciata qui.
     afterHydrate: ({ store }) => {
-      migrateCharacter((store as unknown as { character: CharacterData }).character)
+      const hydratedStore = store as unknown as { character: unknown }
+      const character = coerceCharacter(hydratedStore.character)
+      syncDerivedFields(character)
+      clampToMaxLevel(character)
+      hydratedStore.character = character
     },
   },
 })

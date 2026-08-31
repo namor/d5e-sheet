@@ -3,6 +3,7 @@ node_modules/
 
 # Build output (docs/ is committed for GitHub Pages)
 dist/
+coverage/
 
 # IDE
 .vscode/

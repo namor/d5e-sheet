@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useCharacterStore } from '@/stores/character'
-import { useAppStore } from '@/stores/app'
+import { useAppStore, GAME_VARIANTS } from '@/stores/app'
 import type { GameVariant } from '@/stores/app'
 import { ensureStepData } from '@/data'
-import VariantPromo from '@/components/shared/VariantPromo.vue'
+import { VARIANT_INFO } from '@/data/variants'
 
 const { t } = useI18n()
 const characterStore = useCharacterStore()
@@ -32,76 +32,29 @@ async function selectVariant(variant: GameVariant) {
     <h2 id="variant-heading" class="text-2xl font-bold text-amber-500 mb-6 font-gothic">{{ t('variant.title') }}</h2>
 
     <!--
-      Le quattro schede sono controlli a due stati (role="radio" +
-      aria-checked): NON diventano .bsc-opt. Il .bsc-opt del DS presuppone
-      l'attributo `disabled` nativo, che toglie il controllo dalla tabulazione,
-      mentre qui il contratto è aria-*. Cambiare la pelle senza aver deciso il
-      contratto darebbe una scheda che sembra spenta ed è ancora cliccabile.
+      Le schede sono controlli a due stati (role="radio" + aria-checked): NON
+      diventano .bsc-opt. Il .bsc-opt del DS presuppone l'attributo `disabled`
+      nativo, che toglie il controllo dalla tabulazione, mentre qui il contratto
+      è aria-*. Cambiare la pelle senza aver deciso il contratto darebbe una
+      scheda che sembra spenta ed è ancora cliccabile.
     -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" role="radiogroup" :aria-label="t('variant.title')">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" role="radiogroup" :aria-label="t('variant.title')">
       <button
-        @click="selectVariant('dnd5e')"
+        v-for="id in GAME_VARIANTS"
+        :key="id"
+        @click="selectVariant(id)"
         class="group bg-stone-800 border-2 rounded-xl p-6 text-left transition-all cursor-pointer hover:shadow-lg"
-        :class="characterStore.character.variant === 'dnd5e' ? 'border-amber-500 shadow-amber-500/20' : 'border-stone-700 hover:border-amber-600/50'"
+        :class="characterStore.character.variant === id ? 'border-amber-500 shadow-amber-500/20' : 'border-stone-700 hover:border-amber-600/50'"
         role="radio"
-        :aria-checked="characterStore.character.variant === 'dnd5e'"
+        :aria-checked="characterStore.character.variant === id"
       >
-        <div class="text-4xl mb-3" aria-hidden="true">&#x1F409;</div>
-        <h3 class="text-xl font-bold text-amber-400 mb-2">{{ t('variant.dnd5e') }}</h3>
-        <p class="text-stone-400 text-sm">{{ t('variant.dnd5eDesc') }}</p>
+        <div class="text-4xl mb-3" aria-hidden="true">{{ VARIANT_INFO[id].emoji }}</div>
+        <h3 class="text-xl font-bold text-amber-400 mb-2">{{ t(`variant.${id}`) }}</h3>
+        <p class="text-stone-400 text-sm">{{ t(`variant.${id}Desc`) }}</p>
         <div class="mt-4 text-xs text-stone-500">
-          {{ t('variant.dnd5eFeatures') }}
-        </div>
-      </button>
-
-
-      <button
-        @click="selectVariant('dnd2024')"
-        class="group bg-stone-800 border-2 rounded-xl p-6 text-left transition-all cursor-pointer hover:shadow-lg"
-        :class="characterStore.character.variant === 'dnd2024' ? 'border-amber-500 shadow-amber-500/20' : 'border-stone-700 hover:border-amber-600/50'"
-        role="radio"
-        :aria-checked="characterStore.character.variant === 'dnd2024'"
-      >
-        <div class="text-4xl mb-3" aria-hidden="true">&#x2694;&#xFE0F;</div>
-        <h3 class="text-xl font-bold text-amber-400 mb-2">{{ t('variant.dnd2024') }}</h3>
-        <p class="text-stone-400 text-sm">{{ t('variant.dnd2024Desc') }}</p>
-        <div class="mt-4 text-xs text-stone-500">
-          {{ t('variant.dnd2024Features') }}
-        </div>
-      </button>
-
-      <button
-        @click="selectVariant('brancalonia')"
-        class="group bg-stone-800 border-2 rounded-xl p-6 text-left transition-all cursor-pointer hover:shadow-lg"
-        :class="characterStore.character.variant === 'brancalonia' ? 'border-amber-500 shadow-amber-500/20' : 'border-stone-700 hover:border-amber-600/50'"
-        role="radio"
-        :aria-checked="characterStore.character.variant === 'brancalonia'"
-      >
-        <div class="text-4xl mb-3" aria-hidden="true">&#x1F35D;</div>
-        <h3 class="text-xl font-bold text-amber-400 mb-2">{{ t('variant.brancalonia') }}</h3>
-        <p class="text-stone-400 text-sm">{{ t('variant.brancaloniaDesc') }}</p>
-        <div class="mt-4 text-xs text-stone-500">
-          {{ t('variant.brancaloniaFeatures') }}
-        </div>
-      </button>
-
-      <button
-        @click="selectVariant('apocalisse')"
-        class="group bg-stone-800 border-2 rounded-xl p-6 text-left transition-all cursor-pointer hover:shadow-lg"
-        :class="characterStore.character.variant === 'apocalisse' ? 'border-amber-500 shadow-amber-500/20' : 'border-stone-700 hover:border-amber-600/50'"
-        role="radio"
-        :aria-checked="characterStore.character.variant === 'apocalisse'"
-      >
-        <div class="text-4xl mb-3" aria-hidden="true">&#x1F525;</div>
-        <h3 class="text-xl font-bold text-amber-400 mb-2">{{ t('variant.apocalisse') }}</h3>
-        <p class="text-stone-400 text-sm">{{ t('variant.apocalisseDesc') }}</p>
-        <div class="mt-4 text-xs text-stone-500">
-          {{ t('variant.apocalisseFeatures') }}
+          {{ t(`variant.${id}Features`) }}
         </div>
       </button>
     </div>
-
-    <VariantPromo variant="brancalonia" />
-    <VariantPromo variant="apocalisse" />
   </section>
 </template>

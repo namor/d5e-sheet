@@ -43,6 +43,10 @@ describe.each(GAME_VARIANTS)('competenze del background — %s', variante => {
 })
 
 describe('competenze nelle armi dei background di Brancalonia', () => {
+  beforeAll(async () => {
+    await preloadVariantData('brancalonia')
+  })
+
   it('le tre che il manuale concede sono nei dati', () => {
     const bg = getBackgrounds('brancalonia')
     const atteso: Record<string, string[]> = {

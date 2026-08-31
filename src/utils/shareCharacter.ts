@@ -13,7 +13,7 @@ export const MAX_SHARE_DATA_LENGTH = 20_000
  * Esportata perché i test possano verificare che restino tutte distinte: una
  * chiave usata due volte fa sparire in silenzio uno dei due campi dal link.
  */
-export const COMPACT_KEYS: Record<string, string> = {
+export const COMPACT_KEYS = {
   variant: 'v',
   name: 'n',
   playerName: 'pn',
@@ -73,7 +73,7 @@ export const COMPACT_KEYS: Record<string, string> = {
   brawlingMoves: 'bm',
   misdeeds: 'md',
   spellsKnownLimit: 'skl',
-}
+} satisfies Partial<Record<keyof CharacterData, string>>
 
 const REVERSE_KEYS: Record<string, string> = Object.fromEntries(
   Object.entries(COMPACT_KEYS).map(([k, v]) => [v, k])
@@ -86,7 +86,7 @@ const ALLOWED_KEYS = new Set(Object.keys(COMPACT_KEYS))
 function compactCharacter(char: CharacterData): Record<string, unknown> {
   const compact: Record<string, unknown> = {}
   for (const [fullKey, shortKey] of Object.entries(COMPACT_KEYS)) {
-    const val = (char as any)[fullKey]
+    const val = char[fullKey as keyof CharacterData]
     // Skip empty/default values to save space
     if (val === undefined || val === null || val === '' || val === 0 || val === false) continue
     if (Array.isArray(val) && val.length === 0) continue

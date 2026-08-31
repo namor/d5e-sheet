@@ -12,8 +12,9 @@ const gt = useGameTerms()
 const activeFilter = ref<'all' | GameVariant>('all')
 
 const filteredCharacters = computed(() => {
-  if (activeFilter.value === 'all') return blogCharacters
-  return blogCharacters.filter(c => c.variant === activeFilter.value)
+  const listed = blogCharacters.filter(c => (GAME_VARIANTS as readonly string[]).includes(c.variant))
+  if (activeFilter.value === 'all') return listed
+  return listed.filter(c => c.variant === activeFilter.value)
 })
 
 // I filtri seguono GAME_VARIANTS: una variante nuova compare qui da sola,

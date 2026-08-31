@@ -70,7 +70,7 @@ describe('scheda di Brancalonia: dati che si perdevano', () => {
 describe('mappa dei campi della scheda PDF', () => {
   beforeAll(async () => {
     setActivePinia(createPinia())
-    for (const v of GAME_VARIANTS) await preloadVariantData(v)
+    for (const v of [...GAME_VARIANTS, 'apocalisse'] as const) await preloadVariantData(v)
   })
 
   /**
@@ -86,7 +86,7 @@ describe('mappa dei campi della scheda PDF', () => {
         store.character = c
         const expected = computeArmorClass(c)
         const fields = mappingFor(c)
-        const pdfAc = variant === 'brancalonia' ? fields['CA '] : fields['AC']
+        const pdfAc = fields['AC']
         expect(String(pdfAc), `${variant} #${i} (${c.armor || 'senza armatura'})`).toBe(String(expected))
         expect(store.armorClass, `${variant} #${i} riepilogo`).toBe(expected)
       }

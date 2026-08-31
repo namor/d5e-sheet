@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest'
 import { HALF_CASTER_SLOTS_2024, getHalfCasterSlotsForLevel2024 } from './rules'
-import { HALF_CASTER_SLOTS } from '../dnd5e/rules'
+import { HALF_CASTER_SLOTS, type CasterType } from '../dnd5e/rules'
 import { getSpellSlots, getMulticlassSpellSlots, preloadVariantData } from '../index'
 import type { GameVariant } from '@/stores/app'
 
@@ -104,7 +104,7 @@ function tableRow(casterLevel: number): Record<number, number> {
   return out
 }
 
-type Entry = { classId: string; level: number; casterType: string | null }
+type Entry = { classId: string; level: number; casterType: CasterType | null }
 const half = (id: string, level: number): Entry => ({ classId: id, level, casterType: 'half' })
 const full = (id: string, level: number): Entry => ({ classId: id, level, casterType: 'full' })
 
@@ -149,7 +149,7 @@ describe('multiclasse: 2024 contro 2014', () => {
   it('la magia del patto resta un serbatoio a parte, uguale nelle due edizioni', () => {
     // La tabella dei privilegi del warlock 2024 (p. 76) ripete quella del 2014.
     for (let lv = 1; lv <= 20; lv++) {
-      const party = [{ classId: 'warlock', level: lv, casterType: 'pact' }, full('wizard', 3)]
+      const party: Entry[] = [{ classId: 'warlock', level: lv, casterType: 'pact' }, full('wizard', 3)]
       const now = getMulticlassSpellSlots(party, 'dnd2024')
       const then = getMulticlassSpellSlots(party, 'dnd5e')
       expect(now.pactSlots, `warlock ${lv}`).toEqual(then.pactSlots)
@@ -161,7 +161,7 @@ describe('multiclasse: 2024 contro 2014', () => {
   it('il terzo incantatore resta per difetto: il 2024 non lo tocca', () => {
     // Nel 2024 non esiste (guerriero e ladro non lanciano), ma un personaggio
     // 2014 non deve cambiare conto per colpa di questa modifica.
-    const party = [{ classId: 'fighter', level: 7, casterType: 'third' }, full('wizard', 1)]
+    const party: Entry[] = [{ classId: 'fighter', level: 7, casterType: 'third' }, full('wizard', 1)]
     expect(getMulticlassSpellSlots(party, 'dnd5e').slots).toEqual(tableRow(3))
     expect(getMulticlassSpellSlots(party, 'dnd2024').slots).toEqual(tableRow(3))
   })

@@ -2,10 +2,10 @@ import { describe, it, expect, beforeEach, beforeAll } from 'vitest'
 import { createApp, nextTick } from 'vue'
 import { setActivePinia, createPinia } from 'pinia'
 import { createPersistedState } from 'pinia-plugin-persistedstate'
-import { useCharacterStore } from './character'
+import { coerceCharacter, useCharacterStore } from './character'
 import type { CharacterData } from './character'
 import { preloadVariantData, getClasses, getMaxLevel, getRaces } from '@/data'
-import { GAME_VARIANTS } from './app'
+import { GAME_VARIANTS, LEGACY_GAME_VARIANTS, type GameVariant } from './app'
 
 function makeMinimalCharacter(overrides: Partial<CharacterData> = {}): Partial<CharacterData> {
   return {
@@ -21,7 +21,7 @@ function makeMinimalCharacter(overrides: Partial<CharacterData> = {}): Partial<C
 describe('useCharacterStore', () => {
   // Preload data for tests that use getClasses/getMaxLevel
   beforeAll(async () => {
-    await Promise.all(GAME_VARIANTS.map(v => preloadVariantData(v)))
+    await Promise.all([...GAME_VARIANTS, ...LEGACY_GAME_VARIANTS].map(v => preloadVariantData(v)))
   })
 
   beforeEach(() => {
@@ -254,6 +254,40 @@ describe('useCharacterStore', () => {
       expect(data.skillProficiencies).toEqual(['athletics', 'perception'])
     })
 
+    it('drops wrong optional types and sanitizes nested value objects', () => {
+      const store = useCharacterStore()
+      const json = JSON.stringify({
+        ...makeMinimalCharacter(),
+        name: { unexpected: true },
+        maxHp: 'many',
+        racialBonuses: { str: '2', dex: 2 },
+        coins: { gp: '50', sp: 3 },
+      })
+      const { data } = store.importJson(json)
+
+      expect(data.name).toBe('')
+      expect(data.maxHp).toBe(0)
+      expect(data.racialBonuses).toEqual({ dex: 2 })
+      expect(data.coins).toEqual({ cp: 0, sp: 3, ep: 0, gp: 0, pp: 0 })
+    })
+
+    it('bounds structured feature counts before they can expand unboundedly', () => {
+      const data = coerceCharacter({
+        ...makeMinimalCharacter(),
+        featuresTraits: ['Rage'],
+        featureEntries: [{
+          id: 'rage',
+          name: 'Rage',
+          source: 'class',
+          sourceId: 'barbarian',
+          level: 1,
+          count: 1_000_000_000,
+        }],
+      })
+
+      expect(data.featureEntries?.[0]?.count).toBe(20)
+    })
+
     it('strips unknown properties (whitelist)', () => {
       const store = useCharacterStore()
       const json = JSON.stringify({
@@ -269,12 +303,20 @@ describe('useCharacterStore', () => {
      * bianca: il pulsante di import esisteva già, ma `importJson` sollevava
      * MISSING_VARIANT e la pagina di condivisione mostrava l'errore.
      */
-    it('accepts all four variants', () => {
+    it('accepts every GAME_VARIANTS id', () => {
       const store = useCharacterStore()
       for (const variant of GAME_VARIANTS) {
         const json = JSON.stringify(makeMinimalCharacter({ variant }))
         const { data } = store.importJson(json)
         expect(data.variant).toBe(variant)
+      }
+    })
+
+    it('rejects brancalonia and apocalisse on new import', () => {
+      const store = useCharacterStore()
+      for (const variant of ['brancalonia', 'apocalisse'] as const) {
+        const json = JSON.stringify(makeMinimalCharacter({ variant }))
+        expect(() => store.importJson(json), variant).toThrow('VALIDATION:MISSING_VARIANT')
       }
     })
   })
@@ -345,22 +387,6 @@ describe('useCharacterStore', () => {
       expect(store.savedCharacters[0]!.level).toBe(4)
       expect(store.savedCharacters[1]!.level).toBe(17)
     })
-
-    it('clamps an imported over-cap character instead of rejecting it', () => {
-      const store = useCharacterStore()
-      const json = JSON.stringify(makeMinimalCharacter({ variant: 'brancalonia', level: 9 }))
-      const { data, warnings } = store.importJson(json)
-      expect(data.level).toBe(6)
-      expect(warnings).toContain('WARN_LEVEL_CLAMPED')
-    })
-
-    it('does not warn when an imported character is within the cap', () => {
-      const store = useCharacterStore()
-      const json = JSON.stringify(makeMinimalCharacter({ variant: 'brancalonia', level: 3 }))
-      const { data, warnings } = store.importJson(json)
-      expect(data.level).toBe(3)
-      expect(warnings).not.toContain('WARN_LEVEL_CLAMPED')
-    })
   })
 })
 
@@ -394,7 +420,7 @@ describe('switching game variant', () => {
  */
 describe('salita e discesa di livello', () => {
   beforeAll(async () => {
-    await Promise.all(GAME_VARIANTS.map(v => preloadVariantData(v)))
+    await Promise.all([...GAME_VARIANTS, ...LEGACY_GAME_VARIANTS].map(v => preloadVariantData(v)))
   })
 
   beforeEach(() => {
@@ -402,7 +428,7 @@ describe('salita e discesa di livello', () => {
   })
 
   /** Personaggio pulito di quella classe al livello indicato, già sincronizzato. */
-  function seed(variant: typeof GAME_VARIANTS[number], classId: string, level: number) {
+  function seed(variant: GameVariant, classId: string, level: number) {
     const store = useCharacterStore()
     store.resetCharacter()
     store.character.variant = variant
@@ -511,7 +537,7 @@ describe('salita e discesa di livello', () => {
  */
 describe('privilegi di specie', () => {
   beforeAll(async () => {
-    await Promise.all(GAME_VARIANTS.map(v => preloadVariantData(v)))
+    await Promise.all([...GAME_VARIANTS, ...LEGACY_GAME_VARIANTS].map(v => preloadVariantData(v)))
   })
 
   beforeEach(() => {
@@ -557,7 +583,7 @@ describe('privilegi di specie', () => {
  */
 describe('scelta della sottoclasse', () => {
   beforeAll(async () => {
-    await Promise.all(GAME_VARIANTS.map(v => preloadVariantData(v)))
+    await Promise.all([...GAME_VARIANTS, ...LEGACY_GAME_VARIANTS].map(v => preloadVariantData(v)))
   })
 
   beforeEach(() => {
@@ -701,7 +727,7 @@ describe('multiclasse dal passo 3', () => {
  */
 describe('persistenza del personaggio in corso', () => {
   beforeAll(async () => {
-    await Promise.all(GAME_VARIANTS.map(v => preloadVariantData(v)))
+    await Promise.all([...GAME_VARIANTS, ...LEGACY_GAME_VARIANTS].map(v => preloadVariantData(v)))
   })
 
   function memoryStorage(seed: Record<string, string> = {}) {
@@ -764,11 +790,37 @@ describe('persistenza del personaggio in corso', () => {
     expect(store.character.sessionNotes).toBe('')
     expect(store.character.spellsKnownLimit).toBe(0)
   })
+
+  it('ripara tipi annidati corrotti senza perdere il lavoro parziale', () => {
+    const stored = JSON.stringify({
+      character: {
+        id: 'in-corso',
+        variant: 'dnd5e',
+        name: 'Parziale',
+        className: 'fighter',
+        level: 2,
+        abilityScores: null,
+        racialBonuses: null,
+        coins: null,
+        classes: 'fighter',
+        armor: ['Leather'],
+      },
+    })
+    reload(memoryStorage({ character: stored }))
+
+    const character = useCharacterStore().character
+    expect(character.name).toBe('Parziale')
+    expect(character.abilityScores).toEqual({ str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 })
+    expect(character.racialBonuses).toEqual({})
+    expect(character.coins).toEqual({ cp: 0, sp: 0, ep: 0, gp: 0, pp: 0 })
+    expect(character.classes).toEqual([])
+    expect(character.armor).toBe('')
+  })
 })
 
 describe('levelUpSaved', () => {
   beforeAll(async () => {
-    await Promise.all(GAME_VARIANTS.map(v => preloadVariantData(v)))
+    await Promise.all([...GAME_VARIANTS, ...LEGACY_GAME_VARIANTS].map(v => preloadVariantData(v)))
   })
 
   beforeEach(() => {

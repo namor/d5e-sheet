@@ -2,8 +2,9 @@
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { useCharacterStore, clampToMaxLevel, migrateCharacter } from '@/stores/character'
-import { useAppStore, GAME_VARIANTS } from '@/stores/app'
+import { sanitizeCharacter, useCharacterStore } from '@/stores/character'
+import type { CharacterData } from '@/stores/character'
+import { useAppStore } from '@/stores/app'
 import { decodeCharacterAny, MAX_SHARE_DATA_LENGTH } from '@/utils/shareCharacter'
 
 const route = useRoute()
@@ -19,23 +20,10 @@ const characterName = ref('')
  * chiamava `resetCharacter()` subito, prima di mostrare qualunque cosa: il
  * personaggio in costruzione spariva senza che nessuno lo avesse chiesto.
  */
-const pendingShared = ref<Record<string, unknown> | null>(null)
+const pendingShared = ref<CharacterData | null>(null)
 
-function applyShared(partial: Record<string, unknown>) {
-  // Reset and apply only known character fields (whitelist enforced by decodeCharacterFromUrl)
-  characterStore.resetCharacter()
-  const current = characterStore.character
-  for (const [key, value] of Object.entries(partial)) {
-    if (key in current) {
-      ;(current as Record<string, unknown>)[key] = value
-    }
-  }
-  // A link shared before the variant's level cap was lowered may carry an
-  // over-cap level; clamp it rather than showing an impossible character.
-  clampToMaxLevel(characterStore.character)
-  // Un link generato prima dello schema 2 non porta né lo slug d'armatura né le
-  // voci strutturate: si ricavano da quello che il link contiene.
-  migrateCharacter(characterStore.character)
+function applyShared(shared: CharacterData) {
+  characterStore.character = shared
   characterName.value = characterStore.character.name || t('common.unnamed')
 
   // Navigate to review step
@@ -65,18 +53,14 @@ onMounted(async () => {
       return
     }
 
-    const partial = await decodeCharacterAny(data)
-    if (!partial.variant || !(GAME_VARIANTS as readonly string[]).includes(partial.variant)) {
-      error.value = true
-      return
-    }
+    const shared = sanitizeCharacter(await decodeCharacterAny(data)).data
 
     // Il link va applicato solo se non c'è lavoro non salvato da travolgere.
     if (characterStore.hasUnsavedWork) {
-      pendingShared.value = partial as Record<string, unknown>
+      pendingShared.value = shared
       return
     }
-    applyShared(partial as Record<string, unknown>)
+    applyShared(shared)
   } catch (err) {
     console.error('Failed to decode shared character:', err)
     error.value = true

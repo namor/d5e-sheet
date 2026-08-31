@@ -42,6 +42,7 @@ describe('precache del service worker', () => {
     expect(patterns).toContain('assets/favicon-*.svg')
     expect(patterns).toContain('assets/game-dnd5e-spells-it-*.js')
     expect(patterns).toContain('assets/game-dnd24-spells-it-*.js')
+    expect(patterns).toContain('assets/pdf-lib-*.js')
   })
 
   // Una versione nuova deve arrivare a chi ha gia' aperto l'app. Con
@@ -76,6 +77,11 @@ describe('precache del service worker', () => {
   it('il testo italiano degli incantesimi ha una regola di runtime caching', () => {
     expect(viteConfig).toMatch(/cacheName:\s*'spell-text-it'/)
     expect(viteConfig).toMatch(/game-dnd\(\?:5e\|24\)-spells-it/)
+  })
+
+  it('pdf-lib viene scaricato al primo export e poi resta disponibile offline', () => {
+    expect(viteConfig).toMatch(/cacheName:\s*'pdf-lib'/)
+    expect(viteConfig).toMatch(/assets\\\/pdf-lib-\[\^\/\]\+\\\.js/)
   })
 
   // Le due facce corsive esistono ancora sul disco: l'esclusione ha senso solo
@@ -121,6 +127,10 @@ describe('precache del service worker', () => {
 
     it('non precarica il testo italiano degli incantesimi', () => {
       expect(precache.filter((u) => u.includes('spells-it'))).toHaveLength(0)
+    })
+
+    it('non precarica pdf-lib prima che qualcuno esporti', () => {
+      expect(precache.filter((u) => u.includes('pdf-lib'))).toHaveLength(0)
     })
 
     // Guardia contro l'eccesso opposto: escludere troppo rompe l'offline.
