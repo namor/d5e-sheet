@@ -8,14 +8,10 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useCharacterStore } from '@/stores/character'
-import { getClasses, getMulticlassSpellSlots, getRules, getSpellSlots } from '@/data'
-import type { CasterType } from '@/data/dnd5e/classes'
-import {
-  hasPactMagic,
-  hitDiceRemaining,
-  totalHitDice,
-} from '@/utils/rest'
+import { getRules } from '@/data'
+import { hitDiceRemaining, totalHitDice } from '@/utils/rest'
 import { resourcesFor } from '@/utils/classResources'
+import { spellSlotGrid } from '@/domain/sheetDerived'
 import { useGameTerms } from '@/composables/useGameTerms'
 
 const { t } = useI18n()
@@ -50,59 +46,8 @@ function doLongRest() {
   notice.value = store.longRest() ? t('rest.longRestDone') : t('rest.longRestBlocked')
 }
 
-const isMulticlass = computed(() => (char.value.classes ?? []).length >= 2)
-
-function casterEntries() {
-  const variant = char.value.variant
-  const classes = getClasses(variant)
-  const entries = isMulticlass.value
-    ? char.value.classes
-    : [{ classId: char.value.className, level: char.value.level, subclass: char.value.subclass, hitDie: char.value.hitDie }]
-  return entries.map(entry => {
-    const cls = classes.find(c => c.id === entry.classId)
-    const casterType = (!cls?.spellcasting
-      ? null
-      : cls.spellcasting.casterType === 'third' && !entry.subclass
-        ? null
-        : cls.spellcasting.casterType) as CasterType | null
-    return { classId: entry.classId, level: entry.level, casterType }
-  })
-}
-
-const preparedSlots = computed((): Record<number, number> => {
-  if (isMulticlass.value) {
-    return getMulticlassSpellSlots(casterEntries(), char.value.variant).slots
-  }
-  if (char.value.className === 'warlock') return {}
-  if (!char.value.spellcastingClass) return {}
-  return getSpellSlots(char.value.spellcastingClass, char.value.level, char.value.variant)
-})
-
-const pactMax = computed(() => {
-  if (!hasPactMagic(char.value)) return 0
-  if (isMulticlass.value) {
-    const pact = getMulticlassSpellSlots(casterEntries(), char.value.variant).pactSlots
-    return Object.values(pact).reduce((n, v) => n + v, 0)
-  }
-  const slots = getSpellSlots('warlock', char.value.level, char.value.variant)
-  return Object.values(slots).reduce((n, v) => n + v, 0)
-})
-
-const slotLevels = computed(() =>
-  Object.keys(preparedSlots.value).map(Number).sort((a, b) => a - b),
-)
-
-function remainingAt(level: number): number {
-  const max = preparedSlots.value[level] ?? 0
-  const used = char.value.spellSlotsExpended?.[level] ?? 0
-  return Math.max(0, max - used)
-}
-
-const pactRemaining = computed(() =>
-  Math.max(0, pactMax.value - (char.value.pactSlotsExpended ?? 0)),
-)
-
-const hasSlots = computed(() => slotLevels.value.length > 0 || pactMax.value > 0)
+const grid = computed(() => spellSlotGrid(char.value))
+const hasSlots = computed(() => grid.value.levels.length > 0 || grid.value.pactMax > 0)
 
 const resources = computed(() => resourcesFor(char.value))
 
@@ -178,18 +123,18 @@ function useResource(key: string, name: string) {
 
     <div v-if="hasSlots" class="mt-3 flex flex-wrap gap-2" role="group" :aria-label="t('spells.spellSlots')">
       <button
-        v-for="level in slotLevels" :key="'slot-' + level" type="button"
+        v-for="slot in grid.levels" :key="'slot-' + slot.level" type="button"
         class="px-2 py-1 rounded text-xs cursor-pointer"
-        :class="remainingAt(level) > 0 ? 'bg-stone-700 text-stone-200 hover:bg-stone-600' : 'bg-stone-900 text-stone-500'"
-        :aria-label="t('rest.expendSlot', { level, remaining: remainingAt(level), max: preparedSlots[level] })"
-        @click="store.expendSpellSlot(level, preparedSlots[level] ?? 0)"
-      >{{ t('spells.levelShort') }}{{ level }} {{ remainingAt(level) }}/{{ preparedSlots[level] }}</button>
+        :class="slot.remaining > 0 ? 'bg-stone-700 text-stone-200 hover:bg-stone-600' : 'bg-stone-900 text-stone-500'"
+        :aria-label="t('rest.expendSlot', { level: slot.level, remaining: slot.remaining, max: slot.max })"
+        @click="store.expendSpellSlot(slot.level, slot.max)"
+      >{{ t('spells.levelShort') }}{{ slot.level }} {{ slot.remaining }}/{{ slot.max }}</button>
       <button
-        v-if="pactMax > 0" type="button"
+        v-if="grid.pactMax > 0" type="button"
         class="px-2 py-1 rounded text-xs cursor-pointer bg-violet-700 text-white hover:bg-violet-600"
-        :aria-label="t('rest.expendPact', { remaining: pactRemaining, max: pactMax })"
-        @click="store.expendPactSlot(pactMax)"
-      >{{ t('spells.pactMagic') }} {{ pactRemaining }}/{{ pactMax }}</button>
+        :aria-label="t('rest.expendPact', { remaining: grid.pactRemaining, max: grid.pactMax })"
+        @click="store.expendPactSlot(grid.pactMax)"
+      >{{ t('spells.pactMagic') }} {{ grid.pactRemaining }}/{{ grid.pactMax }}</button>
     </div>
 
     <div v-if="resources.length" class="mt-3 flex flex-wrap gap-2" role="group" :aria-label="t('rest.classResources')">

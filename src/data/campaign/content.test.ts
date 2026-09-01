@@ -40,6 +40,8 @@ describe('campaign overlay content', () => {
     const clarity = cleric?.subclasses.find(s => s.id === 'clarity')
     expect(clarity?.name).toBe('Clarity Domain')
     expect(clarity?.features.some(f => f.name === 'Luminous Insight')).toBe(true)
+    expect(clarity?.features.some(f => f.name === 'Supreme Understanding')).toBe(true)
+    expect(clarity?.features.find(f => f.name === 'Tear the Veil')?.description).toMatch(/shapeshifting/)
   })
 
   it('does not mutate official race or spell module exports', () => {

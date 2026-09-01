@@ -10,6 +10,7 @@ import { blogCharacters } from '@/data/blog/characters'
 import { preloadVariantData } from '@/data'
 import { GAME_VARIANTS } from '@/stores/app'
 import messaggiIt from '@/i18n/locales/it.json'
+import messaggiEn from '@/i18n/locales/en.json'
 
 /**
  * La rete prima dello spostamento.
@@ -23,7 +24,7 @@ import messaggiIt from '@/i18n/locales/it.json'
  * personaggio compaia nella pagina, non come è impaginato. Così sopravvivono
  * al rifacimento, che è esattamente il loro scopo.
  */
-const i18n = createI18n({ legacy: false, locale: 'it', messages: { it: messaggiIt } })
+const i18n = createI18n({ legacy: false, locale: 'it', messages: { it: messaggiIt, en: messaggiEn } })
 const router = createRouter({ history: createWebHistory(), routes: [
   { path: '/', component: { template: '<div/>' } },
   { path: '/blog/:slug', component: { template: '<div/>' } },
@@ -96,10 +97,10 @@ describe('pagina di un personaggio pronto: che cosa mostra oggi', () => {
     // Le sezioni che oggi esistono SOLO qui. Si controllano dalle etichette e
     // non dal testo: `charField` preferisce la traduzione italiana al dato
     // inglese, quindi cercare la stringa dei dati darebbe un falso negativo.
-    for (const etichetta of ['Tratti', 'Ideali', 'Legami', 'Difetti']) {
+    for (const etichetta of ['Personality Traits', 'Ideals', 'Bonds', 'Flaws']) {
       expect(t, `la sezione ${etichetta}`).toContain(etichetta)
     }
     // Anche la descrizione fisica manca al riepilogo del wizard.
-    expect(t, 'l’aspetto fisico').toMatch(/Et[àa]|Altezza|Peso/)
+    expect(t, 'l’aspetto fisico').toMatch(/Age|Height|Weight/)
   })
 })

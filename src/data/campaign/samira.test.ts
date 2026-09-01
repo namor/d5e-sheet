@@ -6,6 +6,7 @@ import { useCharacterStore } from '@/stores/character'
 import { getClasses, getRaces, getSpells, preloadVariantData } from '../index'
 import { bonusAbilita } from '@/domain/scheda'
 import { samiraAlNadim } from './samira'
+import { samiraSpec } from './pack'
 import CharacterSheet from '@/components/shared/CharacterSheet.vue'
 import messaggiEn from '@/i18n/locales/en.json'
 
@@ -65,6 +66,11 @@ describe('Samira al-Nadim', () => {
     expect(samiraAlNadim.spellsPrepared).not.toContain('Detect Magic')
     expect(samiraAlNadim.equipment).toContain('Yklwa')
     expect(samiraAlNadim.equipment).toContain('Potion of Healing ×2')
+    expect(samiraAlNadim.equipment).toContain('Flail Snail Potion ×3')
+    expect(samiraAlNadim.equipment).toContain('Diamond ×2')
+    expect(samiraAlNadim.equipment).toContain('Starlight Thistle ×2')
+    expect(samiraAlNadim.treasure).toMatch(/Flail Snail Potion/)
+    expect(samiraAlNadim.featuresTraits).toContain('Harness Divine Power')
     expect(samiraAlNadim.skillProficiencies).toContain('insight')
     expect(samiraAlNadim.skillExpertise).toContain('insight')
     expect(bonusAbilita(samiraAlNadim, 'insight', 'wis')).toBe(9)
@@ -84,6 +90,8 @@ describe('Samira al-Nadim', () => {
     expect(t).toContain('9m')
     expect(t).toContain('Eladrin')
     expect(t).toContain('Keen Senses')
+    expect(t).toContain('Flail Snail Potion')
+    expect(t).toContain('Harness Divine Power')
   })
 
   it('round-trips through importJson / exportJson', () => {
@@ -100,5 +108,31 @@ describe('Samira al-Nadim', () => {
     const parsed = JSON.parse(again) as { name: string; subclass: string }
     expect(parsed.name).toBe('Samira al-Nadim')
     expect(parsed.subclass).toBe('clarity')
+  })
+
+  it('keeps the extracted spec complete: every feature and custom item has its text', () => {
+    expect(samiraSpec.build.speed.walk).toBe(30)
+    expect(samiraSpec.build.race.ddbIsSubRace).toBe(false)
+    expect(samiraSpec.combat.maxHp).toBe(33)
+    expect(samiraSpec.customItems).toHaveLength(13)
+    expect(samiraSpec.inventory).toHaveLength(24)
+    expect(samiraSpec.spells.known).toHaveLength(14)
+    const flail = samiraSpec.customItems.find(i => i.name === 'Flail Snail Potion')
+    expect(flail?.description).toMatch(/Extra 30ft move speed/)
+    expect(samiraSpec.clarityDomain.features.map(f => f.name)).toEqual([
+      'Luminous Insight',
+      'Arcane Abjuration',
+      'Tear the Veil',
+      'Radiant Reveal',
+      'Potent Spellcasting',
+      'Supreme Understanding',
+    ])
+    for (const f of samiraSpec.features) {
+      expect(f.description.length, f.name).toBeGreaterThan(10)
+    }
+    const tear = samiraSpec.clarityDomain.features.find(f => f.id === 'tear-the-veil')
+    expect(tear?.description).toMatch(/shapeshifting/)
+    const supreme = samiraSpec.clarityDomain.features.find(f => f.id === 'supreme-understanding')
+    expect(supreme?.description).toMatch(/true seeing/)
   })
 })

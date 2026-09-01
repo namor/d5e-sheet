@@ -884,6 +884,8 @@ export const featureNamesIt: Record<string, string> = {
   'Arcane Abjuration': 'Abiurazione arcana',
   'Tear the Veil': 'Strappare il velo',
   'Radiant Reveal': 'Rivelazione raggiante',
+  'Supreme Understanding': 'Comprensione suprema',
+  'Harness Divine Power': 'Sfruttare il potere divino',
   'Fey Step': 'Passo fatato',
   // Druid
   'Druidic': 'Druidico',

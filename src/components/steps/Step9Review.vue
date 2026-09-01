@@ -8,7 +8,6 @@ import QrScheda from '@/components/shared/QrScheda.vue'
 import { getMaxLevel } from '@/data'
 import VariantPromo from '@/components/shared/VariantPromo.vue'
 import CharacterSheet from '@/components/shared/CharacterSheet.vue'
-import RestControls from '@/components/shared/RestControls.vue'
 
 const { t } = useI18n()
 const characterStore = useCharacterStore()
@@ -135,9 +134,7 @@ function handleImport(event: Event) {
          Le sezioni d'ambientazione — rissa, Batoste, Marchio, Virtù, Peccato —
          e le note di sessione entrano dallo slot, perché appartengono a chi
          sta costruendo il personaggio, non a chi lo sfoglia. -->
-    <CharacterSheet :char="char">
-    </CharacterSheet>
-    <RestControls />
+    <CharacterSheet :char="char" :interactive="true" />
 
     <!-- Session Notes -->
     <div v-if="char.sessionNotes" class="bg-stone-800 border border-stone-700 rounded-lg p-4 mb-4">

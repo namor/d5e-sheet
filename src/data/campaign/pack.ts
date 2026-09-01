@@ -5,6 +5,7 @@ import type { Race, Subrace } from '../dnd5e/races'
 import type { Spell } from '../dnd5e/spells'
 import { applyCatalog, catalogKey, type CatalogOverlay } from './apply'
 import packJson from './pack.json'
+import samiraSpecJson from './samira-spec.json'
 
 /** Official race ids — homebrew subraces nest here instead of replacing the parent. */
 const NEST_RACE = new Set([
@@ -45,26 +46,6 @@ interface PackSubclass {
   name: string
 }
 
-interface PackSamira {
-  cantrips: string[]
-  spellsPrepared: string[]
-  features: { name: string }[]
-  skillsProf: string[]
-  skillsExpertise: string[]
-  languages: string[]
-  armor: string
-  shield: boolean
-  weapon: string
-  hp: number
-  xp: number
-  speed: number
-  size: string
-  age: string
-  height: string
-  weight: string
-  hair: string
-}
-
 interface PackFile {
   spellNamesAllow: string[]
   homebrewSpells: PackSpell[]
@@ -74,7 +55,6 @@ interface PackFile {
   homebrewBackgrounds: PackBackground[]
   homebrewSubclasses: PackSubclass[]
   classesAllow: string[]
-  samira: PackSamira
 }
 
 const pack = packJson as PackFile
@@ -194,42 +174,20 @@ function classStub(
   }
 }
 
-const CLARITY_FEATURES: ClassFeature[] = [
-  {
-    id: 'luminous-insight',
-    name: 'Luminous Insight',
-    level: 1,
-    description:
-      'Expertise in Insight. Advantage on Wisdom (Perception) checks to locate hidden creatures or objects.',
-  },
-  {
-    id: 'arcane-abjuration',
-    name: 'Arcane Abjuration',
-    level: 2,
-    description:
-      'Channel Divinity: as an action, one celestial, elemental, fey, or fiend within 30 feet must make a Wisdom save or be turned for 1 minute. At 5th level, a turned creature of CR 1/2 or lower may be banished.',
-  },
-  {
-    id: 'tear-the-veil',
-    name: 'Tear the Veil',
-    level: 2,
-    description:
-      'Channel Divinity: as an action, a creature within 30 feet makes a Wisdom save; on a failure, illusions and shapeshifting on it are dispelled and you learn its nature.',
-  },
-  {
-    id: 'radiant-reveal',
-    name: 'Radiant Reveal',
-    level: 6,
-    description:
-      'As an action, you shed dim light in a 20-foot radius for 1 minute. Creatures in the light cannot be Invisible, and you know their locations. Once per long rest.',
-  },
-]
+const CLARITY_FEATURES: ClassFeature[] = samiraSpecJson.clarityDomain.features.map(f => ({
+  id: f.id,
+  name: f.name,
+  level: f.level,
+  description: f.description,
+}))
 
 const clarityDomain: Subclass = {
   id: 'clarity',
   name: 'Clarity Domain',
-  description:
-    'Campaign homebrew subclass. Expanded cantrips: Primal Savagery, Produce Flame.',
+  description: [
+    samiraSpecJson.clarityDomain.description,
+    `Expanded cantrips: ${samiraSpecJson.clarityDomain.expandedCantrips.join(', ')}.`,
+  ].join(' '),
   features: CLARITY_FEATURES,
 }
 
@@ -359,8 +317,11 @@ export const campaignTraitDescriptions: Readonly<Record<string, string>> = {
     'Your current season is flavor that changes when you finish a Trance: Autumn (peace and goodwill), Winter (sorrow), Spring (cheer and celebration), or Summer (boldness and aggression).',
 }
 
+/** Live D&D Beyond + campaign-sheet dump. Source of truth for the Samira character. */
+export const samiraSpec = samiraSpecJson
+
 /** Sheet facts used by the Samira blog character — not imported at runtime by getters. */
-export const samiraSheet = pack.samira
+export const samiraSheet = samiraSpecJson.sheet
 
 /** Apply the campaign spell overlay (homebrew extras only). */
 export function applySpellOverlay(base: readonly Spell[]): Spell[] {

@@ -2,21 +2,23 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { CharacterData } from '@/stores/character'
-import { formatModifier, feetToMeters, proficiencyBonus, computeArmorClass, spellSaveDC, spellAttackBonus } from '@/utils/calculations'
+import { formatModifier, feetToMeters, proficiencyBonus, computeArmorClass } from '@/utils/calculations'
 import { hitDiceRemaining, totalHitDice } from '@/utils/rest'
 import { CARATTERISTICHE, punteggioTotale, modificatori, tiroSalvezza, bonusAbilita } from '@/domain/scheda'
 import { SKILLS } from '@/data/dnd5e/skills'
-import { getSpells, getApocalisseRules, getWhacksLevels } from '@/data'
+import { getApocalisseRules, getWhacksLevels, getClasses } from '@/data'
 import { getBrancaloniaFeatById } from '@/data/brancalonia/feats'
 import { getDnd2024Feat } from '@/data/dnd2024/feats'
 import { getDnd2024FeatDescription } from '@/data/dnd2024/feats-it'
-import { translateGameTerm } from '@/i18n/gameTerms'
+import { translateGameTerm, type GameTermCategory } from '@/i18n/gameTerms'
 import {
-  getMoveSlots, getKnownMoveCount, getBrawlClassFeature, getBrawlAce, brawlFeatureId,
+  getMoveSlots, getKnownMoveCount, getBrawlClassFeature, getBrawlAce,
 } from '@/data/brancalonia/brawl'
-import { brawlDescriptionsIt } from '@/data/brancalonia/brawl-it'
-import { useGameTerms } from '@/composables/useGameTerms'
+import { darkvisionRange, passives, damageResistances, stealthDisadvantage } from '@/domain/sheetDerived'
 import ConditionText from '@/components/shared/ConditionText.vue'
+import SheetFeatures from '@/components/shared/SheetFeatures.vue'
+import SheetSpells from '@/components/shared/SheetSpells.vue'
+import RestControls from '@/components/shared/RestControls.vue'
 
 /**
  * La scheda del personaggio, una sola per tutta l'applicazione.
@@ -42,6 +44,10 @@ import ConditionText from '@/components/shared/ConditionText.vue'
  * condizione perché possa servire anche una scheda che nello store non passa
  * mai, ed è il motivo per cui i conti sono migrati in `@/domain/scheda`.
  * Le azioni le mette chi lo ospita, attraverso lo slot `azioni`.
+ * `interactive` monta RestControls, che invece legge lo store (riposo / usi).
+ *
+ * Chrome and game terms are English regardless of UI locale (sheet_en_display).
+ * Personality/appearance field VALUES still go through `traduci` (blog Italian).
  */
 const props = withDefaults(defineProps<{
   char: CharacterData
@@ -55,9 +61,12 @@ const props = withDefaults(defineProps<{
    * Chi non ne ha bisogno non passa nulla e vede il dato com'è.
    */
   traduci?: (campo: string, valore: string) => string
+  /** Rest controls and spend buttons. RestControls calls useCharacterStore() in setup. */
+  interactive?: boolean
 }>(), {
   titolo: undefined,
   traduci: undefined,
+  interactive: false,
 })
 
 /** Il valore da mostrare per un campo di testo, tradotto se l'ospite sa farlo. */
@@ -66,26 +75,30 @@ function testo(campo: keyof CharacterData): string {
   return props.traduci ? props.traduci(campo, grezzo) : grezzo
 }
 
-const { t, locale } = useI18n()
-const gt = useGameTerms()
+const { t: tI18n } = useI18n()
+function t(key: string, _locale?: string): string {
+  return tI18n(key, {}, { locale: 'en' })
+}
 
-/**
- * Il nome di un incantesimo da mostrare.
- *
- * In scheda un incantesimo può stare come id ('vicious-mockery', '1-healing-word')
- * o come nome ('Vicious Mockery'): il generatore usa gli id, i personaggi
- * scritti a mano i nomi. Va risolto prima di tradurre, altrimenti sulla scheda
- * finisce l'id grezzo — che è esattamente quel che succedeva.
- */
-function nomeIncantesimo(rif: string): string {
-  const tutti = getSpells(props.char.variant)
-  const sp = tutti.find(x => x.id === rif)
-    ?? tutti.find(x => x.name.toLowerCase() === rif.toLowerCase())
-  return sp ? gt.spell(sp.name) : gt.spell(rif)
+function term(name: string, category: GameTermCategory, variant?: string): string {
+  return translateGameTerm(name, 'en', category, variant)
+}
+
+/** Catalog English name; strips a trailing " (Italiano)" from Brancalonia/Apocalisse. */
+function catalogName(id: string, kind: 'class' | 'subclass'): string {
+  const classes = getClasses(props.char.variant)
+  const raw = kind === 'class'
+    ? classes.find(c => c.id === id)?.name
+    : classes.find(c => c.id === props.char.className)?.subclasses.find(s => s.id === id)?.name
+  return (raw ?? id).replace(/ \([^)]+\)$/, '')
 }
 
 const mods = computed(() => modificatori(props.char))
 const prof = computed(() => proficiencyBonus(props.char.level))
+const dvFt = computed(() => darkvisionRange(props.char))
+const passivePerception = computed(() => passives(props.char).perception)
+const stealthDisadv = computed(() => stealthDisadvantage(props.char))
+const resistances = computed(() => damageResistances(props.char))
 
 const tiriSalvezza = computed(() => CARATTERISTICHE.map(a => ({
   ability: a,
@@ -101,16 +114,6 @@ const abilita = computed(() => SKILLS.map(s => ({
   expert: props.char.skillExpertise.includes(s.id),
 })))
 
-const dcIncantesimi = computed(() => {
-  const a = props.char.spellcastingAbility as (typeof CARATTERISTICHE)[number] | ''
-  return a ? spellSaveDC(prof.value, mods.value[a]) : 0
-})
-const attaccoIncantesimi = computed(() => {
-  const a = props.char.spellcastingAbility as (typeof CARATTERISTICHE)[number] | ''
-  return a ? spellAttackBonus(prof.value, mods.value[a]) : 0
-})
-
-/** Il personaggio ha qualcosa da mostrare nella sezione aspetto? */
 /**
  * Un personaggio multiclasse va scritto per esteso — "Guerriero 3 / Ladro 2" —
  * e i suoi dadi vita sono più d'uno. Il riepilogo lo faceva, la pagina dei
@@ -118,8 +121,8 @@ const attaccoIncantesimi = computed(() => {
  */
 const classiMultiple = computed(() => props.char.classes ?? [])
 const classeELivello = computed(() => classiMultiple.value.length >= 2
-  ? classiMultiple.value.map(c => `${gt.className(c.classId, props.char.variant)} ${c.level}`).join(' / ')
-  : `${gt.className(props.char.className, props.char.variant)} ${props.char.level}`)
+  ? classiMultiple.value.map(c => `${catalogName(c.classId, 'class')} ${c.level}`).join(' / ')
+  : `${catalogName(props.char.className, 'class')} ${props.char.level}`)
 const dadiVita = computed(() => classiMultiple.value.length >= 2
   ? classiMultiple.value.map(c => `${c.level}d${c.hitDie}`).join(' + ')
   : `${props.char.level}d${props.char.hitDie}`)
@@ -134,33 +137,16 @@ const dadiVitaRimanenti = computed(() =>
 const isBrancalonia = computed(() => props.char.variant === 'brancalonia')
 const isApocalisse = computed(() => props.char.variant === 'apocalisse')
 
-// Apocalisse display helpers
 const apoRules = computed(() => getApocalisseRules(props.char.variant))
-function displayNameLocale(item: { name: string; nameOriginal?: string } | undefined): string {
-  if (!item) return '--'
-  if (locale.value === 'it' && item.nameOriginal) return item.nameOriginal
-  return item.name
-}
-// Corredo da rissa: quanti slot mossa e quante mosse spettano al personaggio,
-// più la mossa di classe e (dal 6°) l'asso nella manica.
 const brawlKit = computed(() => {
   if (props.char.variant !== 'brancalonia' || !props.char.className) return null
   const cls = props.char.className
   const lv = props.char.level
-  const it = locale.value === 'it'
-  const feature = getBrawlClassFeature(cls)
-  const ace = lv >= 6 ? getBrawlAce(cls) : undefined
   return {
     slots: getMoveSlots(lv),
     moves: getKnownMoveCount(lv),
-    feature: feature && {
-      name: it ? feature.nameOriginal : feature.name,
-      description: (it && brawlDescriptionsIt[brawlFeatureId(feature.name)]) || feature.description,
-    },
-    ace: ace && {
-      name: it ? ace.nameOriginal : ace.name,
-      description: (it && brawlDescriptionsIt[brawlFeatureId(ace.name)]) || ace.description,
-    },
+    feature: getBrawlClassFeature(cls),
+    ace: lv >= 6 ? getBrawlAce(cls) : undefined,
   }
 })
 
@@ -168,42 +154,32 @@ const displayFeat = computed(() => {
   if (!props.char.feat) return null
   if (props.char.variant === 'dnd2024') {
     const f = getDnd2024Feat(props.char.feat)
-    // Il talento del 2024 usciva in inglese anche in italiano: nome e
-    // descrizione hanno la loro traduzione, va solo chiesta.
     return f ? {
-      name: translateGameTerm(f.name, locale.value, 'feature'),
-      benefits: [getDnd2024FeatDescription(f.id, locale.value, f.description)],
+      name: term(f.name, 'feature'),
+      benefits: [getDnd2024FeatDescription(f.id, 'en', f.description)],
     } : null
   }
   if (props.char.variant !== 'brancalonia') return null
   const f = getBrancaloniaFeatById(props.char.feat)
   if (!f) return null
-  return { name: locale.value === 'it' ? f.nameOriginal : f.name, benefits: f.benefits }
+  return { name: f.name, benefits: f.benefits }
 })
 
-const displayMark = computed(() => {
-  if (!props.char.mark) return '--'
-  const mark = apoRules.value?.marks.find(m => m.id === props.char.mark)
-  return displayNameLocale(mark)
-})
+const displayMark = computed(() =>
+  apoRules.value?.marks.find(m => m.id === props.char.mark)?.name ?? '--',
+)
 const displaySpirit = computed(() => {
   if (!props.char.markSpirit || !props.char.mark) return ''
   const mark = apoRules.value?.marks.find(m => m.id === props.char.mark)
-  const spirit = mark?.spirits.find(s => s.id === props.char.markSpirit)
-  return displayNameLocale(spirit)
+  return mark?.spirits.find(s => s.id === props.char.markSpirit)?.name ?? ''
 })
-const displayVirtue = computed(() => {
-  if (!props.char.virtue) return '--'
-  const v = apoRules.value?.virtues.find(x => x.id === props.char.virtue)
-  return displayNameLocale(v)
-})
-const displaySin = computed(() => {
-  if (!props.char.sin) return '--'
-  const s = apoRules.value?.sins.find(x => x.id === props.char.sin)
-  return displayNameLocale(s)
-})
+const displayVirtue = computed(() =>
+  apoRules.value?.virtues.find(x => x.id === props.char.virtue)?.name ?? '--',
+)
+const displaySin = computed(() =>
+  apoRules.value?.sins.find(x => x.id === props.char.sin)?.name ?? '--',
+)
 
-// Brancalonia display helpers
 const whacksDisplay = computed(() => {
   const wl = getWhacksLevels().find(w => w.level === props.char.whacksLevel)
   return wl ? `${wl.level} - ${wl.name}` : String(props.char.whacksLevel)
@@ -226,28 +202,28 @@ const haPersonalita = computed(() => Boolean(
     <section class="bg-stone-800 border border-stone-700 rounded-xl p-6">
       <div class="flex flex-wrap gap-6">
         <div>
-          <p class="text-xs text-stone-400 uppercase">{{ t('review.charName') }}</p>
+          <p class="text-xs text-stone-400 uppercase">{{ t('review.charName', 'en') }}</p>
           <p class="text-xl font-bold text-amber-400 font-gothic">{{ char.name || '--' }}</p>
         </div>
         <div>
-          <p class="text-xs text-stone-400 uppercase">{{ t('review.classLevel') }}</p>
+          <p class="text-xs text-stone-400 uppercase">{{ t('review.classLevel', 'en') }}</p>
           <p class="text-stone-200">{{ classeELivello }}</p>
-          <p v-if="char.subclass && classiMultiple.length < 2" class="text-xs text-stone-400">{{ gt.subclassName(char.subclass) }}</p>
+          <p v-if="char.subclass && classiMultiple.length < 2" class="text-xs text-stone-400">{{ catalogName(char.subclass, 'subclass') }}</p>
         </div>
         <div>
-          <p class="text-xs text-stone-400 uppercase">{{ t('review.charRace') }}</p>
+          <p class="text-xs text-stone-400 uppercase">{{ t('review.charRace', 'en') }}</p>
           <p class="text-stone-200">
-            {{ gt.raceName(char.race) }}
-            <span v-if="char.subrace" class="text-xs text-stone-400"> ({{ gt.subraceName(char.subrace) }})</span>
+            {{ term(char.race, 'race') }}
+            <span v-if="char.subrace" class="text-xs text-stone-400"> ({{ term(char.subrace, 'subrace') }})</span>
           </p>
         </div>
         <div>
-          <p class="text-xs text-stone-400 uppercase">{{ t('review.charBackground') }}</p>
-          <p class="text-stone-200">{{ gt.background(char.background) }}</p>
+          <p class="text-xs text-stone-400 uppercase">{{ t('review.charBackground', 'en') }}</p>
+          <p class="text-stone-200">{{ term(char.background, 'background') }}</p>
         </div>
         <div v-if="char.alignment">
-          <p class="text-xs text-stone-400 uppercase">{{ t('details.alignment') }}</p>
-          <p class="text-stone-200">{{ t(`alignments.${char.alignment}`) }}</p>
+          <p class="text-xs text-stone-400 uppercase">{{ t('details.alignment', 'en') }}</p>
+          <p class="text-stone-200">{{ t(`alignments.${char.alignment}`, 'en') }}</p>
         </div>
       </div>
     </section>
@@ -255,15 +231,15 @@ const haPersonalita = computed(() => Boolean(
     <!-- NUMERI: la griglia compatta del riepilogo -->
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
       <div class="bsc-stat bg-stone-800 border-amber-700/30 rounded-lg">
-        <p class="bsc-stat__label normal-case">{{ t('review.ac') }}</p>
+        <p class="bsc-stat__label normal-case">{{ t('review.ac', 'en') }}</p>
         <p class="bsc-stat__value text-2xl font-bold text-amber-400">{{ computeArmorClass(char) }}</p>
       </div>
       <div class="bsc-stat bg-stone-800 border-stone-700 rounded-lg">
-        <p class="bsc-stat__label normal-case">{{ t('review.initiative') }}</p>
+        <p class="bsc-stat__label normal-case">{{ t('review.initiative', 'en') }}</p>
         <p class="bsc-stat__value text-2xl font-bold text-stone-200">{{ formatModifier(mods.dex) }}</p>
       </div>
       <div class="bsc-stat bg-stone-800 border-stone-700 rounded-lg">
-        <p class="bsc-stat__label normal-case">{{ t('review.speed') }}</p>
+        <p class="bsc-stat__label normal-case">{{ t('review.speed', 'en') }}</p>
         <p
           class="bsc-stat__value text-2xl font-bold text-stone-200"
           :aria-label="`${char.speed} ft, ${feetToMeters(char.speed)}m`"
@@ -271,22 +247,30 @@ const haPersonalita = computed(() => Boolean(
         <p class="text-xs text-stone-500">{{ feetToMeters(char.speed) }}m</p>
       </div>
       <div class="bsc-stat bg-stone-800 border-red-700/30 rounded-lg">
-        <p class="bsc-stat__label normal-case">{{ t('review.hp') }}</p>
+        <p class="bsc-stat__label normal-case">{{ t('review.hp', 'en') }}</p>
         <p class="bsc-stat__value text-2xl font-bold text-red-400">{{ char.currentHp }}/{{ char.maxHp }}</p>
       </div>
       <div class="bsc-stat bg-stone-800 border-stone-700 rounded-lg">
-        <p class="bsc-stat__label normal-case">{{ t('review.hitDie') }}</p>
+        <p class="bsc-stat__label normal-case">{{ t('review.hitDie', 'en') }}</p>
         <p class="bsc-stat__value text-lg font-bold text-stone-200">{{ dadiVitaRimanenti }}</p>
       </div>
       <div class="bsc-stat bg-stone-800 border-stone-700 rounded-lg">
-        <p class="bsc-stat__label normal-case">{{ t('review.proficiencyBonus') }}</p>
+        <p class="bsc-stat__label normal-case">{{ t('review.proficiencyBonus', 'en') }}</p>
         <p class="bsc-stat__value text-2xl font-bold text-stone-200">{{ formatModifier(prof) }}</p>
       </div>
     </div>
 
+    <p class="text-xs text-stone-400 flex flex-wrap gap-x-4 gap-y-1">
+      <span v-if="char.tempHp > 0">{{ t('manual.tempHp', 'en') }} {{ char.tempHp }}</span>
+      <span v-if="dvFt > 0">Darkvision {{ dvFt }} ft</span>
+      <span>{{ t('review.passivePerception', 'en') }} {{ passivePerception }}</span>
+      <span v-if="stealthDisadv">Stealth: disadvantage</span>
+      <span v-if="resistances.length">Resistances: {{ resistances.join(', ') }}</span>
+    </p>
+
     <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
       <div v-for="a in CARATTERISTICHE" :key="a" class="bsc-stat bg-stone-800 border-stone-700 rounded-lg">
-        <p class="bsc-stat__label">{{ t(`abilities.${a}`) }}</p>
+        <p class="bsc-stat__label">{{ t(`abilities.${a}`, 'en') }}</p>
         <p class="bsc-stat__value text-xl font-bold text-stone-200">{{ punteggioTotale(char, a) }}</p>
         <p class="bsc-stat__mod text-sm text-amber-400">{{ formatModifier(mods[a]) }}</p>
       </div>
@@ -295,12 +279,12 @@ const haPersonalita = computed(() => Boolean(
     <!-- Tiri salvezza e abilità, col bonus calcolato -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <section class="bg-stone-800 border border-stone-700 rounded-xl p-4">
-        <h3 class="font-gothic font-semibold text-stone-200 mb-2">{{ t('review.savingThrows') }}</h3>
+        <h3 class="font-gothic font-semibold text-stone-200 mb-2">{{ t('review.savingThrows', 'en') }}</h3>
         <div class="space-y-1 text-sm">
           <div v-for="st in tiriSalvezza" :key="st.ability" class="flex items-center gap-2">
             <span
               class="w-3 h-3 rounded-full" :class="st.proficient ? 'bg-amber-500' : 'bg-stone-600'"
-              role="img" :aria-label="st.proficient ? t('review.proficient') : t('review.notProficient')"
+              role="img" :aria-label="st.proficient ? t('review.proficient', 'en') : t('review.notProficient', 'en')"
             ></span>
             <span class="text-stone-300 uppercase w-8">{{ st.ability }}</span>
             <span class="text-stone-200 font-medium">{{ formatModifier(st.value) }}</span>
@@ -309,7 +293,7 @@ const haPersonalita = computed(() => Boolean(
       </section>
 
       <section class="bg-stone-800 border border-stone-700 rounded-xl p-4">
-        <h3 class="font-gothic font-semibold text-stone-200 mb-2">{{ t('review.skills') }}</h3>
+        <h3 class="font-gothic font-semibold text-stone-200 mb-2">{{ t('review.skills', 'en') }}</h3>
         <div class="space-y-1 text-xs max-h-60 overflow-y-auto">
           <div v-for="s in abilita" :key="s.id" class="flex items-center gap-2">
             <!-- Il pallino pieno dice competente, il doppio cerchio raddoppiata:
@@ -318,9 +302,9 @@ const haPersonalita = computed(() => Boolean(
               class="w-2.5 h-2.5 rounded-full"
               :class="s.expert ? 'bg-amber-400 ring-2 ring-amber-400/40' : s.proficient ? 'bg-amber-500' : 'bg-stone-600'"
               role="img"
-              :aria-label="s.expert ? t('review.expertise') : s.proficient ? t('review.proficient') : t('review.notProficient')"
+              :aria-label="s.expert ? t('review.expertise', 'en') : s.proficient ? t('review.proficient', 'en') : t('review.notProficient', 'en')"
             ></span>
-            <span class="text-stone-300 flex-1">{{ gt.skill(s.name) }}</span>
+            <span class="text-stone-300 flex-1">{{ term(s.name, 'skill') }}</span>
             <span class="text-stone-200 font-medium">{{ formatModifier(s.bonus) }}</span>
           </div>
         </div>
@@ -330,17 +314,17 @@ const haPersonalita = computed(() => Boolean(
     <!-- ELENCHI: le pastiglie della pagina dei personaggi pronti -->
     <section v-if="char.weapons.length || char.armor" class="bg-stone-800 border border-stone-700 rounded-xl p-6">
       <h3 class="text-xl font-bold text-amber-400 mb-3 font-gothic">
-        <span aria-hidden="true">⚔️</span> {{ t('review.attacks') }}
+        <span aria-hidden="true">⚔️</span> {{ t('review.attacks', 'en') }}
       </h3>
       <p v-if="char.armor || char.shield" class="text-sm text-stone-300 mb-3">
-        {{ t('review.armorLabel') }}:
-        <strong class="text-stone-200">{{ char.armor ? gt.armorName(char.armor) : t('review.noArmor') }}</strong>
-        <span v-if="char.shield"> + {{ t('review.shieldBonus') }}</span>
+        {{ t('review.armorLabel', 'en') }}:
+        <strong class="text-stone-200">{{ char.armor ? term(char.armor, 'armor') : t('review.noArmor', 'en') }}</strong>
+        <span v-if="char.shield"> + {{ t('review.shieldBonus', 'en') }}</span>
       </p>
       <ul v-if="char.weapons.length" class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-sm">
         <li v-for="(w, i) in char.weapons" :key="i" class="flex items-center gap-2 text-stone-300">
           <span class="text-stone-500" aria-hidden="true">&bull;</span>
-          <span class="flex-1">{{ gt.weapon(w.name) }}</span>
+          <span class="flex-1">{{ term(w.name, 'weapon') }}</span>
           <span class="text-amber-400 font-medium">{{ formatModifier(w.attackBonus) }}</span>
           <span class="text-stone-400">{{ w.damage }}</span>
         </li>
@@ -349,90 +333,53 @@ const haPersonalita = computed(() => Boolean(
 
     <section v-if="char.equipment.length" class="bg-stone-800 border border-stone-700 rounded-xl p-6">
       <h3 class="text-xl font-bold text-amber-400 mb-3 font-gothic">
-        <span aria-hidden="true">🎒</span> {{ t('equipment.title') }}
+        <span aria-hidden="true">🎒</span> {{ t('equipment.title', 'en') }}
       </h3>
       <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-sm text-stone-300">
         <li v-for="(item, i) in char.equipment" :key="i" class="flex items-center gap-2">
-          <span class="text-stone-500" aria-hidden="true">&bull;</span> {{ gt.equipment(item) }}
+          <span class="text-stone-500" aria-hidden="true">&bull;</span> {{ term(item, 'equipment') }}
         </li>
       </ul>
     </section>
 
-    <section v-if="char.featuresTraits.length" class="bg-stone-800 border border-stone-700 rounded-xl p-6">
-      <h3 class="text-xl font-bold text-amber-400 mb-3 font-gothic">
-        <span aria-hidden="true">✨</span> {{ t('class.features') }}
-      </h3>
-      <div class="flex flex-wrap gap-2">
-        <span
-          v-for="(feat, i) in char.featuresTraits" :key="i"
-          class="bg-amber-900/30 text-amber-300 border border-amber-700/30 px-3 py-1 rounded-lg text-sm"
-        >{{ gt.feature(feat) }}</span>
-      </div>
-    </section>
-
-    <section v-if="char.spellcastingAbility" class="bg-stone-800 border border-stone-700 rounded-xl p-6">
-      <h3 class="text-xl font-bold text-amber-400 mb-3 font-gothic">
-        <span aria-hidden="true">🔮</span> {{ t('spells.title') }}
-      </h3>
-      <div class="flex flex-wrap gap-4 text-sm mb-3">
-        <span class="text-stone-300">{{ t('spells.spellSaveDC') }}: <strong class="text-amber-400">{{ dcIncantesimi }}</strong></span>
-        <span class="text-stone-300">{{ t('spells.spellAttackBonus') }}: <strong class="text-amber-400">{{ formatModifier(attaccoIncantesimi) }}</strong></span>
-      </div>
-      <div v-if="char.cantrips.length" class="mb-3">
-        <h4 class="text-sm text-stone-400 mb-1">{{ t('spells.cantrips') }}</h4>
-        <div class="flex flex-wrap gap-2">
-          <span
-            v-for="c in char.cantrips" :key="c"
-            class="bg-purple-900/30 text-purple-300 border border-purple-700/30 px-3 py-1 rounded-lg text-sm"
-          >{{ nomeIncantesimo(c) }}</span>
-        </div>
-      </div>
-      <div v-if="char.spellsKnown.length || char.spellsPrepared.length">
-        <h4 class="text-sm text-stone-400 mb-1">{{ t('spells.knownSpells') }}</h4>
-        <div class="flex flex-wrap gap-2">
-          <span
-            v-for="s in [...char.spellsKnown, ...char.spellsPrepared]" :key="s"
-            class="bg-purple-900/30 text-purple-300 border border-purple-700/30 px-3 py-1 rounded-lg text-sm"
-          >{{ nomeIncantesimo(s) }}</span>
-        </div>
-      </div>
-    </section>
+    <SheetFeatures :char="char" />
+    <SheetSpells :char="char" />
 
     <!-- Le sezioni d'ambientazione e di gioco di ruolo: qui sotto lo slot per
          chi ospita la scheda, che aggiunge quel che gli serve. -->
     <!-- Brancalonia: Brawling Info -->
     <div v-if="isBrancalonia" class="bg-stone-800 border border-amber-700/30 rounded-lg p-4 mb-4">
-      <h3 class="font-gothic font-semibold text-amber-400 mb-2">{{ t('details.brawling') }}</h3>
+      <h3 class="font-gothic font-semibold text-amber-400 mb-2">{{ t('details.brawling', 'en') }}</h3>
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
         <div>
-          <span class="text-stone-500">{{ t('details.size') }}:</span>
-          <span class="text-stone-200 ml-1">{{ gt.size(char.size || 'Medium') }}</span>
+          <span class="text-stone-500">{{ t('details.size', 'en') }}:</span>
+          <span class="text-stone-200 ml-1">{{ term(char.size || 'Medium', 'size') }}</span>
         </div>
         <div>
-          <span class="text-stone-500">{{ t('details.whacksLevel') }}:</span>
+          <span class="text-stone-500">{{ t('details.whacksLevel', 'en') }}:</span>
           <span class="text-stone-200 ml-1">{{ whacksDisplay }}</span>
         </div>
       </div>
       <div v-if="char.brawlingMoves.length" class="mt-2">
-        <span class="text-stone-500 text-sm">{{ t('details.brawlingMoves') }}:</span>
+        <span class="text-stone-500 text-sm">{{ t('details.brawlingMoves', 'en') }}:</span>
         <span class="text-stone-300 text-sm ml-1">{{ char.brawlingMoves.join(', ') }}</span>
       </div>
       <div v-if="char.misdeeds" class="mt-2">
-        <span class="text-stone-500 text-sm">{{ t('details.misdeeds') }}:</span>
+        <span class="text-stone-500 text-sm">{{ t('details.misdeeds', 'en') }}:</span>
         <span class="text-stone-300 text-sm ml-1">{{ char.misdeeds }}</span>
       </div>
     </div>
 
     <!-- Brancalonia: corredo da rissa -->
     <div v-if="brawlKit" class="bg-stone-800 border border-red-700/30 rounded-lg p-4 mb-4">
-      <h3 class="font-gothic font-semibold text-red-400 mb-2">{{ t('review.brawl') }}</h3>
+      <h3 class="font-gothic font-semibold text-red-400 mb-2">{{ t('review.brawl', 'en') }}</h3>
       <div class="grid grid-cols-2 gap-3 text-sm mb-2">
         <div>
-          <span class="text-stone-500">{{ t('review.moveSlots') }}:</span>
+          <span class="text-stone-500">{{ t('review.moveSlots', 'en') }}:</span>
           <span class="text-amber-400 font-bold ml-1">{{ brawlKit.slots }}</span>
         </div>
         <div>
-          <span class="text-stone-500">{{ t('review.knownMoves') }}:</span>
+          <span class="text-stone-500">{{ t('review.knownMoves', 'en') }}:</span>
           <span class="text-amber-400 font-bold ml-1">{{ brawlKit.moves }}</span>
         </div>
       </div>
@@ -441,14 +388,14 @@ const haPersonalita = computed(() => Boolean(
         <span class="block text-stone-400">{{ brawlKit.feature.description }}</span>
       </p>
       <p v-if="brawlKit.ace" class="text-sm mt-2">
-        <span class="text-stone-200">{{ t('review.ace') }}: {{ brawlKit.ace.name }}</span>
+        <span class="text-stone-200">{{ t('review.ace', 'en') }}: {{ brawlKit.ace.name }}</span>
         <span class="block text-stone-400">{{ brawlKit.ace.description }}</span>
       </p>
     </div>
 
     <!-- Brancalonia: talento razziale scelto -->
     <div v-if="displayFeat" class="bg-stone-800 border border-red-700/30 rounded-lg p-4 mb-4">
-      <h3 class="font-gothic font-semibold text-red-400 mb-2">{{ t('race.chooseFeat') }}</h3>
+      <h3 class="font-gothic font-semibold text-red-400 mb-2">{{ t('race.chooseFeat', 'en') }}</h3>
       <p class="text-stone-200 text-sm">{{ displayFeat.name }}</p>
       <ul class="mt-1 ml-4 list-disc text-stone-400 text-sm space-y-0.5">
         <li v-for="(b, i) in displayFeat.benefits" :key="i">
@@ -459,26 +406,26 @@ const haPersonalita = computed(() => Boolean(
 
     <!-- Apocalisse: Mark, Virtue, Sin, Humanity -->
     <div v-if="isApocalisse" class="bg-stone-800 border border-red-700/30 rounded-lg p-4 mb-4">
-      <h3 class="font-gothic font-semibold text-red-400 mb-2">{{ t('details.markSection') }}</h3>
+      <h3 class="font-gothic font-semibold text-red-400 mb-2">{{ t('details.markSection', 'en') }}</h3>
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
         <div>
-          <span class="text-stone-500">{{ t('details.mark') }}:</span>
+          <span class="text-stone-500">{{ t('details.mark', 'en') }}:</span>
           <span class="text-stone-200 ml-1">{{ displayMark }}</span>
         </div>
         <div v-if="displaySpirit">
-          <span class="text-stone-500">{{ t('details.markSpirit') }}:</span>
+          <span class="text-stone-500">{{ t('details.markSpirit', 'en') }}:</span>
           <span class="text-stone-200 ml-1">{{ displaySpirit }}</span>
         </div>
         <div>
-          <span class="text-stone-500">{{ t('details.virtue') }}:</span>
+          <span class="text-stone-500">{{ t('details.virtue', 'en') }}:</span>
           <span class="text-stone-200 ml-1">{{ displayVirtue }}</span>
         </div>
         <div>
-          <span class="text-stone-500">{{ t('details.sin') }}:</span>
+          <span class="text-stone-500">{{ t('details.sin', 'en') }}:</span>
           <span class="text-stone-200 ml-1">{{ displaySin }}</span>
         </div>
         <div>
-          <span class="text-stone-500">{{ t('details.humanity') }}:</span>
+          <span class="text-stone-500">{{ t('details.humanity', 'en') }}:</span>
           <span class="text-amber-400 font-bold ml-1">{{ char.humanity }}</span>
         </div>
       </div>
@@ -486,23 +433,23 @@ const haPersonalita = computed(() => Boolean(
 
     <section v-if="haPersonalita" class="bg-stone-800 border border-stone-700 rounded-xl p-6">
       <h3 class="text-xl font-bold text-amber-400 mb-3 font-gothic">
-        <span aria-hidden="true">🎭</span> {{ t('blog.personalityTitle') }}
+        <span aria-hidden="true">🎭</span> {{ t('blog.personalityTitle', 'en') }}
       </h3>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
         <div v-if="char.personalityTraits" class="bg-stone-900/50 rounded-lg p-3">
-          <span class="text-stone-400 block mb-1">{{ t('background.personalityTraits') }}</span>
+          <span class="text-stone-400 block mb-1">{{ t('background.personalityTraits', 'en') }}</span>
           <span class="text-stone-300">{{ testo('personalityTraits') }}</span>
         </div>
         <div v-if="char.ideals" class="bg-stone-900/50 rounded-lg p-3">
-          <span class="text-stone-400 block mb-1">{{ t('background.ideals') }}</span>
+          <span class="text-stone-400 block mb-1">{{ t('background.ideals', 'en') }}</span>
           <span class="text-stone-300">{{ testo('ideals') }}</span>
         </div>
         <div v-if="char.bonds" class="bg-stone-900/50 rounded-lg p-3">
-          <span class="text-stone-400 block mb-1">{{ t('background.bonds') }}</span>
+          <span class="text-stone-400 block mb-1">{{ t('background.bonds', 'en') }}</span>
           <span class="text-stone-300">{{ testo('bonds') }}</span>
         </div>
         <div v-if="char.flaws" class="bg-stone-900/50 rounded-lg p-3">
-          <span class="text-stone-400 block mb-1">{{ t('background.flaws') }}</span>
+          <span class="text-stone-400 block mb-1">{{ t('background.flaws', 'en') }}</span>
           <span class="text-stone-300">{{ testo('flaws') }}</span>
         </div>
       </div>
@@ -510,17 +457,19 @@ const haPersonalita = computed(() => Boolean(
 
     <section v-if="haAspetto" class="bg-stone-800 border border-stone-700 rounded-xl p-6">
       <h3 class="text-xl font-bold text-amber-400 mb-3 font-gothic">
-        <span aria-hidden="true">👤</span> {{ t('details.appearance') }}
+        <span aria-hidden="true">👤</span> {{ t('details.appearance', 'en') }}
       </h3>
       <dl class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
-        <div v-if="char.age"><dt class="text-stone-400">{{ t('details.age') }}</dt><dd class="text-stone-300">{{ testo('age') }}</dd></div>
-        <div v-if="char.height"><dt class="text-stone-400">{{ t('details.height') }}</dt><dd class="text-stone-300">{{ char.height }}</dd></div>
-        <div v-if="char.weight"><dt class="text-stone-400">{{ t('details.weight') }}</dt><dd class="text-stone-300">{{ char.weight }}</dd></div>
-        <div v-if="char.eyes"><dt class="text-stone-400">{{ t('details.eyes') }}</dt><dd class="text-stone-300">{{ testo('eyes') }}</dd></div>
-        <div v-if="char.hair"><dt class="text-stone-400">{{ t('details.hair') }}</dt><dd class="text-stone-300">{{ testo('hair') }}</dd></div>
-        <div v-if="char.skin"><dt class="text-stone-400">{{ t('details.skin') }}</dt><dd class="text-stone-300">{{ testo('skin') }}</dd></div>
+        <div v-if="char.age"><dt class="text-stone-400">{{ t('details.age', 'en') }}</dt><dd class="text-stone-300">{{ testo('age') }}</dd></div>
+        <div v-if="char.height"><dt class="text-stone-400">{{ t('details.height', 'en') }}</dt><dd class="text-stone-300">{{ char.height }}</dd></div>
+        <div v-if="char.weight"><dt class="text-stone-400">{{ t('details.weight', 'en') }}</dt><dd class="text-stone-300">{{ char.weight }}</dd></div>
+        <div v-if="char.eyes"><dt class="text-stone-400">{{ t('details.eyes', 'en') }}</dt><dd class="text-stone-300">{{ testo('eyes') }}</dd></div>
+        <div v-if="char.hair"><dt class="text-stone-400">{{ t('details.hair', 'en') }}</dt><dd class="text-stone-300">{{ testo('hair') }}</dd></div>
+        <div v-if="char.skin"><dt class="text-stone-400">{{ t('details.skin', 'en') }}</dt><dd class="text-stone-300">{{ testo('skin') }}</dd></div>
       </dl>
     </section>
+
+    <RestControls v-if="interactive" />
 
     <slot name="azioni" />
   </div>
