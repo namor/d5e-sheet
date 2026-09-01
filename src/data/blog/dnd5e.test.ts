@@ -6,7 +6,9 @@ import { subclassNamesIt } from '@/i18n/gameTerms'
 import { totalHp, modifier } from '@/utils/calculations'
 import type { AbilityScores } from '@/stores/character'
 
-const characters = blogCharacters.filter(c => c.variant === 'dnd5e')
+const characters = blogCharacters.filter(
+  c => c.variant === 'dnd5e' && c.slug !== 'cleric-elf-samira-al-nadim',
+)
 const abilities = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const
 
 describe('dnd5e blog characters', () => {

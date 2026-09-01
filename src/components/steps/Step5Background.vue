@@ -31,8 +31,7 @@ const gt = useGameTerms()
 
 /** Translate a background name. Uses nameOriginal for variant backgrounds, gameTerms for D&D 5e. */
 function bgDisplayName(bg: Background): string {
-  if ((bg as any).nameOriginal) return (bg as any).nameOriginal
-  return gt.background(bg.name)
+  return bg.nameOriginal ?? gt.background(bg.name)
 }
 
 function skillDisplayName(skillId: string): string {

@@ -139,6 +139,9 @@ export const classes: readonly CharacterClass[] = [
         description: 'A path that channels rage into a violent battle frenzy.',
         features: [
           { id: 'frenzy', name: 'Frenzy', level: 3, description: 'You can go into a frenzy when you rage. If you do so, for the duration of your rage you can make a single melee weapon attack as a bonus action on each of your turns after this one. When your rage ends, you suffer one level of exhaustion.' },
+          { id: 'mindless-rage', name: 'Mindless Rage', level: 6, description: 'You can\'t be charmed or frightened while raging. If you are charmed or frightened when you enter your rage, the effect is suspended for the duration of the rage.' },
+          { id: 'intimidating-presence', name: 'Intimidating Presence', level: 10, description: 'As an action, you can frighten a creature within 30 feet that can see or hear you. It must succeed on a Wisdom saving throw (DC 8 + your proficiency bonus + your Charisma modifier) or be frightened of you until the end of your next turn. You can use your action on subsequent turns to extend the duration. If it succeeds, you can\'t use this feature on that creature again for 24 hours.' },
+          { id: 'retaliation', name: 'Retaliation', level: 14, description: 'When you take damage from a creature within 5 feet of you, you can use your reaction to make a melee weapon attack against that creature.' },
         ],
       },
     ],
@@ -216,6 +219,8 @@ export const classes: readonly CharacterClass[] = [
         features: [
           { id: 'bonus-proficiencies-lore', name: 'Bonus Proficiencies', level: 3, description: 'You gain proficiency with three skills of your choice.' },
           { id: 'cutting-words', name: 'Cutting Words', level: 3, description: 'You learn how to use your wit to distract, confuse, and otherwise sap the confidence and competence of others. When a creature you can see within 60 feet makes an attack roll, ability check, or damage roll, you can use your reaction to expend one Bardic Inspiration die, rolling it and subtracting the result from the creature\'s roll.' },
+          { id: 'additional-magical-secrets', name: 'Additional Magical Secrets', level: 6, description: 'You learn two spells of your choice from any class. A spell you choose must be of a level you can cast, as shown on the Bard table, or a cantrip. The chosen spells count as bard spells for you and don\'t count against the number of bard spells you know.' },
+          { id: 'peerless-skill', name: 'Peerless Skill', level: 14, description: 'When you make an ability check, you can expend one use of Bardic Inspiration. Roll the Bardic Inspiration die and add the number rolled to your ability check. You can choose to do so after you roll the d20, but before the DM says whether the check succeeds or fails.' },
         ],
       },
     ],
@@ -284,6 +289,10 @@ export const classes: readonly CharacterClass[] = [
         features: [
           { id: 'bonus-proficiency-life', name: 'Bonus Proficiency', level: 1, description: 'When you choose this domain at 1st level, you gain proficiency with heavy armor.' },
           { id: 'disciple-of-life', name: 'Disciple of Life', level: 1, description: 'Your healing spells are more effective. Whenever you use a spell of 1st level or higher to restore hit points to a creature, the creature regains additional hit points equal to 2 + the spell\'s level.' },
+          { id: 'preserve-life', name: 'Preserve Life', level: 2, description: 'As an action, you present your holy symbol and evoke healing energy that can restore a number of hit points equal to five times your cleric level. Choose any creatures within 30 feet of you, and divide those hit points among them. This feature can restore a creature to no more than half of its hit point maximum. You can\'t use this feature on an undead or a construct. It expends a use of Channel Divinity.' },
+          { id: 'blessed-healer', name: 'Blessed Healer', level: 6, description: 'When you cast a spell of 1st level or higher that restores hit points to a creature other than you, you regain hit points equal to 2 + the spell\'s level.' },
+          { id: 'divine-strike', name: 'Divine Strike', level: 8, description: 'Once on each of your turns when you hit a creature with a weapon attack, you can cause the attack to deal an extra 1d8 radiant damage. When you reach 14th level, the extra damage increases to 2d8.' },
+          { id: 'supreme-healing', name: 'Supreme Healing', level: 17, description: 'When you would normally roll one or more dice to restore hit points with a spell, you instead use the highest number possible for each die.' },
         ],
       },
     ],
@@ -347,6 +356,10 @@ export const classes: readonly CharacterClass[] = [
         features: [
           { id: 'bonus-cantrip-land', name: 'Bonus Cantrip', level: 2, description: 'You learn one additional druid cantrip of your choice.' },
           { id: 'natural-recovery', name: 'Natural Recovery', level: 2, description: 'During a short rest, you choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your druid level (rounded up), and none of the slots can be 6th level or higher.' },
+          { id: 'circle-spells', name: 'Circle Spells', level: 3, description: 'Your mystical connection to the land infuses you with the ability to cast certain spells. At 3rd, 5th, 7th, and 9th level you gain access to circle spells connected to the land where you became a druid. Once you gain access to a circle spell, you always have it prepared, and it doesn\'t count against the number of spells you can prepare each day.' },
+          { id: 'lands-stride', name: 'Land\'s Stride', level: 6, description: 'Moving through nonmagical difficult terrain costs you no extra movement. You can also pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard. You have advantage on saving throws against plants that are magically created or manipulated to impede movement.' },
+          { id: 'natures-ward', name: 'Nature\'s Ward', level: 10, description: 'You can\'t be charmed or frightened by elementals or fey, and you are immune to poison and disease.' },
+          { id: 'natures-sanctuary', name: 'Nature\'s Sanctuary', level: 14, description: 'When a beast or plant creature attacks you, that creature must make a Wisdom saving throw against your druid spell save DC. On a failed save, the creature must choose a different target, or the attack automatically misses. On a successful save, the creature is immune to this effect for 24 hours. The creature is aware of this effect before it makes its attack against you.' },
         ],
       },
     ],
@@ -415,6 +428,10 @@ export const classes: readonly CharacterClass[] = [
         description: 'The archetypal Champion focuses on the development of raw physical power honed to deadly perfection.',
         features: [
           { id: 'improved-critical', name: 'Improved Critical', level: 3, description: 'Your weapon attacks score a critical hit on a roll of 19 or 20.' },
+          { id: 'remarkable-athlete', name: 'Remarkable Athlete', level: 7, description: 'You can add half your proficiency bonus (round up) to any Strength, Dexterity, or Constitution check you make that doesn\'t already use your proficiency bonus. When you make a running long jump, the distance you can cover increases by a number of feet equal to your Strength modifier.' },
+          { id: 'additional-fighting-style', name: 'Additional Fighting Style', level: 10, description: 'You can choose a second option from the Fighting Style class feature.' },
+          { id: 'superior-critical', name: 'Superior Critical', level: 15, description: 'Your weapon attacks score a critical hit on a roll of 18–20.' },
+          { id: 'survivor', name: 'Survivor', level: 18, description: 'You attain the pinnacle of resilience in battle. At the start of each of your turns, you regain hit points equal to 5 + your Constitution modifier if you have no more than half of your hit points left. You don\'t gain this benefit if you have 0 hit points.' },
         ],
       },
     ],
@@ -479,6 +496,9 @@ export const classes: readonly CharacterClass[] = [
         description: 'Monks who follow the Way of the Open Hand are the ultimate masters of martial arts combat.',
         features: [
           { id: 'open-hand-technique', name: 'Open Hand Technique', level: 3, description: 'Whenever you hit a creature with one of the attacks granted by your Flurry of Blows, you can impose one of several effects: the target must succeed on a DEX save or be knocked prone, make a STR save or be pushed up to 15 feet, or it cannot take reactions until the end of your next turn.' },
+          { id: 'wholeness-of-body', name: 'Wholeness of Body', level: 6, description: 'You gain the ability to heal yourself. As an action, you can regain hit points equal to three times your monk level. You must finish a long rest before you can use this feature again.' },
+          { id: 'tranquility', name: 'Tranquility', level: 11, description: 'At the end of a long rest, you gain the effect of a sanctuary spell that lasts until the start of your next long rest (the spell can end early as normal). The saving throw DC for the spell equals 8 + your proficiency bonus + your Wisdom modifier.' },
+          { id: 'quivering-palm', name: 'Quivering Palm', level: 17, description: 'When you hit a creature with an unarmed strike, you can spend 3 ki points to start these imperceptible vibrations, which last for a number of days equal to your monk level. When you use this feature, you also learn the creature\'s current hit points. You can have only one creature under the effect of this feature at a time. On a later turn, you can use your action to end the vibrations: the creature must make a Constitution saving throw. On a failed save, it is reduced to 0 hit points; on a successful save, it takes 10d10 necrotic damage.' },
         ],
       },
     ],
@@ -546,6 +566,9 @@ export const classes: readonly CharacterClass[] = [
         features: [
           { id: 'sacred-weapon', name: 'Channel Divinity: Sacred Weapon', level: 3, description: 'As an action, you can imbue one weapon you are holding with positive energy. For 1 minute, you add your Charisma modifier to attack rolls made with that weapon (minimum bonus of +1). The weapon also emits bright light in a 20-foot radius.' },
           { id: 'turn-the-unholy', name: 'Channel Divinity: Turn the Unholy', level: 3, description: 'As an action, each fiend or undead that can see or hear you within 30 feet must make a Wisdom saving throw. If the creature fails, it is turned for 1 minute or until it takes damage.' },
+          { id: 'aura-of-devotion', name: 'Aura of Devotion', level: 7, description: 'You and friendly creatures within 10 feet of you can\'t be charmed while you are conscious. At 18th level, the range of this aura increases to 30 feet.' },
+          { id: 'purity-of-spirit', name: 'Purity of Spirit', level: 15, description: 'You are always under the effects of a protection from evil and good spell.' },
+          { id: 'holy-nimbus', name: 'Holy Nimbus', level: 20, description: 'As an action, you can emanate an aura of sunlight. For 1 minute, bright light shines from you in a 30-foot radius, and dim light shines 30 feet beyond that. Whenever an enemy creature starts its turn in the bright light, the creature takes 10 radiant damage. In addition, for the duration, you have advantage on saving throws against spells cast by fiends or undead. Once you use this feature, you can\'t use it again until you finish a long rest.' },
         ],
       },
     ],
@@ -613,6 +636,9 @@ export const classes: readonly CharacterClass[] = [
         description: 'Emulating the Hunter archetype means accepting your place as a bulwark between civilization and the terrors of the wilderness.',
         features: [
           { id: 'hunters-prey', name: 'Hunter\'s Prey', level: 3, description: 'You gain one of the following features of your choice: Colossus Slayer (extra 1d8 damage once per turn to injured targets), Giant Killer (reaction attack when Large or larger creature misses you), or Horde Breaker (additional attack against a second creature near your first target).' },
+          { id: 'defensive-tactics', name: 'Defensive Tactics', level: 7, description: 'You gain one of the following features of your choice: Escape the Horde (opportunity attacks against you are made with disadvantage), Multiattack Defense (when a creature hits you with an attack, you gain +4 AC against subsequent attacks from that creature until the start of your next turn), or Steel Will (advantage on saving throws against being frightened).' },
+          { id: 'multiattack', name: 'Multiattack', level: 11, description: 'You gain one of the following features of your choice: Volley (as an action, make a ranged attack against any number of creatures within 10 feet of a point you can see within your weapon\'s range) or Whirlwind Attack (as an action, make a melee attack against any number of creatures within 5 feet of you).' },
+          { id: 'superior-hunters-defense', name: 'Superior Hunter\'s Defense', level: 15, description: 'You gain one of the following features of your choice: Evasion (Dexterity save for half damage: no damage on a success, half on a failure), Stand Against the Tide (when a creature misses you with a melee attack, you can use your reaction to force it to repeat the attack against another creature), or Uncanny Dodge (reaction to halve the damage of an attack that hits you).' },
         ],
       },
     ],
@@ -683,6 +709,9 @@ export const classes: readonly CharacterClass[] = [
         features: [
           { id: 'fast-hands', name: 'Fast Hands', level: 3, description: 'You can use the bonus action granted by your Cunning Action to make a Dexterity (Sleight of Hand) check, use your thieves\' tools to disarm a trap or open a lock, or take the Use an Object action.' },
           { id: 'second-story-work', name: 'Second-Story Work', level: 3, description: 'You gain the ability to climb faster than normal; climbing no longer costs you extra movement. In addition, when you make a running jump, the distance you cover increases by a number of feet equal to your Dexterity modifier.' },
+          { id: 'supreme-sneak', name: 'Supreme Sneak', level: 9, description: 'You have advantage on a Dexterity (Stealth) check if you move no more than half your speed on the same turn.' },
+          { id: 'use-magic-device', name: 'Use Magic Device', level: 13, description: 'You have learned enough about the workings of magic that you can improvise the use of items even when they are not intended for you. You ignore all class, race, and level requirements on the use of magic items.' },
+          { id: 'thiefs-reflexes', name: 'Thief\'s Reflexes', level: 17, description: 'You have become adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal initiative and your second turn at your initiative minus 10. You can\'t use this feature when you are surprised.' },
         ],
       },
     ],
@@ -743,6 +772,9 @@ export const classes: readonly CharacterClass[] = [
         features: [
           { id: 'dragon-ancestor', name: 'Dragon Ancestor', level: 1, description: 'You choose one type of dragon as your ancestor. The damage type associated with your draconic ancestry is used by features you gain later. You can speak, read, and write Draconic, and your proficiency bonus is doubled for Charisma checks when interacting with dragons.' },
           { id: 'draconic-resilience', name: 'Draconic Resilience', level: 1, description: 'As magic flows through your body, it causes physical traits of your dragon ancestors to emerge. Your hit point maximum increases by 1 for each sorcerer level. Additionally, when you aren\'t wearing armor, your AC equals 13 + your Dexterity modifier.' },
+          { id: 'elemental-affinity', name: 'Elemental Affinity', level: 6, description: 'When you cast a spell that deals damage of the type associated with your draconic ancestry, you can add your Charisma modifier to one damage roll of that spell. At the same time, you can spend 1 sorcery point to gain resistance to that damage type for 1 hour.' },
+          { id: 'dragon-wings', name: 'Dragon Wings', level: 14, description: 'You gain the ability to sprout a pair of dragon wings from your back, gaining a flying speed equal to your current speed. You can create these wings as a bonus action on your turn. They last until you dismiss them as a bonus action on your turn. You can\'t manifest your wings while wearing armor unless the armor is made to accommodate them, and clothing not made to accommodate your wings might be destroyed when you manifest them.' },
+          { id: 'draconic-presence', name: 'Draconic Presence', level: 18, description: 'As an action, you can spend 5 sorcery points to draw on this power and exude an aura of awe or fear (your choice) to a distance of 60 feet. For 1 minute or until you lose your concentration (as if concentrating on a spell), each hostile creature that starts its turn in this aura must succeed on a Wisdom saving throw or be charmed (if you chose awe) or frightened (if you chose fear) until the aura ends. A creature that succeeds on this saving throw is immune to your aura for 24 hours. Once you use this feature, you can\'t use it again until you finish a long rest unless you spend 5 sorcery points.' },
         ],
       },
     ],
@@ -807,6 +839,9 @@ export const classes: readonly CharacterClass[] = [
         features: [
           { id: 'fiend-expanded-spells', name: 'Expanded Spell List', level: 1, description: 'The Fiend lets you choose from an expanded list of spells when you learn a warlock spell. The following spells are added to the warlock spell list for you: burning hands and command (1st), blindness/deafness and scorching ray (2nd), fireball and stinking cloud (3rd), fire shield and wall of fire (4th), flame strike and hallow (5th).' },
           { id: 'dark-ones-blessing', name: 'Dark One\'s Blessing', level: 1, description: 'When you reduce a hostile creature to 0 hit points, you gain temporary hit points equal to your Charisma modifier + your warlock level (minimum of 1).' },
+          { id: 'dark-ones-own-luck', name: 'Dark One\'s Own Luck', level: 6, description: 'When you make an ability check or a saving throw, you can use this feature to add 1d10 to your roll. You can do so after seeing the initial roll but before any of the roll\'s effects occur. Once you use this feature, you can\'t use it again until you finish a short or long rest.' },
+          { id: 'fiendish-resilience', name: 'Fiendish Resilience', level: 10, description: 'You can choose one damage type when you finish a short or long rest. You gain resistance to that damage type until you choose a different one with this feature. Damage from magical weapons or silver weapons ignores this resistance.' },
+          { id: 'hurl-through-hell', name: 'Hurl Through Hell', level: 14, description: 'When you hit a creature with an attack, you can use this feature to instantly transport the target through the lower planes. The creature disappears and hurtles through a nightmare landscape. At the end of your next turn, the target returns to the space it previously occupied, or the nearest unoccupied space. If the target isn\'t a fiend, it takes 10d10 psychic damage as it reels from its horrific experience. Once you use this feature, you can\'t use it again until you finish a long rest.' },
         ],
       },
     ],
@@ -865,6 +900,9 @@ export const classes: readonly CharacterClass[] = [
         features: [
           { id: 'evocation-savant', name: 'Evocation Savant', level: 2, description: 'The gold and time you must spend to copy an evocation spell into your spellbook is halved.' },
           { id: 'sculpt-spells', name: 'Sculpt Spells', level: 2, description: 'You can create pockets of relative safety within the effects of your evocation spells. When you cast an evocation spell that affects other creatures you can see, you can choose a number of them equal to 1 + the spell\'s level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save.' },
+          { id: 'potent-cantrip', name: 'Potent Cantrip', level: 6, description: 'When a creature succeeds on a saving throw against your cantrip, the creature takes half the cantrip\'s damage (if any) but suffers no additional effect from the cantrip.' },
+          { id: 'empowered-evocation', name: 'Empowered Evocation', level: 10, description: 'You can add your Intelligence modifier to one damage roll of any wizard evocation spell you cast.' },
+          { id: 'overchannel', name: 'Overchannel', level: 14, description: 'When you cast a wizard spell of 1st through 5th level that deals damage, you can deal maximum damage with that spell. The first time you do so, you suffer no adverse effect. If you use this feature again before you finish a long rest, you take 2d12 necrotic damage for each level of the spell, immediately after you cast it. Each time you use this feature again before finishing a long rest, the necrotic damage per spell level increases by 1d12. This damage ignores resistance and immunity.' },
         ],
       },
     ],

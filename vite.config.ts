@@ -96,6 +96,7 @@ export default defineConfig({
           'assets/favicon-*.svg',
           'assets/game-dnd5e-spells-it-*.js',
           'assets/game-dnd24-spells-it-*.js',
+          'assets/pdf-lib-*.js',
         ],
         runtimeCaching: [
           {
@@ -115,6 +116,17 @@ export default defineConfig({
             options: {
               cacheName: 'spell-text-it',
               expiration: { maxEntries: 4, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
+          {
+            // Come i template PDF qui sopra, pdf-lib serve solo al primo
+            // export. Tenerlo fuori dal precache evita circa 177 KB gzip a chi
+            // non esporta; dopo il primo uso resta disponibile offline.
+            urlPattern: /\/assets\/pdf-lib-[^/]+\.js$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'pdf-lib',
+              expiration: { maxEntries: 2, maxAgeSeconds: 60 * 60 * 24 * 30 },
             },
           },
         ],

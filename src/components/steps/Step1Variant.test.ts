@@ -28,12 +28,12 @@ describe('passo della variante', () => {
     expect(heading.classes()).toContain('text-2xl')
   })
 
-  it('lascia le quattro schede a due stati com\'erano, non le converte in .bsc-opt', () => {
+  it('lascia le due schede a due stati com\'erano, non le converte in .bsc-opt', () => {
     // .bsc-opt del DS presuppone l'attributo disabled nativo, che toglie il
     // controllo dalla tabulazione; qui il contratto è aria-checked.
     const wrapper = mountStep()
     const cards = wrapper.findAll('[role="radio"]')
-    expect(cards).toHaveLength(4)
+    expect(cards).toHaveLength(2)
     for (const card of cards) {
       expect(card.classes()).not.toContain('bsc-opt')
       expect(card.attributes('aria-checked')).toBeDefined()

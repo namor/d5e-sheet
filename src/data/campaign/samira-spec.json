@@ -1,0 +1,1488 @@
+{
+  "meta": {
+    "character": "Samira al-Nadim",
+    "ddbCharacterId": 152939718,
+    "ddbUrl": "https://www.dndbeyond.com/characters/152939718",
+    "player": "princenamor",
+    "campaign": {
+      "id": 7032834,
+      "name": "The Regrettables",
+      "dmUsername": "JudeLimus"
+    },
+    "ddbDateModified": "2026-08-30T18:16:16.085Z",
+    "extractedAt": "2026-08-31",
+    "sources": [
+      "D&D Beyond character 152939718 (live dump)",
+      "Campaign Google Sheet appearance (age/height/weight/hair) — D&D Beyond appearance fields are empty"
+    ],
+    "copyright": "Clarity Domain flavor and features, and all custom item text, are campaign/homebrew and stored in full. MotM Eladrin, XGE, Tasha, SCAG, and PHB/ToA flavor text is not copied. Racial traits use the campaign-sheet paraphrase already in the pack, plus mechanical facts (speed 30 ft, size Medium, creature type). Spell and PHB item bodies live in the SRD catalog, not here. Hero's Journey Boon and Dark Bargain are empty GM slots; their option menus are not stored.",
+    "gaps": [
+      "D&D Beyond personality, ideals, bonds, flaws, backstory, allies, and appearance are empty.",
+      "Age 20, height 175 cm, weight 48 kg, hair White come from the campaign sheet, not D&D Beyond.",
+      "Prepared spells on D&D Beyond: 10. Cleric prepared budget is Wisdom modifier + level = 9. None are marked always-prepared; Clarity has no domain-spell list on D&D Beyond.",
+      "Insight has expertise (Luminous Insight) but D&D Beyond lists no separate Insight proficiency modifier. Cleric skill picks are History and Persuasion; Sage picks are Arcana and Medicine.",
+      "Arcane Abjuration is an action on the live character but is not a Clarity Domain class feature in the D&D Beyond subclass definition.",
+      "Hero's Journey Boon and Dark Bargain are present as empty GM-discretion feats (no option chosen).",
+      "Spell-slot used/available fields in the dump are 0; Cleric 6 slots are the PHB table 4/3/3."
+    ]
+  },
+  "identity": {
+    "name": "Samira al-Nadim",
+    "playerName": "princenamor",
+    "campaign": "The Regrettables",
+    "alignmentId": 4,
+    "alignment": "ln",
+    "alignmentLabel": "Lawful Neutral",
+    "faith": "",
+    "gender": null,
+    "inspiration": false,
+    "appearance": {
+      "ddb": {
+        "age": null,
+        "hair": null,
+        "eyes": null,
+        "skin": null,
+        "height": null,
+        "weight": null
+      },
+      "campaignSheet": {
+        "age": "20",
+        "hair": "White",
+        "height": "175 cm",
+        "weight": "48 kg",
+        "eyes": "",
+        "skin": ""
+      }
+    },
+    "notes": {
+      "allies": null,
+      "personalPossessions": null,
+      "otherHoldings": null,
+      "organizations": null,
+      "enemies": null,
+      "backstory": null,
+      "otherNotes": null
+    },
+    "personality": {
+      "personalityTraits": null,
+      "ideals": null,
+      "bonds": null,
+      "flaws": null,
+      "appearance": null
+    }
+  },
+  "build": {
+    "level": 6,
+    "xp": 900,
+    "class": "Cleric",
+    "subclass": "Clarity Domain",
+    "subclassIsHomebrew": true,
+    "isStartingClass": true,
+    "hitDiceUsed": 0,
+    "hitDie": 8,
+    "background": "Sage",
+    "backgroundFeature": "Researcher",
+    "backgroundFeatureDescription": "When you attempt to learn or recall a piece of lore, if you do not know that information, you often know where and from whom you can obtain it. Usually, this information comes from a library, scriptorium, university, or a sage or other learned person or creature. Your DM might rule that the knowledge you seek is secreted away in an almost inaccessible place, or that it simply cannot be found. Unearthing the deepest secrets of the multiverse can require an adventure or even a whole campaign.",
+    "backgroundSkillPicks": [
+      "arcana",
+      "medicine"
+    ],
+    "backgroundLanguagePicks": [
+      "Sylvan",
+      "Draconic"
+    ],
+    "backgroundPhbDefaultSkills": [
+      "arcana",
+      "history"
+    ],
+    "race": {
+      "ddbFullName": "Eladrin",
+      "ddbIsSubRace": false,
+      "ddbBaseName": "Eladrin",
+      "ddbIsHomebrew": false,
+      "ddbIsLegacy": false,
+      "appRace": "elf",
+      "appSubrace": "eladrin",
+      "note": "D&D Beyond uses MotM Eladrin as a standalone race. The app nests Eladrin as an Elf subrace so the SRD Elf chassis stays official."
+    },
+    "size": "Medium",
+    "creatureType": "Humanoid (counts as an elf)",
+    "speed": {
+      "walk": 30,
+      "fly": 0,
+      "burrow": 0,
+      "swim": 0,
+      "climb": 0
+    },
+    "senses": {
+      "darkvisionFt": 60
+    },
+    "eladrinSeason": "Autumn",
+    "feyStepSaveAbility": "wis",
+    "configuration": {
+      "abilityScoreType": 3,
+      "abilityScoreTypeNote": "3 = custom / arranged scores on D&D Beyond (not standard array). Stats dump as 12/13/12/12/13/13 before racial and ASI.",
+      "startingEquipmentType": 3,
+      "hitPointType": 2,
+      "hitPointTypeNote": "Manual / fixed HP. Max HP 33 = baseHitPoints 19 + bonusHitPoints 8 + Con modifier × level (1×6)."
+    }
+  },
+  "abilities": {
+    "ddbBase": {
+      "str": 12,
+      "dex": 13,
+      "con": 12,
+      "int": 12,
+      "wis": 13,
+      "cha": 13
+    },
+    "racial": {
+      "dex": 1,
+      "wis": 2
+    },
+    "racialNote": "MotM +1/+1/+1: Dexterity, Wisdom, Wisdom.",
+    "asiLevel4": {
+      "wis": 2
+    },
+    "asiNote": "4th-level Ability Score Improvement: Wisdom +2 (not a feat).",
+    "finals": {
+      "str": 12,
+      "dex": 14,
+      "con": 12,
+      "int": 12,
+      "wis": 17,
+      "cha": 13
+    },
+    "modifiers": {
+      "str": 1,
+      "dex": 2,
+      "con": 1,
+      "int": 1,
+      "wis": 3,
+      "cha": 1
+    },
+    "proficiencyBonus": 3,
+    "appStorageNote": "The live CharacterData stores abilityScores 12/14/12/12/14/13 and racialBonuses wis+3 so the same finals display without a MotM three-score picker."
+  },
+  "combat": {
+    "maxHp": 33,
+    "currentHp": 33,
+    "tempHp": 0,
+    "removedHitPoints": 0,
+    "baseHitPoints": 19,
+    "bonusHitPoints": 8,
+    "overrideHitPoints": null,
+    "ac": 18,
+    "acNote": "Scale Mail 14 + Dex cap 2 + Shield 2.",
+    "initiative": 2,
+    "speedFt": 30,
+    "speedMeters": 9,
+    "hitDice": {
+      "die": 8,
+      "total": 6,
+      "used": 0
+    },
+    "deathSaves": {
+      "failCount": 0,
+      "successCount": 0,
+      "isStabilized": false
+    },
+    "spellSaveDc": 14,
+    "spellAttackBonus": 6,
+    "spellSlots": {
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "channelDivinity": {
+      "max": 2,
+      "used": 0,
+      "recharge": "Short Rest"
+    },
+    "radiantReveal": {
+      "max": 1,
+      "used": 0,
+      "recharge": "Long Rest"
+    },
+    "feyStep": {
+      "maxFormula": "proficiency bonus",
+      "maxAtLevel6": 3,
+      "used": 0,
+      "recharge": "Long Rest",
+      "useProficiencyBonus": true
+    },
+    "harnessDivinePower": {
+      "max": 2,
+      "recharge": "Long Rest",
+      "used": 0
+    }
+  },
+  "proficiencies": {
+    "skills": [
+      "arcana",
+      "history",
+      "insight",
+      "medicine",
+      "perception",
+      "persuasion"
+    ],
+    "skillSources": {
+      "arcana": "Sage (custom pick; PHB Sage is Arcana and History)",
+      "medicine": "Sage (custom pick)",
+      "history": "Cleric skill",
+      "persuasion": "Cleric skill",
+      "perception": "Keen Senses",
+      "insight": "Luminous Insight (expertise; D&D Beyond has no separate proficiency modifier)"
+    },
+    "expertise": [
+      "insight"
+    ],
+    "saves": [
+      "wis",
+      "cha"
+    ],
+    "armor": [
+      "light armor",
+      "medium armor",
+      "shields"
+    ],
+    "weapons": [
+      "simple weapons",
+      "spear"
+    ],
+    "tools": [
+      "Poisoner's Kit"
+    ],
+    "languages": [
+      "Common",
+      "Draconic",
+      "Infernal",
+      "Sylvan"
+    ],
+    "languageSources": {
+      "Common": "Eladrin (granted)",
+      "Infernal": "Eladrin language choice",
+      "Sylvan": "Sage",
+      "Draconic": "Sage"
+    }
+  },
+  "clarityDomain": {
+    "name": "Clarity Domain",
+    "isHomebrew": true,
+    "description": "Clerics of the Clarity Domain are seekers of truth and guardians against deception. They draw their divine power from deities who value clear thought, unveiled knowledge, and the dispelling of illusions. These clerics are masters of insight, able to pierce through falsehoods and reveal hidden truths. They serve as beacons of understanding, bringing clarity to chaotic situations and protecting others from mental manipulation. Their devotion to truth empowers them to see the world as it truly is, and to help others do the same.",
+    "expandedCantrips": [
+      "Primal Savagery",
+      "Produce Flame"
+    ],
+    "expandedCantripsNote": "On the campaign sheet as extra cleric cantrips. Samira has not chosen them; her four cantrips are Guidance, Thaumaturgy, Toll the Dead, and Mending.",
+    "domainSpellsOnDdb": [],
+    "features": [
+      {
+        "id": "luminous-insight",
+        "name": "Luminous Insight",
+        "level": 1,
+        "description": "You gain expertise in the insight skill. Additionally, you have advantage when you make a Wisdom perception check to locate hidden objects or creatures.",
+        "origin": "Clarity Domain (homebrew)"
+      },
+      {
+        "id": "arcane-abjuration",
+        "name": "Arcane Abjuration",
+        "level": 2,
+        "description": "Channel Divinity: as an action, present your holy symbol. One celestial, elemental, fey, or fiend that can see and hear you within 30 feet must succeed on a Wisdom saving throw or be turned for 1 minute or until it takes any damage. A turned creature must spend its turns moving away from you, can't take reactions, and can only Dash (or Dodge if it can't move). Starting at 5th level, a creature that fails may instead be banished if its CR is at or below: 5th CR 1/2, 8th CR 1, 11th CR 2, 14th CR 3, 17th CR 4.",
+        "origin": "On the live D&D Beyond character as a Channel Divinity action; not in the Clarity Domain homebrew feature list. Kept here because the campaign sheet uses it."
+      },
+      {
+        "id": "tear-the-veil",
+        "name": "Tear the Veil",
+        "level": 2,
+        "description": "Starting at 2nd level, you can use your Channel Divinity to reveal hidden truths around you. Clarity surges through your piercing gaze.\n\nAs an action, you can use your Channel Divinity to force one creature you can see within 30 feet to make a Wisdom saving throw. On a failed save, the creature's illusions and shapeshifting effects are dispelled, and you know the nature of the illusion (such as from an item, spell, or any other ability).",
+        "origin": "Clarity Domain (homebrew)",
+        "ddbName": "Channel Divinity: Tear The Veil"
+      },
+      {
+        "id": "radiant-reveal",
+        "name": "Radiant Reveal",
+        "level": 6,
+        "description": "Starting at 6th level, you learn to burn away shadows of deception. As an action, you create a 20-foot radius sphere of dim light centred on yourself. For the duration, all creatures within the sphere cannot have the invisible condition, and you know the location of each creature within the sphere. The sphere lasts for 1 minute, or until you dismiss it (no action required), or if you fall unconscious, or dispelled.\n\nOnce you use this feature, you can’t use it again until you finish a long rest.",
+        "origin": "Clarity Domain (homebrew)"
+      },
+      {
+        "id": "potent-spellcasting",
+        "name": "Potent Spellcasting",
+        "level": 8,
+        "description": "Starting at 8th level, you add your Wisdom modifier to the damage you deal with any cleric cantrip.",
+        "origin": "Clarity Domain (homebrew)"
+      },
+      {
+        "id": "supreme-understanding",
+        "name": "Supreme Understanding",
+        "level": 17,
+        "description": "At 17th level, your unwavering faith has granted you supernatural understanding. You gain the following:\n\n• You are resistant to psychic damage\n\n• You are immune to the charmed condition and confusion spells.\n\n• If you cast the true seeing spell, you can choose to touch another willing creature to also gain the benefit of the spell. When you do so, the range of the spell only extends out to 30ft, instead of 120ft. An unwilling creature needs to succeed a Wisdom saving throw to resist the spell.",
+        "origin": "Clarity Domain (homebrew)"
+      }
+    ],
+    "alsoOnLiveCharacter": [
+      {
+        "id": "harness-divine-power",
+        "name": "Harness Divine Power",
+        "level": 2,
+        "description": "Optional cleric feature. As a bonus action, expend one use of Channel Divinity to regain one expended spell slot. The slot's level can be no higher than half your proficiency bonus (rounded up). Uses per long rest: 1 at 2nd, 2 at 6th, 3 at 18th. At 6th level: 2 uses, slot of 2nd level or lower.",
+        "origin": "Tasha's Cauldron of Everything (optional class feature). On the live D&D Beyond character with 2 uses / long rest."
+      }
+    ]
+  },
+  "feats": [
+    {
+      "name": "Hero's Journey Boon",
+      "chosen": false,
+      "description": "At your GM's discretion you can be granted a Hero's Journey Boon.",
+      "note": "Empty slot. No boon option selected on D&D Beyond."
+    },
+    {
+      "name": "Dark Bargain",
+      "chosen": false,
+      "description": "At your GM's discretion, you can take a Dark Bargain.",
+      "note": "Empty slot. No bargain option selected on D&D Beyond."
+    }
+  ],
+  "spells": {
+    "castingAbility": "wis",
+    "cantripsKnown": 4,
+    "preparedBudget": 9,
+    "preparedOnDdb": 10,
+    "known": [
+      {
+        "name": "Guidance",
+        "level": 0,
+        "school": "Divination",
+        "prepared": false,
+        "alwaysPrepared": false,
+        "ritual": false,
+        "concentration": true,
+        "range": "Touch",
+        "duration": "Concentration, up to 1 minute",
+        "components": "V, S",
+        "isHomebrew": false,
+        "sourceNote": "SRD 5.1 / PHB"
+      },
+      {
+        "name": "Thaumaturgy",
+        "level": 0,
+        "school": "Transmutation",
+        "prepared": false,
+        "alwaysPrepared": false,
+        "ritual": false,
+        "concentration": false,
+        "range": "30 ft",
+        "duration": "1 minute",
+        "components": "V",
+        "isHomebrew": false,
+        "sourceNote": "SRD 5.1 / PHB"
+      },
+      {
+        "name": "Guiding Bolt",
+        "level": 1,
+        "school": "Evocation",
+        "prepared": true,
+        "alwaysPrepared": false,
+        "ritual": false,
+        "concentration": false,
+        "range": "120 ft",
+        "duration": "1 round",
+        "components": "V, S",
+        "isHomebrew": false,
+        "sourceNote": "SRD 5.1 / PHB"
+      },
+      {
+        "name": "Cure Wounds",
+        "level": 1,
+        "school": "Evocation",
+        "prepared": true,
+        "alwaysPrepared": false,
+        "ritual": false,
+        "concentration": false,
+        "range": "Touch",
+        "duration": "Instantaneous",
+        "components": "V, S",
+        "isHomebrew": false,
+        "sourceNote": "SRD 5.1 / PHB"
+      },
+      {
+        "name": "Toll the Dead",
+        "level": 0,
+        "school": "Necromancy",
+        "prepared": false,
+        "alwaysPrepared": false,
+        "ritual": false,
+        "concentration": false,
+        "range": "60 ft",
+        "duration": "Instantaneous",
+        "components": "V, S",
+        "isHomebrew": false,
+        "sourceNote": "Xanathar's Guide (not SRD)"
+      },
+      {
+        "name": "Inflict Wounds",
+        "level": 1,
+        "school": "Necromancy",
+        "prepared": true,
+        "alwaysPrepared": false,
+        "ritual": false,
+        "concentration": false,
+        "range": "Touch",
+        "duration": "Instantaneous",
+        "components": "V, S",
+        "isHomebrew": false,
+        "sourceNote": "SRD 5.1 / PHB"
+      },
+      {
+        "name": "Spirit Guardians",
+        "level": 3,
+        "school": "Conjuration",
+        "prepared": true,
+        "alwaysPrepared": false,
+        "ritual": false,
+        "concentration": true,
+        "range": "Self",
+        "aoe": "15-ft Sphere",
+        "duration": "Concentration, up to 10 minute",
+        "components": "V, S, M (a holy symbol)",
+        "isHomebrew": false,
+        "sourceNote": "SRD 5.1 / PHB"
+      },
+      {
+        "name": "Spiritual Weapon",
+        "level": 2,
+        "school": "Evocation",
+        "prepared": true,
+        "alwaysPrepared": false,
+        "ritual": false,
+        "concentration": false,
+        "range": "60 ft",
+        "duration": "1 minute",
+        "components": "V, S",
+        "isHomebrew": false,
+        "sourceNote": "SRD 5.1 / PHB"
+      },
+      {
+        "name": "Locate Object",
+        "level": 2,
+        "school": "Divination",
+        "prepared": true,
+        "alwaysPrepared": false,
+        "ritual": false,
+        "concentration": true,
+        "range": "Self",
+        "duration": "Concentration, up to 10 minute",
+        "components": "V, S, M (a forked twig)",
+        "isHomebrew": false,
+        "sourceNote": "SRD 5.1 / PHB"
+      },
+      {
+        "name": "Revivify",
+        "level": 3,
+        "school": "Necromancy",
+        "prepared": true,
+        "alwaysPrepared": false,
+        "ritual": false,
+        "concentration": false,
+        "range": "Touch",
+        "duration": "Instantaneous",
+        "components": "V, S, M (diamonds worth 300 gp, which the spell consumes)",
+        "isHomebrew": false,
+        "sourceNote": "SRD 5.1 / PHB"
+      },
+      {
+        "name": "Mending",
+        "level": 0,
+        "school": "Transmutation",
+        "prepared": false,
+        "alwaysPrepared": false,
+        "ritual": false,
+        "concentration": false,
+        "range": "Touch",
+        "duration": "Instantaneous",
+        "components": "V, S, M (two lodestones)",
+        "isHomebrew": false,
+        "sourceNote": "SRD 5.1 / PHB"
+      },
+      {
+        "name": "Command",
+        "level": 1,
+        "school": "Enchantment",
+        "prepared": true,
+        "alwaysPrepared": false,
+        "ritual": false,
+        "concentration": false,
+        "range": "60 ft",
+        "duration": "1 round",
+        "components": "V",
+        "isHomebrew": false,
+        "sourceNote": "SRD 5.1 / PHB"
+      },
+      {
+        "name": "Warding Bond",
+        "level": 2,
+        "school": "Abjuration",
+        "prepared": true,
+        "alwaysPrepared": false,
+        "ritual": false,
+        "concentration": false,
+        "range": "Touch",
+        "duration": "1 hour",
+        "components": "V, S, M (a pair of platinum rings worth at least 50 gp each, which you and the target must wear for the duration)",
+        "isHomebrew": false,
+        "sourceNote": "SRD 5.1 / PHB"
+      },
+      {
+        "name": "Magic Circle",
+        "level": 3,
+        "school": "Abjuration",
+        "prepared": true,
+        "alwaysPrepared": false,
+        "ritual": false,
+        "concentration": false,
+        "range": "10 ft",
+        "aoe": "10-ft Cylinder",
+        "duration": "1 hour",
+        "components": "V, S, M (holy water or powdered silver and iron worth at least 100 gp, which the spell consumes)",
+        "isHomebrew": false,
+        "sourceNote": "SRD 5.1 / PHB"
+      }
+    ]
+  },
+  "weapons": [
+    {
+      "name": "Yklwa",
+      "equipped": true,
+      "attackBonus": 4,
+      "damage": "1d8+1 piercing",
+      "properties": [
+        "thrown (10/30)"
+      ],
+      "ability": "str"
+    }
+  ],
+  "inventory": [
+    {
+      "name": "Scale Mail",
+      "quantity": 1,
+      "equipped": true,
+      "filterType": "Armor",
+      "weight": 45.0,
+      "costGp": 50.0,
+      "armorClass": 14
+    },
+    {
+      "name": "Shield",
+      "quantity": 1,
+      "equipped": true,
+      "filterType": "Armor",
+      "type": "Shield",
+      "weight": 6.0,
+      "costGp": 10.0,
+      "armorClass": 2,
+      "stealthDisadvantage": true
+    },
+    {
+      "name": "Dagger",
+      "quantity": 1,
+      "filterType": "Weapon",
+      "type": "Dagger",
+      "weight": 1.0,
+      "costGp": 2.0,
+      "damage": "1d4",
+      "damageType": "Piercing",
+      "range": "20/60",
+      "properties": [
+        "Finesse",
+        "Light",
+        "Thrown",
+        "Nick"
+      ]
+    },
+    {
+      "name": "Longsword",
+      "quantity": 1,
+      "filterType": "Weapon",
+      "type": "Longsword",
+      "weight": 3.0,
+      "costGp": 15.0,
+      "damage": "1d8",
+      "damageType": "Slashing",
+      "range": "5/5",
+      "properties": [
+        "Versatile",
+        "Sap"
+      ]
+    },
+    {
+      "name": "Warhammer",
+      "quantity": 1,
+      "filterType": "Weapon",
+      "type": "Warhammer",
+      "weight": 5.0,
+      "costGp": 15.0,
+      "damage": "1d8",
+      "damageType": "Bludgeoning",
+      "range": "5/5",
+      "properties": [
+        "Versatile",
+        "Push"
+      ]
+    },
+    {
+      "name": "Yklwa",
+      "quantity": 1,
+      "equipped": true,
+      "filterType": "Weapon",
+      "type": "Yklwa",
+      "weight": 2.0,
+      "costGp": 1.0,
+      "damage": "1d8",
+      "damageType": "Piercing",
+      "range": "10/30",
+      "properties": [
+        "Thrown"
+      ],
+      "mechanics": "Simple melee weapon, 1d8 piercing, thrown (range 10/30). Weight 2 lb, cost 1 gp. Attack +4, damage 1d8+1 piercing (Strength)."
+    },
+    {
+      "name": "Backpack",
+      "quantity": 1,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 5.0,
+      "costGp": 2.0
+    },
+    {
+      "name": "Clothes, Common",
+      "quantity": 1,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 3.0,
+      "costGp": 0.5
+    },
+    {
+      "name": "Emblem",
+      "quantity": 1,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "costGp": 5.0
+    },
+    {
+      "name": "Calligrapher's Supplies",
+      "quantity": 1,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 5.0,
+      "costGp": 10.0
+    },
+    {
+      "name": "Shovel",
+      "quantity": 1,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 5.0,
+      "costGp": 2.0
+    },
+    {
+      "name": "Pot, Iron",
+      "quantity": 1,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 10.0,
+      "costGp": 2.0
+    },
+    {
+      "name": "Pouch",
+      "quantity": 1,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 1.0,
+      "costGp": 0.5
+    },
+    {
+      "name": "Potion of Healing",
+      "quantity": 2,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 0.5,
+      "costGp": 50.0
+    },
+    {
+      "name": "Holy Water",
+      "quantity": 1,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 1.0,
+      "costGp": 25.0
+    },
+    {
+      "name": "Bedroll",
+      "quantity": 1,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 7.0,
+      "costGp": 1.0
+    },
+    {
+      "name": "Mess Kit",
+      "quantity": 1,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 1.0,
+      "costGp": 0.2
+    },
+    {
+      "name": "Rations (1 day)",
+      "quantity": 10,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 2.0,
+      "costGp": 0.5
+    },
+    {
+      "name": "Rations (1 day)",
+      "quantity": 6,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 2.0,
+      "costGp": 0.5
+    },
+    {
+      "name": "Rope, Hempen (50 feet)",
+      "quantity": 1,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 10.0,
+      "costGp": 1.0
+    },
+    {
+      "name": "Tinderbox",
+      "quantity": 1,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 1.0,
+      "costGp": 0.5
+    },
+    {
+      "name": "Torch",
+      "quantity": 10,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 1.0,
+      "costGp": 0.01
+    },
+    {
+      "name": "Waterskin",
+      "quantity": 1,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 5.0,
+      "costGp": 0.2
+    },
+    {
+      "name": "Poisoner's Kit",
+      "quantity": 1,
+      "filterType": "Other Gear",
+      "type": "Gear",
+      "weight": 2.0,
+      "costGp": 50.0
+    }
+  ],
+  "customItems": [
+    {
+      "name": "Customs Master Token",
+      "quantity": 1,
+      "weight": null,
+      "costGp": null,
+      "description": "",
+      "notes": null
+    },
+    {
+      "name": "LSD Pill",
+      "quantity": 2,
+      "weight": 0.0,
+      "costGp": null,
+      "description": "",
+      "notes": null
+    },
+    {
+      "name": "Bikar",
+      "quantity": 2,
+      "weight": null,
+      "costGp": null,
+      "description": "",
+      "notes": null
+    },
+    {
+      "name": "Flail Snail Potion",
+      "quantity": 3,
+      "weight": null,
+      "costGp": null,
+      "description": "Roll D6\n+2 AC  - 1 hour\nAdvantage Saving Throws - 1 min\nExtra 30ft move speed - 1 min",
+      "notes": null
+    },
+    {
+      "name": "Diamond",
+      "quantity": 2,
+      "weight": null,
+      "costGp": 350,
+      "description": "",
+      "notes": null
+    },
+    {
+      "name": "Ghost Ship Deed",
+      "quantity": 1,
+      "weight": null,
+      "costGp": null,
+      "description": "",
+      "notes": null
+    },
+    {
+      "name": "Captain's Telescope",
+      "quantity": 1,
+      "weight": null,
+      "costGp": null,
+      "description": "",
+      "notes": null
+    },
+    {
+      "name": "Starlight Thistle",
+      "quantity": 2,
+      "weight": 0.0,
+      "costGp": null,
+      "description": "Extrasensory Sensation when touching it",
+      "notes": null
+    },
+    {
+      "name": "Gold Ring (Warding)",
+      "quantity": 1,
+      "weight": null,
+      "costGp": 50,
+      "description": "",
+      "notes": null
+    },
+    {
+      "name": "Tent (4 Person)",
+      "quantity": 1,
+      "weight": null,
+      "costGp": 5,
+      "description": "",
+      "notes": null
+    },
+    {
+      "name": "Parasol",
+      "quantity": 5,
+      "weight": null,
+      "costGp": null,
+      "description": "",
+      "notes": null
+    },
+    {
+      "name": "Biltongs",
+      "quantity": 1,
+      "weight": null,
+      "costGp": 5,
+      "description": "",
+      "notes": null
+    },
+    {
+      "name": "Kebab",
+      "quantity": 1,
+      "weight": null,
+      "costGp": 2,
+      "description": "",
+      "notes": null
+    }
+  ],
+  "coins": {
+    "cp": 57,
+    "sp": 11,
+    "gp": 115,
+    "ep": 0,
+    "pp": 30
+  },
+  "features": [
+    {
+      "name": "Eladrin Season",
+      "description": "CURRENT: Autumn. Change when you finish a Trance.\n• Autumn — peace and goodwill\n• Winter — sorrow\n• Spring — cheer and celebration\n• Summer — boldness and aggression",
+      "origin": "Species",
+      "timing": "Special",
+      "refresh": "",
+      "onSheet": true
+    },
+    {
+      "name": "Darkvision",
+      "description": "60 ft. Dim as bright, darkness as dim (gray).",
+      "origin": "Species",
+      "timing": "Other",
+      "refresh": "",
+      "onSheet": true
+    },
+    {
+      "name": "Keen Senses",
+      "description": "You are proficient in Perception.",
+      "origin": "Species",
+      "timing": "Other",
+      "refresh": "",
+      "onSheet": true
+    },
+    {
+      "name": "Fey Ancestry",
+      "description": "Advantage on saves to avoid or end Charmed.",
+      "origin": "Species",
+      "timing": "Special",
+      "refresh": "",
+      "onSheet": true
+    },
+    {
+      "name": "Fey Step",
+      "description": "BA: teleport 30 ft to an unoccupied space you can see. Proficiency bonus times per long rest (3 at 6th). At 3rd, seasonal extra; save DC 14 (8+PB+WIS). CURRENT: Autumn.\n• Autumn — up to 2 creatures within 10 ft: WIS save or Charmed 1 min (ends if you or allies damage them)\n• Winter — 1 creature within 5 ft: WIS save or Frightened of you until the end of your next turn\n• Spring — also teleport 1 willing creature you can see within 5 ft of your start or end space, to within 5 ft of you\n• Summer — each creature of your choice within 5 ft takes fire damage equal to your proficiency bonus (now 3)",
+      "origin": "Species",
+      "timing": "Bonus Action",
+      "refresh": "Long Rest",
+      "onSheet": true
+    },
+    {
+      "name": "Trance",
+      "description": "No sleep; immune to magical sleep; 4-hour long rest. On finish: change season and gain 2 weapon/tool proficiencies (Spear, Poisoner's Kit).",
+      "origin": "Species",
+      "timing": "Special",
+      "refresh": "Long Rest",
+      "onSheet": true
+    },
+    {
+      "name": "Researcher",
+      "description": "When you attempt to learn or recall a piece of lore, if you do not know that information, you often know where and from whom you can obtain it. Usually, this information comes from a library, scriptorium, university, or a sage or other learned person or creature. Your DM might rule that the knowledge you seek is secreted away in an almost inaccessible place, or that it simply cannot be found. Unearthing the deepest secrets of the multiverse can require an adventure or even a whole campaign.",
+      "origin": "Background",
+      "timing": "Other",
+      "refresh": "",
+      "onSheet": true
+    },
+    {
+      "name": "Spellcasting",
+      "description": "WIS prepared caster. Spell save DC 14, spell attack +6. Rituals. Holy symbol focus.",
+      "origin": "Class",
+      "timing": "Other",
+      "refresh": "",
+      "onSheet": true
+    },
+    {
+      "name": "Divine Domain",
+      "description": "Clerics of the Clarity Domain are seekers of truth and guardians against deception. They draw their divine power from deities who value clear thought, unveiled knowledge, and the dispelling of illusions. These clerics are masters of insight, able to pierce through falsehoods and reveal hidden truths. They serve as beacons of understanding, bringing clarity to chaotic situations and protecting others from mental manipulation. Their devotion to truth empowers them to see the world as it truly is, and to help others do the same.",
+      "origin": "Class",
+      "timing": "Other",
+      "refresh": "",
+      "onSheet": true
+    },
+    {
+      "name": "Luminous Insight",
+      "description": "You gain expertise in the insight skill. Additionally, you have advantage when you make a Wisdom perception check to locate hidden objects or creatures.",
+      "origin": "Class",
+      "timing": "Other",
+      "refresh": "",
+      "onSheet": true
+    },
+    {
+      "name": "Channel Divinity",
+      "description": "2 uses. Fuel Turn Undead, Arcane Abjuration, or Tear the Veil.",
+      "origin": "Class",
+      "timing": "Special",
+      "refresh": "Short Rest",
+      "onSheet": true
+    },
+    {
+      "name": "Turn Undead",
+      "description": "Action: undead within 30 ft. that see/hear you, WIS DC 14 or turned 1 min (ends if damaged).",
+      "origin": "Class",
+      "timing": "Action",
+      "refresh": "Short Rest",
+      "onSheet": true
+    },
+    {
+      "name": "Arcane Abjuration",
+      "description": "Channel Divinity: as an action, present your holy symbol. One celestial, elemental, fey, or fiend that can see and hear you within 30 feet must succeed on a Wisdom saving throw or be turned for 1 minute or until it takes any damage. A turned creature must spend its turns moving away from you, can't take reactions, and can only Dash (or Dodge if it can't move). Starting at 5th level, a creature that fails may instead be banished if its CR is at or below: 5th CR 1/2, 8th CR 1, 11th CR 2, 14th CR 3, 17th CR 4.",
+      "origin": "Class",
+      "timing": "Action",
+      "refresh": "Short Rest",
+      "onSheet": true
+    },
+    {
+      "name": "Tear the Veil",
+      "description": "Starting at 2nd level, you can use your Channel Divinity to reveal hidden truths around you. Clarity surges through your piercing gaze.\n\nAs an action, you can use your Channel Divinity to force one creature you can see within 30 feet to make a Wisdom saving throw. On a failed save, the creature's illusions and shapeshifting effects are dispelled, and you know the nature of the illusion (such as from an item, spell, or any other ability).",
+      "origin": "Class",
+      "timing": "Action",
+      "refresh": "Short Rest",
+      "onSheet": true
+    },
+    {
+      "name": "Destroy Undead",
+      "description": "If a turned undead fails its save and is CR 1/2 or lower, it is destroyed.",
+      "origin": "Class",
+      "timing": "Special",
+      "refresh": "",
+      "onSheet": true
+    },
+    {
+      "name": "Radiant Reveal",
+      "description": "Starting at 6th level, you learn to burn away shadows of deception. As an action, you create a 20-foot radius sphere of dim light centred on yourself. For the duration, all creatures within the sphere cannot have the invisible condition, and you know the location of each creature within the sphere. The sphere lasts for 1 minute, or until you dismiss it (no action required), or if you fall unconscious, or dispelled.\n\nOnce you use this feature, you can’t use it again until you finish a long rest.",
+      "origin": "Class",
+      "timing": "Action",
+      "refresh": "Long Rest",
+      "onSheet": true
+    },
+    {
+      "name": "Creature Type",
+      "description": "You are a Humanoid. You are also considered an elf for any prerequisite or effect that requires you to be an elf.",
+      "origin": "Species",
+      "timing": "Other",
+      "refresh": "",
+      "sourceNote": "Monsters of the Multiverse Eladrin; mechanical fact only.",
+      "onSheet": false
+    },
+    {
+      "name": "Ability Score Increase",
+      "description": "MotM Eladrin: increase three different scores by 1. Samira chose Dexterity +1 and Wisdom +1 twice (net Dex +1, Wis +2).",
+      "origin": "Species",
+      "timing": "Other",
+      "refresh": "",
+      "sourceNote": "Choice recorded from D&D Beyond modifiers.",
+      "onSheet": false
+    },
+    {
+      "name": "Languages",
+      "description": "Common plus one language of your choice. Samira chose Infernal. Sage adds Draconic and Sylvan. She does not have Elvish from the MotM Eladrin package.",
+      "origin": "Species",
+      "timing": "Other",
+      "refresh": "",
+      "sourceNote": "Choice recorded from D&D Beyond.",
+      "onSheet": false
+    },
+    {
+      "name": "Size",
+      "description": "You are Medium.",
+      "origin": "Species",
+      "timing": "Other",
+      "refresh": "",
+      "onSheet": false
+    },
+    {
+      "name": "Speed",
+      "description": "Your walking speed is 30 feet (9 metres). No fly, climb, swim, or burrow speed.",
+      "origin": "Species",
+      "timing": "Other",
+      "refresh": "",
+      "onSheet": false
+    },
+    {
+      "name": "Harness Divine Power",
+      "description": "Optional cleric feature. As a bonus action, expend one use of Channel Divinity to regain one expended spell slot. The slot's level can be no higher than half your proficiency bonus (rounded up). Uses per long rest: 1 at 2nd, 2 at 6th, 3 at 18th. At 6th level: 2 uses, slot of 2nd level or lower.",
+      "origin": "Class (optional)",
+      "timing": "Bonus Action",
+      "refresh": "Long Rest",
+      "onSheet": true
+    }
+  ],
+  "sheet": {
+    "name": "Samira al-Nadim",
+    "level": 6,
+    "race": "Elf",
+    "subrace": "Eladrin",
+    "size": "Medium",
+    "height": "175 cm",
+    "weight": "48 kg",
+    "age": "20",
+    "hair": "White",
+    "class": "Cleric",
+    "subclass": "Clarity Domain",
+    "backgroundFeature": "Researcher",
+    "backgroundLikely": "sage",
+    "hp": 33,
+    "speed": 30,
+    "abilityTotals": {
+      "str": 12,
+      "dex": 14,
+      "con": 12,
+      "int": 12,
+      "wis": 17,
+      "cha": 13
+    },
+    "skillsProf": [
+      "arcana",
+      "history",
+      "insight",
+      "medicine",
+      "perception",
+      "persuasion"
+    ],
+    "skillsExpertise": [
+      "insight"
+    ],
+    "armor": "Scale Mail",
+    "shield": true,
+    "focus": "Emblem",
+    "weapon": "Yklwa",
+    "languages": [
+      "Common",
+      "Draconic",
+      "Infernal",
+      "Sylvan"
+    ],
+    "tools": [
+      "Poisoner's Kit"
+    ],
+    "weaponProf": [
+      "Simple Weapons",
+      "Spear"
+    ],
+    "armorProf": [
+      "Light",
+      "Medium",
+      "Shields"
+    ],
+    "eladrinSeason": "Autumn",
+    "cantrips": [
+      "Guidance",
+      "Thaumaturgy",
+      "Toll the Dead",
+      "Mending"
+    ],
+    "spellsPrepared": [
+      "Command",
+      "Cure Wounds",
+      "Guiding Bolt",
+      "Inflict Wounds",
+      "Locate Object",
+      "Spiritual Weapon",
+      "Warding Bond",
+      "Magic Circle",
+      "Revivify",
+      "Spirit Guardians"
+    ],
+    "xp": 900,
+    "hpManual": true,
+    "pointBuy": {
+      "str": 12,
+      "dex": 13,
+      "con": 12,
+      "int": 12,
+      "wis": 12,
+      "cha": 13
+    },
+    "racialBonuses": {
+      "wis": 3
+    },
+    "asi": {
+      "dex": 1,
+      "wis": 2
+    },
+    "features": [
+      {
+        "name": "Eladrin Season",
+        "description": "CURRENT: Autumn. Change when you finish a Trance.\n• Autumn — peace and goodwill\n• Winter — sorrow\n• Spring — cheer and celebration\n• Summer — boldness and aggression",
+        "origin": "Species",
+        "timing": "Special",
+        "refresh": "",
+        "onSheet": true
+      },
+      {
+        "name": "Darkvision",
+        "description": "60 ft. Dim as bright, darkness as dim (gray).",
+        "origin": "Species",
+        "timing": "Other",
+        "refresh": "",
+        "onSheet": true
+      },
+      {
+        "name": "Keen Senses",
+        "description": "You are proficient in Perception.",
+        "origin": "Species",
+        "timing": "Other",
+        "refresh": "",
+        "onSheet": true
+      },
+      {
+        "name": "Fey Ancestry",
+        "description": "Advantage on saves to avoid or end Charmed.",
+        "origin": "Species",
+        "timing": "Special",
+        "refresh": "",
+        "onSheet": true
+      },
+      {
+        "name": "Fey Step",
+        "description": "BA: teleport 30 ft to an unoccupied space you can see. Proficiency bonus times per long rest (3 at 6th). At 3rd, seasonal extra; save DC 14 (8+PB+WIS). CURRENT: Autumn.\n• Autumn — up to 2 creatures within 10 ft: WIS save or Charmed 1 min (ends if you or allies damage them)\n• Winter — 1 creature within 5 ft: WIS save or Frightened of you until the end of your next turn\n• Spring — also teleport 1 willing creature you can see within 5 ft of your start or end space, to within 5 ft of you\n• Summer — each creature of your choice within 5 ft takes fire damage equal to your proficiency bonus (now 3)",
+        "origin": "Species",
+        "timing": "Bonus Action",
+        "refresh": "Long Rest",
+        "onSheet": true
+      },
+      {
+        "name": "Trance",
+        "description": "No sleep; immune to magical sleep; 4-hour long rest. On finish: change season and gain 2 weapon/tool proficiencies (Spear, Poisoner's Kit).",
+        "origin": "Species",
+        "timing": "Special",
+        "refresh": "Long Rest",
+        "onSheet": true
+      },
+      {
+        "name": "Researcher",
+        "description": "When you attempt to learn or recall a piece of lore, if you do not know that information, you often know where and from whom you can obtain it. Usually, this information comes from a library, scriptorium, university, or a sage or other learned person or creature. Your DM might rule that the knowledge you seek is secreted away in an almost inaccessible place, or that it simply cannot be found. Unearthing the deepest secrets of the multiverse can require an adventure or even a whole campaign.",
+        "origin": "Background",
+        "timing": "Other",
+        "refresh": "",
+        "onSheet": true
+      },
+      {
+        "name": "Spellcasting",
+        "description": "WIS prepared caster. Spell save DC 14, spell attack +6. Rituals. Holy symbol focus.",
+        "origin": "Class",
+        "timing": "Other",
+        "refresh": "",
+        "onSheet": true
+      },
+      {
+        "name": "Divine Domain",
+        "description": "Clerics of the Clarity Domain are seekers of truth and guardians against deception. They draw their divine power from deities who value clear thought, unveiled knowledge, and the dispelling of illusions. These clerics are masters of insight, able to pierce through falsehoods and reveal hidden truths. They serve as beacons of understanding, bringing clarity to chaotic situations and protecting others from mental manipulation. Their devotion to truth empowers them to see the world as it truly is, and to help others do the same.",
+        "origin": "Class",
+        "timing": "Other",
+        "refresh": "",
+        "onSheet": true
+      },
+      {
+        "name": "Luminous Insight",
+        "description": "You gain expertise in the insight skill. Additionally, you have advantage when you make a Wisdom perception check to locate hidden objects or creatures.",
+        "origin": "Class",
+        "timing": "Other",
+        "refresh": "",
+        "onSheet": true
+      },
+      {
+        "name": "Channel Divinity",
+        "description": "2 uses. Fuel Turn Undead, Arcane Abjuration, or Tear the Veil.",
+        "origin": "Class",
+        "timing": "Special",
+        "refresh": "Short Rest",
+        "onSheet": true
+      },
+      {
+        "name": "Turn Undead",
+        "description": "Action: undead within 30 ft. that see/hear you, WIS DC 14 or turned 1 min (ends if damaged).",
+        "origin": "Class",
+        "timing": "Action",
+        "refresh": "Short Rest",
+        "onSheet": true
+      },
+      {
+        "name": "Arcane Abjuration",
+        "description": "Channel Divinity: as an action, present your holy symbol. One celestial, elemental, fey, or fiend that can see and hear you within 30 feet must succeed on a Wisdom saving throw or be turned for 1 minute or until it takes any damage. A turned creature must spend its turns moving away from you, can't take reactions, and can only Dash (or Dodge if it can't move). Starting at 5th level, a creature that fails may instead be banished if its CR is at or below: 5th CR 1/2, 8th CR 1, 11th CR 2, 14th CR 3, 17th CR 4.",
+        "origin": "Class",
+        "timing": "Action",
+        "refresh": "Short Rest",
+        "onSheet": true
+      },
+      {
+        "name": "Tear the Veil",
+        "description": "Starting at 2nd level, you can use your Channel Divinity to reveal hidden truths around you. Clarity surges through your piercing gaze.\n\nAs an action, you can use your Channel Divinity to force one creature you can see within 30 feet to make a Wisdom saving throw. On a failed save, the creature's illusions and shapeshifting effects are dispelled, and you know the nature of the illusion (such as from an item, spell, or any other ability).",
+        "origin": "Class",
+        "timing": "Action",
+        "refresh": "Short Rest",
+        "onSheet": true
+      },
+      {
+        "name": "Destroy Undead",
+        "description": "If a turned undead fails its save and is CR 1/2 or lower, it is destroyed.",
+        "origin": "Class",
+        "timing": "Special",
+        "refresh": "",
+        "onSheet": true
+      },
+      {
+        "name": "Radiant Reveal",
+        "description": "Starting at 6th level, you learn to burn away shadows of deception. As an action, you create a 20-foot radius sphere of dim light centred on yourself. For the duration, all creatures within the sphere cannot have the invisible condition, and you know the location of each creature within the sphere. The sphere lasts for 1 minute, or until you dismiss it (no action required), or if you fall unconscious, or dispelled.\n\nOnce you use this feature, you can’t use it again until you finish a long rest.",
+        "origin": "Class",
+        "timing": "Action",
+        "refresh": "Long Rest",
+        "onSheet": true
+      },
+      {
+        "name": "Harness Divine Power",
+        "description": "Optional cleric feature. As a bonus action, expend one use of Channel Divinity to regain one expended spell slot. The slot's level can be no higher than half your proficiency bonus (rounded up). Uses per long rest: 1 at 2nd, 2 at 6th, 3 at 18th. At 6th level: 2 uses, slot of 2nd level or lower.",
+        "origin": "Class (optional)",
+        "timing": "Bonus Action",
+        "refresh": "Long Rest",
+        "onSheet": true
+      }
+    ],
+    "customItems": [
+      {
+        "name": "Customs Master Token",
+        "quantity": 1,
+        "weight": null,
+        "costGp": null,
+        "description": "",
+        "notes": null
+      },
+      {
+        "name": "LSD Pill",
+        "quantity": 2,
+        "weight": 0.0,
+        "costGp": null,
+        "description": "",
+        "notes": null
+      },
+      {
+        "name": "Bikar",
+        "quantity": 2,
+        "weight": null,
+        "costGp": null,
+        "description": "",
+        "notes": null
+      },
+      {
+        "name": "Flail Snail Potion",
+        "quantity": 3,
+        "weight": null,
+        "costGp": null,
+        "description": "Roll D6\n+2 AC  - 1 hour\nAdvantage Saving Throws - 1 min\nExtra 30ft move speed - 1 min",
+        "notes": null
+      },
+      {
+        "name": "Diamond",
+        "quantity": 2,
+        "weight": null,
+        "costGp": 350,
+        "description": "",
+        "notes": null
+      },
+      {
+        "name": "Ghost Ship Deed",
+        "quantity": 1,
+        "weight": null,
+        "costGp": null,
+        "description": "",
+        "notes": null
+      },
+      {
+        "name": "Captain's Telescope",
+        "quantity": 1,
+        "weight": null,
+        "costGp": null,
+        "description": "",
+        "notes": null
+      },
+      {
+        "name": "Starlight Thistle",
+        "quantity": 2,
+        "weight": 0.0,
+        "costGp": null,
+        "description": "Extrasensory Sensation when touching it",
+        "notes": null
+      },
+      {
+        "name": "Gold Ring (Warding)",
+        "quantity": 1,
+        "weight": null,
+        "costGp": 50,
+        "description": "",
+        "notes": null
+      },
+      {
+        "name": "Tent (4 Person)",
+        "quantity": 1,
+        "weight": null,
+        "costGp": 5,
+        "description": "",
+        "notes": null
+      },
+      {
+        "name": "Parasol",
+        "quantity": 5,
+        "weight": null,
+        "costGp": null,
+        "description": "",
+        "notes": null
+      },
+      {
+        "name": "Biltongs",
+        "quantity": 1,
+        "weight": null,
+        "costGp": 5,
+        "description": "",
+        "notes": null
+      },
+      {
+        "name": "Kebab",
+        "quantity": 1,
+        "weight": null,
+        "costGp": 2,
+        "description": "",
+        "notes": null
+      }
+    ],
+    "equipment": [
+      "Scale Mail",
+      "Shield",
+      "Dagger",
+      "Longsword",
+      "Warhammer",
+      "Yklwa",
+      "Backpack",
+      "Clothes, Common",
+      "Emblem",
+      "Calligrapher's Supplies",
+      "Shovel",
+      "Pot, Iron",
+      "Pouch",
+      "Potion of Healing ×2",
+      "Holy Water",
+      "Bedroll",
+      "Mess Kit",
+      "Rations (1 day) ×10",
+      "Rations (1 day) ×6",
+      "Rope, Hempen (50 feet)",
+      "Tinderbox",
+      "Torch ×10",
+      "Waterskin",
+      "Poisoner's Kit",
+      "Customs Master Token",
+      "LSD Pill ×2",
+      "Bikar ×2",
+      "Flail Snail Potion ×3",
+      "Diamond ×2",
+      "Ghost Ship Deed",
+      "Captain's Telescope",
+      "Starlight Thistle ×2",
+      "Gold Ring (Warding)",
+      "Tent (4 Person)",
+      "Parasol ×5",
+      "Biltongs",
+      "Kebab"
+    ],
+    "treasure": "Customs Master Token\nLSD Pill ×2\nBikar ×2\nFlail Snail Potion ×3 — Roll D6 / +2 AC  - 1 hour / Advantage Saving Throws - 1 min / Extra 30ft move speed - 1 min\nDiamond ×2 — 350 gp\nGhost Ship Deed\nCaptain's Telescope\nStarlight Thistle ×2 — Extrasensory Sensation when touching it\nGold Ring (Warding) — 50 gp\nTent (4 Person) — 5 gp\nParasol ×5\nBiltongs — 5 gp\nKebab — 2 gp",
+    "speedUnit": "feet",
+    "feyStepAbility": "wis",
+    "creatureType": "Humanoid (elf)",
+    "featureNames": [
+      "Eladrin Season",
+      "Darkvision",
+      "Keen Senses",
+      "Fey Ancestry",
+      "Fey Step",
+      "Trance",
+      "Researcher",
+      "Spellcasting",
+      "Divine Domain",
+      "Luminous Insight",
+      "Channel Divinity",
+      "Turn Undead",
+      "Arcane Abjuration",
+      "Tear the Veil",
+      "Destroy Undead",
+      "Radiant Reveal",
+      "Harness Divine Power"
+    ]
+  }
+}

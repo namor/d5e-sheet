@@ -58,6 +58,7 @@ export const thordinStoneheart: CharacterData = {
     'Divine Domain: Life',
     'Bonus Proficiency',
     'Disciple of Life',
+    'Preserve Life',
     'Channel Divinity',
     'Channel Divinity: Turn Undead',
     'Destroy Undead',

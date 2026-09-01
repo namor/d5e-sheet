@@ -8,11 +8,29 @@ import {
   backgroundNamesIt,
 } from './gameTerms'
 import { getRaces, getBackgrounds, getClasses, getSpells, preloadVariantData } from '@/data'
-import { GAME_VARIANTS } from '@/stores/app'
+import { races as dnd5eRaces } from '@/data/dnd5e/races'
+import { classes as dnd5eClasses } from '@/data/dnd5e/classes'
+import { backgrounds as dnd5eBackgrounds } from '@/data/dnd5e/backgrounds'
+import { spells as dnd5eSpells } from '@/data/dnd5e/spells'
+import { GAME_VARIANTS, LEGACY_GAME_VARIANTS, type GameVariant } from '@/stores/app'
+
+/** Official catalogs only — campaign extras are English stubs without dictionary rows. */
+function racesOf(variant: GameVariant) {
+  return variant === 'dnd5e' ? dnd5eRaces : getRaces(variant)
+}
+function backgroundsOf(variant: GameVariant) {
+  return variant === 'dnd5e' ? dnd5eBackgrounds : getBackgrounds(variant)
+}
+function classesOf(variant: GameVariant) {
+  return variant === 'dnd5e' ? dnd5eClasses : getClasses(variant)
+}
+function spellsOf(variant: GameVariant) {
+  return variant === 'dnd5e' ? dnd5eSpells : getSpells(variant)
+}
 
 describe('nomi di gioco', () => {
   beforeAll(async () => {
-    for (const v of GAME_VARIANTS) await preloadVariantData(v)
+    for (const v of [...GAME_VARIANTS, ...LEGACY_GAME_VARIANTS]) await preloadVariantData(v)
   })
 
   /**
@@ -26,13 +44,13 @@ describe('nomi di gioco', () => {
     it(`${variant}: ogni specie, sottorazza e background si risolve per id e per nome`, () => {
       const checks: { cat: 'race' | 'subrace' | 'background'; id: string; name: string; map: Record<string, string> }[] = []
 
-      for (const race of getRaces(variant)) {
+      for (const race of racesOf(variant)) {
         checks.push({ cat: 'race', id: race.id, name: race.name, map: raceNamesIt })
         for (const sub of race.subraces ?? []) {
           checks.push({ cat: 'subrace', id: sub.id, name: sub.name, map: subraceNamesIt })
         }
       }
-      for (const bg of getBackgrounds(variant)) {
+      for (const bg of backgroundsOf(variant)) {
         checks.push({ cat: 'background', id: bg.id, name: bg.name, map: backgroundNamesIt })
       }
 
@@ -102,7 +120,7 @@ describe('nomi di gioco', () => {
    */
   for (const variant of GAME_VARIANTS) {
     it(`${variant}: ogni incantesimo ha un nome italiano`, () => {
-      const missing = getSpells(variant)
+      const missing = spellsOf(variant)
         .map(sp => sp.name)
         .filter(name => !spellNamesIt[name])
       expect(missing, `${variant}: incantesimi senza voce italiana`).toEqual([])
@@ -119,7 +137,7 @@ describe('nomi di gioco', () => {
   for (const variant of GAME_VARIANTS) {
     it(`${variant}: ogni tratto di specie ha un nome italiano`, () => {
       const missing: string[] = []
-      for (const race of getRaces(variant)) {
+      for (const race of racesOf(variant)) {
         const ids = [
           ...(race.traits ?? []).map(id => `${race.id}/${id}`),
           ...(race.subraces ?? []).flatMap(sub =>
@@ -146,7 +164,7 @@ describe('nomi di gioco', () => {
   for (const variant of GAME_VARIANTS) {
     it(`${variant}: ogni sottoclasse ha un nome italiano indicizzato per id`, () => {
       const missing: string[] = []
-      for (const cls of getClasses(variant)) {
+      for (const cls of classesOf(variant)) {
         for (const sub of cls.subclasses) {
           if (!subclassNamesIt[sub.id]) missing.push(`${cls.id}/${sub.id}`)
         }
@@ -161,7 +179,7 @@ describe('nomi di gioco', () => {
    */
   it('subclassNamesIt non contiene chiavi orfane', () => {
     const known = new Set<string>()
-    for (const variant of GAME_VARIANTS) {
+    for (const variant of [...GAME_VARIANTS, ...LEGACY_GAME_VARIANTS]) {
       for (const cls of getClasses(variant)) {
         for (const sub of cls.subclasses) known.add(sub.id)
       }

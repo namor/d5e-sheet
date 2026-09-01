@@ -26,11 +26,14 @@ Visit **https://brainstorm-club.github.io/dnd-character-builder/** — that's it
 ### Run locally
 
 ```bash
-git clone https://github.com/Brainstorm-Club/dnd-character-builder.git
+git clone --recurse-submodules https://github.com/Brainstorm-Club/dnd-character-builder.git
 cd dnd-character-builder
 npm install
 npm run dev
 ```
+
+If you already cloned without submodules, run
+`git submodule update --init --recursive` before installing.
 
 Open http://localhost:5173/dnd-character-builder/ in your browser.
 
@@ -96,11 +99,13 @@ src/
   components/
     layout/          # AppHeader, StepNavigation, LanguageSwitcher
     steps/           # Step1Variant through Step9Review
-  composables/       # usePdfExport, useGameTerms
+  composables/       # usePdfExport, useGameTerms, useTheme
   data/
     dnd5e/           # classes, races, spells, equipment, backgrounds, rules
+    dnd2024/          # 2024 classes, species, spells, backgrounds, feats
     brancalonia/     # classes, races, backgrounds, rules
     apocalisse/      # classes, races, backgrounds, rules
+  domain/            # shared pure game-rule calculations
   i18n/locales/      # it.json, en.json
   stores/            # app.ts (settings), character.ts (character data)
   utils/             # calculations, diceRoller, pdfFieldMapping, randomCharacter

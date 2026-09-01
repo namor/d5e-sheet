@@ -77,6 +77,7 @@ export const fernWildbloom: CharacterData = {
     'Druid Circle: Circle of the Land',
     'Bonus Cantrip',
     'Natural Recovery',
+    'Circle Spells',
   ],
   backstory: 'Fern was found as an infant cradled in the roots of a great oak by a circle of wood elf druids who took her arrival as an omen from the forest itself. She grew up learning the old ways: reading weather in the flight of birds, coaxing healing herbs from barren soil, and shifting into the shapes of woodland creatures. When loggers from a distant barony began to push deeper into the Silverwood, Fern volunteered to venture beyond the treeline and seek allies among the civilized races. She carries a sprig of mistletoe from her grove as both a druidic focus and a reminder of the home she fights to preserve.',
   age: '142',

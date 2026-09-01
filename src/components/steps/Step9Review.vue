@@ -134,8 +134,7 @@ function handleImport(event: Event) {
          Le sezioni d'ambientazione — rissa, Batoste, Marchio, Virtù, Peccato —
          e le note di sessione entrano dallo slot, perché appartengono a chi
          sta costruendo il personaggio, non a chi lo sfoglia. -->
-    <CharacterSheet :char="char">
-    </CharacterSheet>
+    <CharacterSheet :char="char" :interactive="true" />
 
     <!-- Session Notes -->
     <div v-if="char.sessionNotes" class="bg-stone-800 border border-stone-700 rounded-lg p-4 mb-4">

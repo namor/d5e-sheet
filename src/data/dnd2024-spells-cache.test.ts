@@ -52,7 +52,7 @@ describe('incantesimi della variante 2024 con la cache già scritta', () => {
     const secondSpells = second.getSpells('dnd2024')
 
     expect(secondSpells.length, 'la lista 2024 è regredita a quella del 2014').toBe(firstSpells.length)
-    expect(secondSpells.length).toBe(338)
+    expect(secondSpells.length).toBe(340)
 
     const ids = new Set(secondSpells.map(s => s.id))
     // Esclusivi del 2024: se mancano, la lista è quella del 2014

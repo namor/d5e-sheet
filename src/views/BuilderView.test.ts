@@ -23,6 +23,8 @@ async function mountBuilder() {
     },
   })
   await flushPromises()
+  await vi.dynamicImportSettled()
+  await flushPromises()
   return wrapper
 }
 

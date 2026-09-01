@@ -31,11 +31,10 @@ function traitDescription(traitId: string): string {
 /**
  * La riga che dichiara com'è messo il testo di un tratto, o '' se non serve.
  *
- * I tratti razziali di D&D non hanno descrizione in nessuna delle due edizioni
- * dell'SRD: finché la lista mostrava il solo nome, quel vuoto sembrava una
- * dimenticanza dell'app invece che un'assenza della fonte. Brancalonia e
- * Apocalisse li descrivono, ma non sempre in italiano, e l'inglese va
- * etichettato invece di essere spacciato per traduzione.
+ * I tratti 2014 e 2024 hanno l'inglese dell'SRD; l'italiano del pacchetto
+ * companion non li copre, quindi in italiano si mostra l'inglese etichettato.
+ * Brancalonia e Apocalisse descrivono i tratti dai loro manuali, non sempre
+ * in italiano.
  */
 function traitNote(traitId: string): string {
   const testo = statoTratto(traitId)

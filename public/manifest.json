@@ -1,7 +1,7 @@
 {
   "name": "D&D Character Builder",
   "short_name": "D&D Builder",
-  "description": "Create and manage your D&D 5e, Brancalonia, and Apocalisse characters. Free, open-source, no registration required.",
+  "description": "Create and manage your D&D 5e and D&D 2024 characters. Free, open-source, no registration required.",
   "start_url": "/dnd-character-builder/",
   "scope": "/dnd-character-builder/",
   "display": "standalone",

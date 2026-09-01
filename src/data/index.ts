@@ -7,15 +7,29 @@ import type { Background } from './dnd5e/backgrounds'
 import type { Spell } from './dnd5e/spells'
 import type { EquipmentSet } from './dnd5e/equipment'
 import type { Condition } from './dnd5e/conditions'
+import type { CasterType } from './dnd5e/rules'
 import type { BrancaloniaSubclass } from './brancalonia/classes'
 import type { BrancaloniaRules, WhacksLevel } from './brancalonia/rules'
 import type { ApocalisseSubclass } from './apocalisse/classes'
 import type { ApocalisseRules } from './apocalisse/rules'
+import { applyCatalog, applyNested } from './campaign/apply'
+import { applySpellOverlay, campaignOverlay, campaignTraitDescriptions } from './campaign/pack'
 
 // ─── Build Hash for Cache Invalidation ──────────────────────────────────────
 declare const __BUILD_HASH__: string
 const BUILD_HASH = typeof __BUILD_HASH__ !== 'undefined' ? __BUILD_HASH__ : 'dev'
 const CACHE_PREFIX = `gamedata:v${BUILD_HASH}:`
+
+type MulticlassCaster = {
+  classId: string
+  level: number
+  casterType: CasterType | null
+}
+
+type MulticlassSpellSlots = {
+  slots: Record<number, number>
+  pactSlots: Record<number, number>
+}
 
 // ─── localStorage Helpers ───────────────────────────────────────────────────
 
@@ -53,16 +67,15 @@ function lsSet(module: string, data: unknown): void {
 
 // D&D 5e
 let _dnd5eRaces: readonly Race[] | null = null
+let _dnd5eTraitDescriptions: Record<string, string> | null = null
 let _dnd5eClasses: readonly CharacterClass[] | null = null
 let _dnd5eBackgrounds: readonly Background[] | null = null
 let _dnd5eSpells: readonly Spell[] | null = null
 let _dnd5eEquipment: EquipmentSet | null = null
 // Le condizioni delle regole 2014: le usano dnd5e, Brancalonia e Apocalisse.
 let _dnd5eConditions: readonly Condition[] | null = null
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-let _dnd5eGetSpellSlotsForLevel: ((casterType: any, level: number) => Record<number, number>) | null = null
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-let _dnd5eGetMulticlassSpellSlots: ((classes: any[]) => { slots: Record<number, number>; pactSlots: Record<number, number> }) | null = null
+let _dnd5eGetSpellSlotsForLevel: ((casterType: CasterType, level: number) => Record<number, number>) | null = null
+let _dnd5eGetMulticlassSpellSlots: ((classes: MulticlassCaster[]) => MulticlassSpellSlots) | null = null
 
 // Brancalonia
 let _brancaRaces: readonly Race[] | null = null
@@ -88,6 +101,7 @@ let _dnd24Spells: readonly Spell[] | null = null
 // Descrizioni italiane dei privilegi 2024: viaggiano nel chunk della variante,
 // come per le altre, così chi non apre il 2024 non le scarica (WSG 3.8).
 let _dnd24FeatureIt: Record<string, string> | null = null
+let _dnd24TraitDescriptions: Record<string, string> | null = null
 // Le condizioni del 2024 sono un testo diverso, non una revisione di quello
 // del 2014: viaggiano in un modulo loro e non ricadono mai sull'altra edizione.
 let _dnd24Conditions: readonly Condition[] | null = null
@@ -97,8 +111,7 @@ let _toDnd24Spells: ((base: readonly Spell[]) => Spell[]) | null = null
 let _dnd24HalfCasterSlots: ((level: number) => Record<number, number>) | null = null
 // Nel multiclasse 2024 i livelli dei semi-incantatori si arrotondano per
 // eccesso, non per difetto: il conto e' un altro e vive nel modulo 2024.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-let _dnd24MulticlassSpellSlots: ((classes: any[]) => { slots: Record<number, number>; pactSlots: Record<number, number> }) | null = null
+let _dnd24MulticlassSpellSlots: ((classes: MulticlassCaster[]) => MulticlassSpellSlots) | null = null
 // Colonna «Incantesimi preparati» delle tabelle di classe 2024: una funzione,
 // quindi fuori dalla cache di localStorage come `_toDnd24Spells`.
 let _dnd24Prepared: ((classId: string, level: number) => number | null) | null = null
@@ -109,7 +122,8 @@ function ensureDnd2024(): Promise<void> {
   // ricade sulla lista 2014, ed è esattamente quello che succedeva alla seconda
   // visita, quando i dati arrivavano dalla cache.
   if (_dnd24Species && _dnd24Classes && _dnd24Backgrounds && _dnd24FeatureIt && _toDnd24Spells
-    && _dnd24HalfCasterSlots && _dnd24MulticlassSpellSlots && _dnd24Prepared) return Promise.resolve()
+    && _dnd24HalfCasterSlots && _dnd24MulticlassSpellSlots && _dnd24Prepared
+    && _dnd24TraitDescriptions) return Promise.resolve()
   if (_pDnd24) return _pDnd24
   const cs = lsGet<Race[]>('dnd24-species')
   const cc = lsGet<CharacterClass[]>('dnd24-classes')
@@ -119,16 +133,20 @@ function ensureDnd2024(): Promise<void> {
     // La funzione di trasformazione non è serializzabile, quindi in cache non
     // c'è: il modulo va importato comunque. È minuscolo — la funzione più i 23
     // incantesimi esclusivi del 2024 — e per questo non viene messo in cache.
+    // I tratti di specie stanno nello stesso giro: un file piccolo, e così
+    // una cache vecchia senza descrizioni non resta cieca.
     _pDnd24 = Promise.all([
       import('./dnd2024/spells'),
       import('./dnd2024/rules'),
       import('./dnd2024/prepared'),
-    ]).then(([sp, ru, pr]) => {
+      import('./dnd2024/traits'),
+    ]).then(([sp, ru, pr, tr]) => {
       _dnd24Species = cs; _dnd24Classes = cc; _dnd24Backgrounds = cb; _dnd24FeatureIt = ci
       _toDnd24Spells = sp.toDnd2024Spells
       _dnd24HalfCasterSlots = ru.getHalfCasterSlotsForLevel2024
       _dnd24MulticlassSpellSlots = ru.getMulticlassSpellSlots2024
       _dnd24Prepared = pr.getPreparedSpells2024
+      _dnd24TraitDescriptions = tr.dnd2024TraitDescriptions
     })
     return _pDnd24
   }
@@ -140,11 +158,13 @@ function ensureDnd2024(): Promise<void> {
     import('./dnd2024/classes-it'),
     import('./dnd2024/rules'),
     import('./dnd2024/prepared'),
-  ]).then(([r, c, b, sp, itMod, ru, pr]) => {
+    import('./dnd2024/traits'),
+  ]).then(([r, c, b, sp, itMod, ru, pr, tr]) => {
     _dnd24Species = r.dnd2024Species
     _dnd24Classes = c.dnd2024Classes
     _dnd24Backgrounds = b.dnd2024Backgrounds
     _dnd24FeatureIt = itMod.dnd2024FeatureDescriptionsIt
+    _dnd24TraitDescriptions = tr.dnd2024TraitDescriptions
     lsSet('dnd24-species', r.dnd2024Species)
     lsSet('dnd24-classes', c.dnd2024Classes)
     lsSet('dnd24-backgrounds', b.dnd2024Backgrounds)
@@ -185,14 +205,23 @@ let _pApoRules: Promise<void> | null = null
 // ─── D&D 5e Module Loaders ──────────────────────────────────────────────────
 
 function ensureDnd5eRaces(): Promise<void> {
-  if (_dnd5eRaces) return Promise.resolve()
+  if (_dnd5eRaces && _dnd5eTraitDescriptions) return Promise.resolve()
   if (_pDnd5eRaces) return _pDnd5eRaces
-  // Try localStorage first
   const cached = lsGet<Race[]>('dnd5e-races')
-  if (cached) { _dnd5eRaces = cached; return Promise.resolve() }
-  _pDnd5eRaces = import('./dnd5e/races').then(m => {
-    _dnd5eRaces = m.races
-    lsSet('dnd5e-races', m.races)
+  const cachedTraits = lsGet<Record<string, string>>('dnd5e-trait-descriptions')
+  if (cached && cachedTraits) {
+    _dnd5eRaces = cached
+    _dnd5eTraitDescriptions = cachedTraits
+    return Promise.resolve()
+  }
+  _pDnd5eRaces = Promise.all([
+    import('./dnd5e/races'),
+    import('./dnd5e/traits'),
+  ]).then(([raceMod, traitMod]) => {
+    _dnd5eRaces = raceMod.races
+    _dnd5eTraitDescriptions = traitMod.dnd5eTraitDescriptions
+    lsSet('dnd5e-races', raceMod.races)
+    lsSet('dnd5e-trait-descriptions', traitMod.dnd5eTraitDescriptions)
   })
   return _pDnd5eRaces
 }
@@ -614,21 +643,31 @@ export function isVariantLoaded(variant: GameVariant): boolean {
 
 // ─── Races ──────────────────────────────────────────────────────────────────
 
+function overlayRaces(base: readonly Race[]): readonly Race[] {
+  if (!base.length) return base
+  return applyNested(applyCatalog(base, campaignOverlay.races), 'subraces', campaignOverlay.subraces)
+}
+
+function overlayClasses(base: readonly CharacterClass[]): readonly CharacterClass[] {
+  if (!base.length) return base
+  return applyNested(applyCatalog(base, campaignOverlay.classes), 'subclasses', campaignOverlay.subclasses)
+}
+
+function overlayBackgrounds(base: readonly Background[]): readonly Background[] {
+  if (!base.length) return base
+  return applyCatalog(base, campaignOverlay.backgrounds)
+}
+
 export function getRaces(variant: GameVariant): readonly Race[] {
+  // ponytail: the sheet is a 2014 campaign. 2024 stays the SRD species list.
   if (variant === 'dnd2024') return _dnd24Species ?? []
   switch (variant) {
     case 'brancalonia': return _brancaRaces ?? []
     case 'apocalisse': return _apoRaces ?? []
-    default: return _dnd5eRaces ?? []
+    default: return overlayRaces(_dnd5eRaces ?? [])
   }
 }
 
-/**
- * What a racial trait does, in the requested locale, from the variant's own
- * data. This text ships in the lazily loaded variant chunk rather than in the
- * always-loaded Italian dictionary (WSG 3.8), so it costs nothing to players
- * who never open that variant. Returns '' for variants without descriptions.
- */
 /**
  * Descrizione italiana di una sottoclasse o di un suo privilegio.
  * Brancalonia e Apocalisse hanno manuali italiani, quindi l'interfaccia
@@ -668,6 +707,10 @@ export function getFeatureName(
   return variantMap?.names[featureId] ?? _dnd5eFeatureIt?.names[featureId] ?? fallback
 }
 
+/**
+ * What a racial trait does, in the requested locale, from the variant's own
+ * chunk rather than the always-loaded Italian dictionary (WSG 3.8).
+ */
 export function getTraitDescription(
   variant: GameVariant,
   traitId: string,
@@ -676,9 +719,14 @@ export function getTraitDescription(
   const maps = variant === 'brancalonia' ? _brancaTraitDescriptions
     : variant === 'apocalisse' ? _apoTraitDescriptions
     : null
-  if (!maps) return ''
-  const dict = locale === 'it' ? maps.it : maps.en
-  return dict[traitId] ?? maps.en[traitId] ?? ''
+  if (maps) {
+    const dict = locale === 'it' ? maps.it : maps.en
+    return dict[traitId] ?? maps.en[traitId] ?? ''
+  }
+  // 2014 e 2024: testi inglesi dell'SRD. L'italiano non c'è: `testoTratto`
+  // marca `soloInglese`. I due Eladrin del foglio stanno solo sul 2014.
+  if (variant === 'dnd2024') return _dnd24TraitDescriptions?.[traitId] ?? ''
+  return _dnd5eTraitDescriptions?.[traitId] ?? campaignTraitDescriptions[traitId] ?? ''
 }
 
 // ─── Classes ────────────────────────────────────────────────────────────────
@@ -719,7 +767,7 @@ export function getClasses(variant: GameVariant): readonly CharacterClass[] {
       })
     }
     default:
-      return _dnd5eClasses
+      return overlayClasses(_dnd5eClasses)
   }
 }
 
@@ -737,7 +785,7 @@ export function getBackgrounds(variant: GameVariant): readonly Background[] {
   switch (variant) {
     case 'brancalonia': return _brancaBackgrounds ?? []
     case 'apocalisse': return _apoBackgrounds ?? []
-    default: return _dnd5eBackgrounds ?? []
+    default: return overlayBackgrounds(_dnd5eBackgrounds ?? [])
   }
 }
 
@@ -825,8 +873,13 @@ export function getMaxLevel(variant: GameVariant): number {
 
 // ─── Equipment ──────────────────────────────────────────────────────────────
 
-export function getEquipment(_variant: GameVariant): EquipmentSet {
-  return _dnd5eEquipment ?? { simpleWeapons: [], martialWeapons: [], armor: [], packs: [] }
+export function getEquipment(variant: GameVariant): EquipmentSet {
+  const empty: EquipmentSet = { simpleWeapons: [], martialWeapons: [], armor: [], packs: [] }
+  const base = _dnd5eEquipment ?? empty
+  if ((variant !== 'dnd5e' && variant !== 'dnd2024') || !base.simpleWeapons.length) return base
+  const have = new Set(base.simpleWeapons.map(w => w.name))
+  const extra = campaignOverlay.equipment.simpleWeapons.filter(w => !have.has(w.name))
+  return extra.length ? { ...base, simpleWeapons: [...base.simpleWeapons, ...extra] } : base
 }
 
 // ─── Spells ─────────────────────────────────────────────────────────────────
@@ -840,9 +893,11 @@ export function getSpells(variant: GameVariant): readonly Spell[] {
   if (variant === 'dnd2024') {
     if (!_toDnd24Spells || base.length === 0) return base
     if (!_dnd24Spells) _dnd24Spells = _toDnd24Spells(base)
+    // ponytail: 2024 stays the SRD 5.2.1 list. Homebrew is a 2014 campaign overlay.
     return _dnd24Spells
   }
-  return base
+  if (variant !== 'dnd5e' || !base.length) return base
+  return applySpellOverlay(base)
 }
 
 /**
@@ -978,11 +1033,10 @@ export function getSpellsKnownCount(
  * Get multiclass spell slots. Wraps the function from dnd5e/rules
  * so step components don't need direct imports.
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function getMulticlassSpellSlots(
-  classes: { classId: string; level: number; casterType: any }[],
+  classes: MulticlassCaster[],
   variant: GameVariant = 'dnd5e',
-): { slots: Record<number, number>; pactSlots: Record<number, number> } {
+): MulticlassSpellSlots {
   // Il 2024 conta i semi-incantatori per eccesso: senza la variante un
   // paladino 1/mago 1 restava un incantatore di 1º livello invece che di 2º.
   if (variant === 'dnd2024' && _dnd24MulticlassSpellSlots) return _dnd24MulticlassSpellSlots(classes)
@@ -1021,7 +1075,7 @@ export function getAvailableLanguages(variant: GameVariant): string[] {
 
 /** @internal Reset all caches — for testing only */
 export function _resetCaches(): void {
-  _dnd5eRaces = _dnd5eClasses = _dnd5eBackgrounds = _dnd5eSpells = null
+  _dnd5eRaces = _dnd5eTraitDescriptions = _dnd5eClasses = _dnd5eBackgrounds = _dnd5eSpells = null
   _dnd5eEquipment = null
   _dnd5eConditions = _dnd24Conditions = null
   _pDnd5eConditions = _pDnd24Conditions = null
@@ -1037,6 +1091,7 @@ export function _resetCaches(): void {
   // continuava a vedere le specie e le classi caricate dal test precedente.
   _dnd24Species = _dnd24Classes = _dnd24Backgrounds = _dnd24Spells = null
   _dnd24FeatureIt = null
+  _dnd24TraitDescriptions = null
   _toDnd24Spells = null
   _dnd24HalfCasterSlots = null
   _dnd24MulticlassSpellSlots = null

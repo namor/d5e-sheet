@@ -1,0 +1,4417 @@
+{
+  "spellNamesAllow": [
+    "Acid Splash",
+    "Blade Ward",
+    "Booming Blade",
+    "Chill Touch",
+    "Control Flames",
+    "Create Bonfire",
+    "Dancing Lights",
+    "Decompose",
+    "Divine Word: Vigour",
+    "Druidcraft",
+    "Edju's Electron",
+    "Eldritch Blast",
+    "Encode Thoughts",
+    "Fire Bolt",
+    "Friends",
+    "Frostbite",
+    "Green-Flame Blade",
+    "Guidance",
+    "Gust",
+    "Infestation",
+    "Light",
+    "Lightning Lure",
+    "Mage Hand",
+    "Magic Stone",
+    "Mending",
+    "Message",
+    "Mind Sliver",
+    "Minor Illusion",
+    "Mold Earth",
+    "Poison Spray",
+    "Power Chord: Delay",
+    "Prestidigitation",
+    "Primal Savagery",
+    "Produce Flame",
+    "Ray of Frost",
+    "Resistance",
+    "Sacred Flame",
+    "Shape Water",
+    "Shillelagh",
+    "Shocking Grasp",
+    "Snowspike",
+    "Spare the Dying",
+    "Sword Burst",
+    "Thaumaturgy",
+    "Thorn Whip",
+    "Thunderclap",
+    "Toll the Dead",
+    "True Strike",
+    "Vicious Mockery",
+    "Word of Radiance",
+    "Absorb Elements",
+    "Alarm",
+    "Animal Friendship",
+    "Armor of Agathys",
+    "Arms of Hadar",
+    "Bane",
+    "Beast Bond",
+    "Bless",
+    "Burning Hands",
+    "Catapult",
+    "Cause Fear",
+    "Ceremony",
+    "Chaos Bolt",
+    "Charm Person",
+    "Chromatic Orb",
+    "Cold Snap",
+    "Color Spray",
+    "Command",
+    "Compelled Duel",
+    "Comprehend Languages",
+    "Create or Destroy Water",
+    "Cure Wounds",
+    "Detect Evil and Good",
+    "Detect Magic",
+    "Detect Poison Disease",
+    "Disguise Self",
+    "Dissonant Whispers",
+    "Divine Favor",
+    "Earth Tremor",
+    "Edju's Voltaic Sphere",
+    "Ensnaring Strike",
+    "Entangle",
+    "Expeditious Retreat",
+    "Faerie Fire",
+    "False Life",
+    "Feather Fall",
+    "Find Familiar",
+    "Floating Disk",
+    "Fog Cloud",
+    "Goodberry",
+    "Grease",
+    "Guiding Bolt",
+    "Hail of Thorns",
+    "Healing Word",
+    "Hellish Rebuke",
+    "Heroism",
+    "Hex",
+    "Hunter's Mark",
+    "Ice Knife",
+    "Identify",
+    "Illusory Script",
+    "Inflict Wounds",
+    "Jump",
+    "Longstrider",
+    "Mage Armor",
+    "Magic Missile",
+    "Power Chord: Major Fall Minor Lift",
+    "Protection from Evil and Good",
+    "Purify Food and Drink",
+    "Ray of Sickness",
+    "Sanctuary",
+    "Searing Smite",
+    "Shield",
+    "Shield of Faith",
+    "Silent Image",
+    "Sleep",
+    "Snare",
+    "Speak with Animals",
+    "Tasha's Caustic Brew",
+    "Tasha's Hideous Laughter",
+    "Thunderous Smite",
+    "Thunderwave",
+    "Unseen Servant",
+    "Witch Bolt",
+    "Wrathful Smite",
+    "Zephyr Strike",
+    "Acid Arrow",
+    "Aganazzar's Scorcher",
+    "Aid",
+    "Alter Self",
+    "Animal Messenger",
+    "Arcane Lock",
+    "Arcanist Magic Aura",
+    "Augury",
+    "Barkskin",
+    "Beast Sense",
+    "Blindness Deafness",
+    "Blur",
+    "Branding Smite",
+    "Calm Emotions",
+    "Canary's Call",
+    "Cloud of Daggers",
+    "Conjure Magical Weapon",
+    "Continual Flame",
+    "Cordon of Arrows",
+    "Crown of Madness",
+    "Darkness",
+    "Darkvision",
+    "Detect Thoughts",
+    "Dragon's Breath",
+    "Dust Devil",
+    "Earthbind",
+    "Edju's Shock & Awe",
+    "Enhance Ability",
+    "Enlarge Reduce",
+    "Enthrall",
+    "Find Steed",
+    "Find Traps",
+    "Flame Blade",
+    "Flaming Sphere",
+    "Gentle Repose",
+    "Gust of Wind",
+    "Healing Spirit",
+    "Heat Metal",
+    "Hold Person",
+    "Icicle Lance",
+    "Invisibility",
+    "Knock",
+    "Lesser Restoration",
+    "Levitate",
+    "Locate Animals Plants",
+    "Locate Object",
+    "Magic Mouth",
+    "Magic Weapon",
+    "Maximilian’s Grasp",
+    "Melf's Acid Arrow",
+    "Mind Spike",
+    "Mirror Image",
+    "Misty Step",
+    "Moonbeam",
+    "Nathair's Mischief",
+    "Palate",
+    "Pass without Trace",
+    "Phantasmal Force",
+    "Power Chord: Tempo Sync",
+    "Prayer of Healing",
+    "Protection from Poison",
+    "Pyrotechnics",
+    "Ray of Enfeeblement",
+    "Rope Trick",
+    "Scorching Ray",
+    "See Invisibility",
+    "Shadow Blade",
+    "Shatter",
+    "Silence",
+    "Skywrite",
+    "Snilloc’s Snowball Swarm",
+    "Snowdrift",
+    "Spider Climb",
+    "Spike Growth",
+    "Spiritual Weapon",
+    "Suggestion",
+    "Summon Beast",
+    "Tasha’s Mind Whip",
+    "Vortex Warp",
+    "Warding Bond",
+    "Warding Wind",
+    "Web",
+    "Zone of Truth",
+    "Abysmal Whisper",
+    "Animate Dead",
+    "Ashardalon's Stride",
+    "Aura of Vitality",
+    "Beacon of Hope",
+    "Bestow Curse",
+    "Blinding Smite",
+    "Blink",
+    "Call Lightning",
+    "Catnap",
+    "Clairvoyance",
+    "Conjure Animals",
+    "Conjure Barrage",
+    "Counterspell",
+    "Create Food and Water",
+    "Crusader's Mantle",
+    "Daylight",
+    "Dispel Magic",
+    "Divine Word: Aegis",
+    "Edju's Binding",
+    "Elemental Weapon",
+    "Enemies Abound",
+    "Erupting Earth",
+    "Fear",
+    "Feign Death",
+    "Fireball",
+    "Flame Arrows",
+    "Fly",
+    "Gaseous Form",
+    "Glyph of Warding",
+    "Greed Of Hadar",
+    "Haste",
+    "Hunger of Hadar",
+    "Hypnotic Pattern",
+    "Intellect Fortress",
+    "Tiny Hut",
+    "Life Transference",
+    "Lightning Arrow",
+    "Lightning Bolt",
+    "Magic Circle",
+    "Major Image",
+    "Mass Healing Word",
+    "Meld into Stone",
+    "Melf's Minute Meteors",
+    "Nondetection",
+    "Nova Shield",
+    "Phantom Steed",
+    "Plant Growth",
+    "Power Chord: Limelight",
+    "Protection from Energy",
+    "Recompense",
+    "Remove Curse",
+    "Revivify",
+    "Sending",
+    "Singularity",
+    "Sleet Storm",
+    "Slow",
+    "Speak with Dead",
+    "Speak with Plants",
+    "Spirit Guardians",
+    "Spirit Shroud",
+    "Stinking Cloud",
+    "Summon Fey",
+    "Summon Lesser Demon",
+    "Summon Shadowspawn",
+    "Summon Undead",
+    "Thunder Step",
+    "Tidal Wave",
+    "Tiny Servant",
+    "Tongues",
+    "Vampiric Touch",
+    "Vine Shroud",
+    "Voltaic Short",
+    "Wall of Sand",
+    "Wall of Trees",
+    "Wall of Water",
+    "Water Breathing",
+    "Water Walk",
+    "Wind Wall",
+    "Arcane Eye",
+    "Aura of Life",
+    "Aura of Purity",
+    "Banishment",
+    "Blight",
+    "Breath of Terramorphous",
+    "Call Meteor",
+    "Caustic Plume",
+    "Charm Monster",
+    "Compulsion",
+    "Confusion",
+    "Conjure Minor Elementals",
+    "Conjure Woodland Beings",
+    "Control Water",
+    "Death Sphere",
+    "Death Ward",
+    "Dimension Door",
+    "Divination",
+    "Divine Word: Authority",
+    "Dominate Beast",
+    "Edju's Clearing",
+    "Edju's Torrent",
+    "Elemental Bane",
+    "Black Tentacles",
+    "Find Greater Steed",
+    "Fabricate",
+    "Fire Shield",
+    "Flash Freeze",
+    "Freedom of Movement",
+    "Giant Insect",
+    "Grasping Vines",
+    "Greater Invisibility",
+    "Guardian of Faith",
+    "Guardian of Nature",
+    "Hallucinatory Terrain",
+    "Ice Storm",
+    "Secret Chest",
+    "Locate Creature",
+    "Faithful Hound",
+    "Private Sanctum",
+    "Resilient Sphere",
+    "Phantasmal Killer",
+    "Polymorph",
+    "Power Chord: Dissonance",
+    "Radiant Blast",
+    "Psychic Lance",
+    "Shadow of Moil",
+    "Sickening Radiance",
+    "Staggering Smite",
+    "Stone Shape",
+    "Stoneskin",
+    "Storm Sphere",
+    "Summon Aberration",
+    "Summon Construct",
+    "Summon Elemental",
+    "Summon Greater Demon",
+    "Vitriolic Sphere",
+    "Wall of Fire",
+    "Watery Sphere",
+    "Animate Objects",
+    "Antilife Shell",
+    "Awaken",
+    "Banishing Smite",
+    "Bigby's Hand",
+    "Circle of Power",
+    "Cloudkill",
+    "Commune",
+    "Commune with Nature",
+    "Cone of Cold",
+    "Conjure Elemental",
+    "Conjure Volley",
+    "Contact Other Plane",
+    "Contagion",
+    "Control Winds",
+    "Creation",
+    "Danse Macabre",
+    "Dawn",
+    "Deflect Spell",
+    "Destructive Wave",
+    "Dispel Evil and Good",
+    "Divine Word: Subsistence",
+    "Dominate Person",
+    "Dream",
+    "Edju's Repulsion",
+    "Enervation",
+    "Far Step",
+    "Flame Strike",
+    "Geas",
+    "Greater Restoration",
+    "Hallow",
+    "Hold Monster",
+    "Holy Weapon",
+    "Immolation",
+    "Infernal Calling",
+    "Insect Plague",
+    "Legend Lore",
+    "Maelstrom",
+    "Mass Cure Wounds",
+    "Mislead",
+    "Modify Memory",
+    "Necrotic Pulse",
+    "Negative Energy Flood",
+    "Passwall",
+    "Planar Binding",
+    "Power Chord: Breakdown",
+    "Raise Dead",
+    "Reincarnate",
+    "Telepathic Bond",
+    "Scrying",
+    "Seeming",
+    "Skill Empowerment",
+    "Steel Wind Strike",
+    "Summon Celestial",
+    "Summon Draconic Spirit",
+    "Swift Quiver",
+    "Synaptic Static",
+    "Telekinesis",
+    "Teleportation Circle",
+    "Transmute Rock",
+    "Tree Stride",
+    "Wall of Force",
+    "Wall of Light",
+    "Wall of Stone",
+    "Wrath of Nature",
+    "Aegis Weapon",
+    "Alightment Field",
+    "Arcane Gate",
+    "Blade Barrier",
+    "Bones of the Earth",
+    "Bottomless Swap",
+    "Chain Lightning",
+    "Circle of Death",
+    "Conjure Fey",
+    "Contingency",
+    "Create Homunculus",
+    "Create Undead",
+    "Disintegrate",
+    "Divine Word: Ruin",
+    "Instant Summons",
+    "Druid Grove",
+    "Edju's Sparkstream",
+    "Eyebite",
+    "Find the Path",
+    "Fizban's Platinum Shield",
+    "Flesh to Stone",
+    "Forbiddance",
+    "Globe of Invulnerability",
+    "Guards and Wards",
+    "Harm",
+    "Heal",
+    "Heroes' Feast",
+    "Investiture of Flame",
+    "Investiture of Ice",
+    "Investiture of Stone",
+    "Investiture of Wind",
+    "Magic Jar",
+    "Mass Suggestion",
+    "Mental Prison",
+    "Minor Oration",
+    "Move Earth",
+    "Freezing Sphere",
+    "Irresistible Dance",
+    "Phaselock",
+    "Planar Ally",
+    "Power Chord: Pick Up",
+    "Programmed Illusion",
+    "Scatter",
+    "Soul Cage",
+    "Summon Fiend",
+    "Sunbeam",
+    "Tasha's Otherworldly Guise",
+    "Edju's Transformation",
+    "Transport via Plants",
+    "True Seeing",
+    "Wall of Ice",
+    "Wall of Rot",
+    "Wall of Thorns",
+    "Wind Walk",
+    "Word of Recall",
+    "Conjure Celestial",
+    "Crown of Stars",
+    "Delayed Blast Fireball",
+    "Divine Word",
+    "Divine Word: Reveal",
+    "Draconic Transformation",
+    "Dream of the Blue Veil",
+    "Etherealness",
+    "Finger of Death",
+    "Fire Storm",
+    "Forcecage",
+    "Major Oration",
+    "Mirage Arcane",
+    "Magnificent Mansion",
+    "Edju's Sword",
+    "Plane Shift",
+    "Power Chord: Hook",
+    "Power Word Pain",
+    "Prismatic Spray",
+    "Project Image",
+    "Regenerate",
+    "Resurrection",
+    "Reverse Gravity",
+    "Sequester",
+    "Simulacrum",
+    "Teleport",
+    "Temple of the Gods",
+    "Unbalanced Divergence",
+    "Whirlwind",
+    "Horrid Wilting",
+    "Animal Shapes",
+    "Antimagic Field",
+    "Antipathy Sympathy",
+    "Clone",
+    "Control Weather",
+    "Demiplane",
+    "Divine Word: Sanctify",
+    "Dominate Monster",
+    "Earthquake",
+    "Feeblemind",
+    "Glibness",
+    "Holy Aura",
+    "Illusory Dragon",
+    "Incendiary Cloud",
+    "Maddening Darkness",
+    "Maze",
+    "Mighty Fortress",
+    "Mind Blank",
+    "Power Chord: Concert",
+    "Power Word Stun",
+    "Sunburst",
+    "Telepathy",
+    "Tsunami",
+    "Astral Projection",
+    "Blade of Disaster",
+    "Divine Word: Salvation",
+    "Explosion",
+    "Foresight",
+    "Gate",
+    "Imprisonment",
+    "Invulnerability",
+    "Mass Heal",
+    "Mass Polymorph",
+    "Meteor Swarm",
+    "Power Chord: Encore",
+    "Power Word Heal",
+    "Power Word Kill",
+    "Prismatic Wall",
+    "Psychic Scream",
+    "Shapechange",
+    "Storm of Vengeance",
+    "Tempest Fall",
+    "Time Stop",
+    "True Polymorph",
+    "True Resurrection",
+    "Weird",
+    "Wish"
+  ],
+  "homebrewSpells": [
+    {
+      "level": "0",
+      "prepared": "False",
+      "name": "Decompose",
+      "description": "You touch organic matter, such as plants, corpses of beasts, or humanoids and begin a decomposition process. When casting this spell, you can choose to let the decomposition happen naturally or determine what comes out of it, such as mushrooms to sprout or vines to grow. The DM can also determine the effects as they see fit.",
+      "school": "Necromancy",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Touch",
+      "target": "1 organic matter",
+      "components": "V, S",
+      "material": "-",
+      "duration": "Instantaneous",
+      "classes": [
+        "Druid",
+        "Ranger"
+      ],
+      "expandedSubclass": [
+        "Death Domain",
+        "Oathbreaker",
+        "School of Necromancy"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "0",
+      "prepared": "False",
+      "name": "Divine Word: Vigour",
+      "description": "You touch a target of your choice, bolstering them with a vigour. For 1 hour, the target gains 2 temporary hit points.\n\nThis temporary hit points increase to 4 temporary hit points at 5th level, 8 temporary hit points at 11th level,  and 12 temporary hit points at 17th level.",
+      "school": "Abjuration",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Touch",
+      "target": "1 Creature",
+      "components": "V, S, M",
+      "material": "Handful of hay",
+      "duration": "Instantaneous",
+      "classes": [
+        "Cleric"
+      ],
+      "expandedSubclass": [
+        "Nature Domain",
+        "Circle of Spores",
+        "Alchemist"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "0",
+      "prepared": "False",
+      "name": "Edju's Electron",
+      "description": "You hold your hands forward and fingers spread, a web of electricity shoots forth from your outstretched fingertips. Each creature in a 15-foot cone must make a Dexterity saving throw or suffer 1d6 lightning damage.\n\nThis spell's damage increases by 1d6 when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6).",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Self",
+      "target": "15 Feet Cone",
+      "components": "V, S, M",
+      "material": "Metal shavings",
+      "duration": "Instantaneous",
+      "classes": [
+        "Artificer",
+        "Wizard",
+        "Sorcerer"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "0",
+      "prepared": "False",
+      "name": "Power Chord: Delay",
+      "description": "You imbue your words with song and magic, allowing you to magically channel arcane energy towards your allies and enemies alike. \n\nYou emit a jarring, echoed note that desynchronises a creature’s movements. A creature you can see within range that can hear you must succeed on a Wisdom saving throw. On a failed save, the target’s speed is reduced by 10 feet until the end of its next turn.\n\nThis spell’s power increases when you reach higher levels. The target's speed is reduced further at 5th level (15 feet), 11th level (20 feet), and 17th level (25 feet).",
+      "school": "Transmutation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "30 Feet",
+      "target": "1 Creature",
+      "components": "V, S",
+      "material": "-",
+      "duration": "1 Round",
+      "classes": [
+        "Bard"
+      ],
+      "expandedSubclass": [
+        "Divine Soul",
+        "The Celestial",
+        "Unyielding  Heart"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "0",
+      "prepared": "False",
+      "name": "Snowspike",
+      "description": "You create a burst of cold that freezes enemies around you. Each creature within range, other than you, must succeed on a Constitution saving throw or take 1d6 cold damage.\n\nThe spell’s damage increases by 1d6 when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6).",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Self",
+      "target": "5 feet",
+      "components": "V, S",
+      "material": "-",
+      "duration": "Instantaneous",
+      "classes": [
+        "Bard",
+        "Druid",
+        "Ranger",
+        "Sorcerer",
+        "Warlock",
+        "Wizard"
+      ],
+      "expandedSubclass": [
+        "Death Domain",
+        "Abberant Mind",
+        "School of Conjuration"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "1",
+      "prepared": "False",
+      "name": "Cold Snap",
+      "description": "You hold your hands with thumbs touching and fingers spread, a spray of snow and frost shoots forth from your outstretched fingertips. Each creature in a 15-foot cone must make a Dexterity saving throw. A creature takes 3d6 cold damage on a failed save, or half as much damage on a successful one.\n\nThe snow extinguishes all magical and non magical flames in the area.\n\nAt Higher Levels. When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d6 for each slot level above 1st.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Self",
+      "target": "15 Feet Cone",
+      "components": "V, M",
+      "material": "A drop of water",
+      "duration": "Instantaneous",
+      "classes": [
+        "Artificer",
+        "Bard",
+        "Druid",
+        "Ranger",
+        "Sorcerer",
+        "Warlock",
+        "Wizard"
+      ],
+      "expandedSubclass": [
+        "Circle of Spores",
+        "Divine Soul",
+        "Shadow Magic"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "1",
+      "prepared": "False",
+      "name": "Edju's Voltaic Sphere",
+      "description": "You call forth electrifying, arcane spheres centered on you. For the duration, any creature wearing metalic armour that enters the 10 feet radius sphere or ends it's turn there receives 1d8 lightning damage. In addition, these creatures are considered in difficult terrain so long as they are in the sphere.\n\nAt Higher Levels. When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d8 for each slot level above 1st.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Self",
+      "target": "10 Feet Radius",
+      "components": "V, S, M",
+      "material": "2 pieces of cloth rubbed together",
+      "duration": "Instantaneous",
+      "classes": [
+        "Artificer",
+        "Wizard",
+        "Sorcerer"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "1",
+      "prepared": "False",
+      "name": "Power Chord: Major Fall Minor Lift",
+      "description": "You imbue your words with song and magic, allowing you to magically channel arcane energy towards your allies and enemies alike. Chose one creature within range that you can see, as well as one of the effects below:\n\nMinor Fall: The target must succeed a Charisma saving throw, or be knocked prone. The target must make a Charisma saving throw if it wishes to stand back up. The target can willingly fail the saving throw.\n\nMajor Lift: You grant the target +1 bonus to AC and saving throws for the duration.",
+      "school": "Abjuration",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "30 Feet",
+      "target": "1 Creature",
+      "components": "V",
+      "material": "-",
+      "duration": "Concentration, 1 Minute",
+      "classes": [
+        "Bard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "2",
+      "prepared": "False",
+      "name": "Canary's Call",
+      "description": "You touch one willing creature and imbue it with the power to let out a high pitched scream from it's mouth, provided it has one. Until the spell ends, the creature can use an action to exhale a defeaning sonic burst in a 15-foot cone. Each creature in that area must make a Dexterity saving throw, taking 3d6 thunder damage, or half as much damage on a successful one.\n\nAt Higher Levels. When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d6 for each slot level above 2nd.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Touch",
+      "target": "1 Creature",
+      "components": "V, S",
+      "material": "-",
+      "duration": "Instantaneous",
+      "classes": [
+        "Bard",
+        "Druid",
+        "Ranger",
+        "Sorcerer",
+        "Warlock",
+        "Wizard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "2",
+      "prepared": "False",
+      "name": "Conjure Magical Weapon",
+      "description": "You summon a weapon within range. This weapon is considered magical for the purposes of overcoming resistances. You may summon the weapon immediately onto a friendly creature's hand within sight. The creature can wield the conjured weapon without any action required. The weapon maybe a simple or martial weapon as your choosing. Ammunition is magically provided for weapons that require them, such as arrows and bolts. The conjured weapon deals radiant or necrotic damage (your choice).\n\nAt Higher Level. When you cast this spell using a spell slot of 3rd level or higher, you can summon an additional weapon, fitting a different creature, or the same creature.",
+      "school": "Conjuration",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "30 Feet",
+      "target": "1 Creature",
+      "components": "V, S",
+      "material": "-",
+      "duration": "1 Minute",
+      "classes": [
+        "Bard",
+        "Cleric",
+        "Sorcerer",
+        "Warlock",
+        "Wizard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "2",
+      "prepared": "False",
+      "name": "Edju's Shock & Awe",
+      "description": "A flash of lightning streaks toward a creature of your choice within range. Make a ranged spell attack against the target. On a hit, the target takes 2d6 lightning damage, and the creature must succeed a Constitution saving throw or suffer 1d6 thunder damage and is deafened until the beginning of their turn.\n\nAt Higher Levels. When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d6 lightning and thunder damage for each slot level above 2nd.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "30 Feet",
+      "target": "1 Creature",
+      "components": "V, S",
+      "material": "-",
+      "duration": "Instantaneous",
+      "classes": [
+        "Artificer",
+        "Wizard",
+        "Sorcerer"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "2",
+      "prepared": "False",
+      "name": "Icicle Lance",
+      "description": "You conjure an ice shard, roughly 2 feet in length, onto a creature within range. Make a spell attack roll against the creature, on hit, you deal 2d6 cold damage and 2d6 piercing damage. \n\nAt Higher Level. When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d6 cold damage and 1d6 piercing damage for each slot level above 2nd.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "30 Feet",
+      "target": "1 Creature",
+      "components": "V, S, M",
+      "material": "A drop of water",
+      "duration": "Instantaneous",
+      "classes": [
+        "Artificer",
+        "Bard",
+        "Druid",
+        "Ranger",
+        "Sorcerer",
+        "Warlock",
+        "Wizard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "2",
+      "prepared": "False",
+      "name": "Palate",
+      "description": "You touch a creature and grant the target a magical sense of taste. For the duration, bland food will taste as if they were prepared by gourmet chef, and delicious food will taste heavenly. If the creature consumes food while the spell is active, it has disadvantage on Wisdom saving throws.",
+      "school": "Transmutation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Touch",
+      "target": "1 Creature",
+      "components": "V, S, M",
+      "material": "Crumbs from hard tack",
+      "duration": "1 hour",
+      "classes": [
+        "Bard",
+        "Paladin",
+        "Sorcerer",
+        "Warlock"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "2",
+      "prepared": "False",
+      "name": "Power Chord: Tempo Sync",
+      "description": "You imbue your words with song and magic, allowing you to magically channel arcane energy towards your allies and enemies alike. \n\nChoose a creature you can see within range. If the creature is considered hostile or an enemy, it has to succeed a Wisdom saving throw, or suffer the effects of the spell. For the spell's duration, whenever the target of your choosing uses it's movement, you can use your reaction to use the same amount of movement that the creature used.",
+      "school": "Transmutation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "30 Feet",
+      "target": "1 Creature",
+      "components": "V",
+      "material": "-",
+      "duration": "Concentration, 1 Minute",
+      "classes": [
+        "Bard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "2",
+      "prepared": "False",
+      "name": "Snowdrift",
+      "description": "You touch a willing creature and conjure specks of snow and ice around the target's feet. For the duration, the target can choose to double it's movement speed by means of sliding on thin ice conjured as part of the movement, but the target can only do so in one direction without changing trajectory. All Medium or smaller creatures in the path of the trajectory must succeed a Dexterity saving throw, or suffer 2d4 bludgeoning damage and be knocked prone. Creatures that succeed the saving throw takes half damage, and isn't knocked prone. If the creature fails it's saving throw, the movement is halted at the destination of impact.\n\nAt Higher Levels. When you cast this spell using a spell slot of 3rd level or higher, you can target one additional creature for each slot level above 2nd.",
+      "school": "Conjuration",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Touch",
+      "target": "1 Creature",
+      "components": "V, S, M",
+      "material": "A bit of water sprinkled on your feet or shoe",
+      "duration": "Concentration, 1 Minute",
+      "classes": [
+        "Bard",
+        "Druid",
+        "Ranger",
+        "Sorcerer",
+        "Warlock",
+        "Wizard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "3",
+      "prepared": "False",
+      "name": "Abysmal Whisper",
+      "description": "You whisper the darkest, most abysmal words that could ever be spoken. You choose up to 3 creatures that can understand at least 1 language within 30 feet of you. For the duration, they must make a WIS saving throw or take 2d6 psychic damage and stumble 5 feet away from you for every turn. This movement does not provoke an attack of opportunity. A successful save has no effect on the creature. If it fails the saving throw, it is frightened by you until the spell ends or until you or your companions do anything harmful to it. This spell doesn't affect undead and constructs.\n\nAffected creatures can make an attempt to break free from the spell at the end of their turn with another saving throw, ending the spell on a successful save. \n\nAt Higher Levels. When you cast this spell using a spell slot of 4th level or higher, you may add one more target, and the damage increases by 1d6 for each slot level above 3rd.",
+      "school": "Necromancy",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "30 Feet",
+      "target": "3 creatures",
+      "components": "V, S, M",
+      "material": "A piece of crumpled paper",
+      "duration": "Concentration, 1 Minute",
+      "classes": [
+        "Bard",
+        "Warlock"
+      ],
+      "expandedSubclass": [
+        "Death Domain",
+        "Shadow Magic"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "3",
+      "prepared": "False",
+      "name": "Divine Word: Aegis",
+      "description": "You utter a divine word, shielding your companions from harm so long as you are focusing your will upon them. As an action, choose a creature within range. For the duration, the creature receives temporary health equal to your Wisdom score.\n\nAt Higher Levels. When you cast this spell using a spell slot of 4th level or higher, you can target one additional creature for each slot level above 3rd.",
+      "school": "Abjuration",
+      "ritual": "-",
+      "castingTime": "1 Bonus Action",
+      "range": "30 Feet",
+      "target": "1 Creature",
+      "components": "V, S",
+      "material": "-",
+      "duration": "Concentration, 1 Minute",
+      "classes": [
+        "Cleric"
+      ],
+      "expandedSubclass": [
+        "Divine Soul",
+        "The Celestial"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "3",
+      "prepared": "False",
+      "name": "Edju's Binding",
+      "description": "You conjure forth a lash of arcane bindings infused with electric energy, and attempt to bind a creature you can see within range to your will. It must make a Dexterity saving throw. If it fails the saving throw, it is bound by a semi spectral rope. While the creature is bound in this manner, it's movement is halved. If the creature is further than 30 feet from you, it takes 3d6 lightning damage, and the spell ends. You may also end the spell as a free action.\n\nAt Higher Levels. When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 3rd. If you cast the spell at 6th level, you may also target one additional creature. At 9th level, you may target another creature.",
+      "school": "Conjuration",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "30 Feet",
+      "target": "1 creature",
+      "components": "V, S",
+      "material": "-",
+      "duration": "Concentration, 1 Minute",
+      "classes": [
+        "Artificer",
+        "Wizard",
+        "Sorcerer"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "3",
+      "prepared": "False",
+      "name": "Greed Of Hadar",
+      "description": "You imbue a willing creature with insatiable hunger. For the duration, the creature will suffer from ravenous hunger, thirst, or both (your choice). Unwilling creatures must succeed Wisdom saving throw to resist the spell. The creature has advantage on Constitution saving throws to withstand the effects of consuming enormous amounts of food or beverage. Once the spell ends, it must succeed a final Constitution saving throw, or be poisoned for 1 minute. The creature also cannot cast spells for the duration that it is poisoned, or maintain a concentration on a spell. Creatures that succeed on the saving throw is unaffected.\n\nAt Higher Levels. When you cast this spell using a spell slot of 4th level or higher, you can target one additional creature for each slot level above 3rd.",
+      "school": "Transmutation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Touch",
+      "target": "1 Creature",
+      "components": "V, S",
+      "material": "-",
+      "duration": "1 Hour",
+      "classes": [
+        "Warlock"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "3",
+      "prepared": "False",
+      "name": "Nova Shield",
+      "description": "A protective magical force surrounds you, manifesting as a force of your choosing (Poison, Acid, Fire, Cold, Lightning) that covers the target. You gain 10 temporary hit points for the duration. If a creature hits you with a melee attack while you have these hit points, every creature within a 5ft. of you takes 3d8 damage of the chosen damage type.\n\nAt Higher Levels. When you cast this spell using a spell slot of 4th level or higher, the temporary hit points and the damage increase by 5 and 1d8 for each slot above 3rd.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Self",
+      "target": "5 Feet",
+      "components": "V, S, M",
+      "material": "Small piece of empty parchment",
+      "duration": "Special 8 Hours",
+      "classes": [
+        "Artificer",
+        "Bard",
+        "Druid",
+        "Sorcerer",
+        "Warlock",
+        "Wizard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "3",
+      "prepared": "False",
+      "name": "Power Chord: Limelight",
+      "description": "You imbue your words with song and magic, allowing you to magically channel arcane energy towards your allies and enemies alike. \n\nYou begin performing a piece of your choice, be it musically or other forms of art. For the duration, you make Charisma checks with advantage, as your riveting performance commands the attention to every single creature that can hear or see you within 60ft. At the end of the spell's full duration, creatures that have been watching or hearing your performance will find you approachable and friendly, as your magical performance has left a mark.",
+      "school": "Enchantment",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Self",
+      "target": "60 Feet",
+      "components": "V",
+      "material": "-",
+      "duration": "Concentration, 1 Hour",
+      "classes": [
+        "Bard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "3",
+      "prepared": "False",
+      "name": "Recompense",
+      "description": "You reach out and touch a willing creature and give out restorative energy, at the cost of your own. You expend 1 hit die, and the target receives healing equal to double amount rolled on the expended hit die.\n\nAt Higher Levels. When you cast this spell using a spell slot of 4th level or higher, the healing increases by 1 hit die. The hit die is then expended.",
+      "school": "Necromancy",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Touch",
+      "target": "1 Creature",
+      "components": "V, S",
+      "material": "-",
+      "duration": "Instantaneous",
+      "classes": [
+        "Bard",
+        "Warlock"
+      ],
+      "expandedSubclass": [
+        "Circle of Spores",
+        "Circle of Wildfire",
+        "Divine Soul",
+        "Shadow Magic"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "3",
+      "prepared": "False",
+      "name": "Singularity",
+      "description": "A wave of gravitational force begins to converge on point you can see within range, pulling creatures closer to that point. Each creature you can see within that 15ft. radius must succeed a Constitution saving throw, or be pulled in 10ft. towards you, and may not use their reaction until the beginning of their turn.\n\nCreatures that are pulled but have no more space to move will remain stationary. A creature may choose to fail the saving throw willingly. This movement does not provoke attack of opportunity.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "30 Feet",
+      "target": "15 Feet Sphere",
+      "components": "V, S, M",
+      "material": "A metal ring, worth at least 1 silver",
+      "duration": "Instantaneous",
+      "classes": [
+        "Artificer",
+        "Bard",
+        "Sorcerer",
+        "Wizard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "3",
+      "prepared": "False",
+      "name": "Vine Shroud",
+      "description": "A barrier of plants made of vines and wood appears within 30f. rises from the ground at a point you choose within range. The barrier is a sphere that can fit 1 medium creature, or 2 small creatures, or 4 tiny creatures . Until the start of your next turn, creatures inside the barrier have total cover and is obscured from sight. The barrier has an AC of 20 and 25 hit points, and is vulnerable to fire damage.",
+      "school": "Abjuration",
+      "ritual": "-",
+      "castingTime": "1 Reaction",
+      "range": "30 Feet",
+      "target": "1 medium creature, or 2 small creatures, or 4 tiny creatures",
+      "components": "V, S",
+      "material": "-",
+      "duration": "Instantaneous",
+      "classes": [
+        "Druid",
+        "Ranger"
+      ],
+      "expandedSubclass": [
+        "Nature Domain",
+        "Oath of the Ancients"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "3",
+      "prepared": "False",
+      "name": "Voltaic Short",
+      "description": "A bright streak flashes from your pointing finger to a point you choose within range and then balloons with a low roar into an explosion of lightning. Each creature in a 20-foot-radius sphere centered on that point must make a Dexterity saving throw. A target takes 8d6 lightining damage on a failed save, or half as much damage on a successful one. Creatures wearing metal armour make the save with disadvantage.\n\nEvery creature that failed the saving throw is jolted, and can't take reactions until the start of its next turn.\n\nAt Higher Levels. When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 4th.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "120 Feet",
+      "target": "20 Feet Radius",
+      "components": "V, S, M",
+      "material": "A copper coin, a bit of fleece",
+      "duration": "Instantaneous",
+      "classes": [
+        "Artifcer",
+        "Bard",
+        "Sorcerer",
+        "Wizard",
+        "Warlock"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "3",
+      "prepared": "False",
+      "name": "Wall of Trees",
+      "description": "You create a wall of tough, dense, and packed trees. The wall appears within range on a solid surface and lasts for the duration. You can choose to make the wall up to 60 feet long, 10 feet high, and 5 feet thick or a circle that has a 20-foot diameter and is up to 20 feet high and 5 feet thick. The wall blocks line of sight.\n\nWhen the wall appears, each creature within its area must make a Dexterity saving throw. On a failed save, a creature takes 4d8 bludgeoning damage, or half as much damage on a successful save.\n\nA creature can move through the wall, albeit slowly and carefully. Moving through the wall is considered difficult terrain. A single section of a wall has an AC of 12, and 10 hit points, and has is vulnerable to fire and siege damage.\n\nAt Higher Levels. When you cast this spell using a spell slot of 4th level or higher, both types of damage increase by 1d8 for each slot level above 6th.",
+      "school": "Conjuration",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "!20 Feet",
+      "target": "Special",
+      "components": "V, S, M",
+      "material": "A handful of leaves or treebark",
+      "duration": "Concentration, 10 Minutes",
+      "classes": [
+        "Druid",
+        "Ranger"
+      ],
+      "expandedSubclass": [
+        "Nature Domain",
+        "Oath of the Ancients"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "4",
+      "prepared": "False",
+      "name": "Breath of Terramorphous",
+      "description": "...His breath was of fire... \n\nYou call forth geysers of fire rom the ground where your enemy stands. Each creature you choose within range must succeed a Dexterity saving throw or suffer 4d8 fire damage on a failed save, and until someone takes an action to douse the fire, the creature takes 1d10 fire damage at the start of each of its turns. Succeeding the saving throw will only deal half damage, and the creature will not be on fire.\n\nAt Higher Levels. When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d8 for each slot level above 4th.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "30 Feet",
+      "target": "30 Feet",
+      "components": "V, S",
+      "material": "-",
+      "duration": "Instantaneous",
+      "classes": [
+        "Sorcerer",
+        "Warlock",
+        "Wizard"
+      ],
+      "expandedSubclass": [
+        "Circle of Wildfire",
+        "Light Domain"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "4",
+      "prepared": "False",
+      "name": "Call Meteor",
+      "description": "A blazing orb of fire plummet to the ground you can see within range. The spell fails if you can’t see a point in the air where the meteor could appear (for example, if you are in a room that doesn't have an open roof). Each creature in a 20-foot-radius sphere centred on each point you choose must make a dexterity saving throw. The sphere spreads around corners. A creature takes 4d8 fire damage and 4d8 bludgeoning damage on a failed save, or half as much damage on a successful one. \n\nThe spell damages objects in the area and ignites flammable objects that aren't being worn or carried.\n\nAt Higher Levels. When you cast this spell using a spell slot of 5th or higher level, the damage increases by 1d8 fire and 1d8 bludgeoning damage for each slot level above 4th.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "30 Feet",
+      "target": "20 Feet radius",
+      "components": "V, S",
+      "material": "-",
+      "duration": "Instantaneous",
+      "classes": [
+        "Sorcerer",
+        "Wizard"
+      ],
+      "expandedSubclass": [
+        "Circle of Stars"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "4",
+      "prepared": "False",
+      "name": "Caustic Plume",
+      "description": "A spitting green streak flashes from your pointing finger to a point you choose within range and then balloons with a gurgle into an explosion of acid. Each creature in a 20-foot-radius sphere centered on that point must make a Dexterity saving throw. A target takes 8d6 acid damage on a failed save, or half as much damage on a successful one.\n\nThe acid spreads around corners, and gathers in puddles where possible, then dissipating a moment later.\n\nAt Higher Levels. When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 4th.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "120 Feet",
+      "target": "20 feet radius",
+      "components": "V, S, M",
+      "material": "A bit of snake skin, some rotten food",
+      "duration": "Instantaneous",
+      "classes": [
+        "Artificer",
+        "Bard",
+        "Sorcerer",
+        "Warlock",
+        "Wizard"
+      ],
+      "expandedSubclass": [
+        "Circle of Spores"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "4",
+      "prepared": "False",
+      "name": "Death Sphere",
+      "description": "A sickly green skull streaks from your pointing finger to a point you choose within range and then bellows with cacophonous screams of horror into an explosion of necrotic force. Each creature in a 20-foot-radius sphere centered on that point must make a Dexterity saving throw. A target takes 8d6 necrotic damage on a failed save, or half as much damage on a successful one.\n\nAny plant creature or a magical plant makes the saving throw with disadvantage, and the spell deals maximum damage to it. A nonmagical plant that isn't a creature, such as a tree or shrub, doesn't make a saving throw, it simply withers and dies.\n\nAt Higher Levels. When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 4th.",
+      "school": "Necromancy",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "120 Feet",
+      "target": "20 Feet Radius",
+      "components": "V, S, M",
+      "material": "A drop of blood, a pinch of bone shavings",
+      "duration": "Instantaneous",
+      "classes": [
+        "Bard",
+        "Sorcerer",
+        "Warlock",
+        "Wizard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "4",
+      "prepared": "False",
+      "name": "Divine Word: Authority",
+      "description": "You utter a divine word, and command the attention of the masses. As an action, you choose any number of humanoids in a 30-foot-radius sphere centred on a point you choose within range must make a Charisma saving throw; a creature can choose to fail this saving throw if it wishes. Creatures that failed the saving throw must spend the duration remaining in place and give it's fullest focus towards you.",
+      "school": "Enchantment",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "30 Feet",
+      "target": "Creatures within the area",
+      "components": "V",
+      "material": "-",
+      "duration": "Concentration, 1 Minute",
+      "classes": [
+        "Cleric"
+      ],
+      "expandedSubclass": [
+        "Divine Soul",
+        "The Celestial"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "4",
+      "prepared": "False",
+      "name": "Edju's Clearing",
+      "description": "As an action, you point at the ground which you can see within range. Objects no heavier than 50kg within a 20ft radius of that point are instantly moved up to 30ft. If there are creatures within that radius, they must succeed a Constitution saving throw, or be moved up to 20ft away. Creatures who succeed are unaffected.\n\nAt Higher Levels. When you cast this spell using a spell slot of 5th level or higher, the weight limit increases by 20kg per spell slot.",
+      "school": "Transmutation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "30 Feet",
+      "target": "20 Feet Radius",
+      "components": "V, S, M",
+      "material": "Bottled air",
+      "duration": "Instantaneous",
+      "classes": [
+        "Artificer",
+        "Wizard",
+        "Sorcerer"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "4",
+      "prepared": "False",
+      "name": "Edju's Torrent",
+      "description": "You touch a willing creature with arcane speed. Until the end of the creature's turn, it gains an additional action during it's turn. That action can be used only to take the Attack, Dash, Disengage, Dodge, Grapple, Help, Hide, Search, Shove, or the Use Object action. This spell ends at the end of the creatures turn, regardless if the creature has used the extra Action.\n\nAt Higher Levels When you cast this spell using a spell slot of 5th level or higher, you can target one additional creature for each slot level above 4th.",
+      "school": "Transmutation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Touch",
+      "target": "1 Creature",
+      "components": "V, S",
+      "material": "-",
+      "duration": "Instantaneous",
+      "classes": [
+        "Artificer",
+        "Wizard",
+        "Sorcerer"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "4",
+      "prepared": "False",
+      "name": "Flash Freeze",
+      "description": "A bright blue streak flashes from your pointing finger to a point you choose within range and then grows with a low roar into an explosion of snow and ice. Each creature in a 20-foot-radius sphere centered on that point must make a Dexterity saving throw. A target takes 8d6 cold damage on a failed save, or half as much damage on a successful one.\n\nThe snow spreads around corners. It extinguishes any magical or nonmagical flames in the area.\n\nAt Higher Levels. When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d6 for each slot level above 4th.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "120 Feet",
+      "target": "20 Feet Radius",
+      "components": "V, S, M",
+      "material": "A small cup of water",
+      "duration": "Instantaneous",
+      "classes": [
+        "Druid",
+        "Sorcerer",
+        "Warlock",
+        "Wizard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "4",
+      "prepared": "False",
+      "name": "Power Chord: Dissonance",
+      "description": "You imbue your words with song and magic, allowing you to magically channel arcane energy towards your allies and enemies alike. \n\nWhen a creature within range casts a harmful spell that forces another creature to make a saving throw to save against it, you lash out a dissonant tone to cause that creature to be distracted. The targeted creature must make the saving throw with disadvantage.",
+      "school": "Enchantment",
+      "ritual": "-",
+      "castingTime": "1 reaction",
+      "range": "30 Feet",
+      "target": "1 Creature",
+      "components": "V",
+      "material": "-",
+      "duration": "Instantaneous",
+      "classes": [
+        "Bard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "4",
+      "prepared": "False",
+      "name": "Radiant Blast",
+      "description": "A bright streak flashes from your pointing finger to a point you choose within range and then blossoms with a low roar into an explosion of radiance. Each creature in a 20-foot-radius sphere centered on that point must make a Dexterity saving throw. A target takes 8d6 radiant damage on a failed save, or half as much damage on a successful one. Undead creatures make the save at an disadvantage.\n\nCreatures that failed the saving throw must then succeed a Constitution saving throw, or be blinded until the end of your next turn.\n\nAt Higher Levels. When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d6 for each slot level above 4th.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "120 Feet",
+      "target": "20 Feet radius",
+      "components": "V, S, M",
+      "material": "Holy Symbol or a silk handkerchief",
+      "duration": "Instantaneous",
+      "classes": [
+        "Cleric"
+      ],
+      "expandedSubclass": [
+        "Divine Soul",
+        "The Celestial"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "5",
+      "prepared": "False",
+      "name": "Deflect Spell",
+      "description": "You attempt to deflect a creature's spell intending to do you harm. If a creature is casting a spell of 3rd level or lower that requires an attack roll, you may use a reaction to foil the spell, and deflect it back to the original spellcaster. If it is casting a spell of 4th level or higher, this spell has no effect. Regardless of which level you cast, this spell does not affect 6th level spells and above.\n\nAt Higher Levels. When you cast this spell using a spell slot of 6th level or higher, you may affect spells of 4th level or lower. When you cast this spell using a spell slot of 7th level or higher, you may affect spells of 5th level or lower.",
+      "school": "Abjuration",
+      "ritual": "-",
+      "castingTime": "1 Reaction",
+      "range": "30 Feet",
+      "target": "A spell that requires an attack roll",
+      "components": "V, S",
+      "material": "-",
+      "duration": "Instantaneous",
+      "classes": [
+        "Bard",
+        "Sorcerer",
+        "Wizard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "5",
+      "prepared": "False",
+      "name": "Divine Word: Subsistence",
+      "description": "You utter a divine word, providing sustenance to all who are hungry and downtrodden. As an action, you provide each creature of your choosing within range receives sustenance and nutrition enough for 24 hours.",
+      "school": "Enchantment",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "30 Feet",
+      "target": "Creatures within the area",
+      "components": "V, S, M",
+      "material": "Crumbs or leftover food",
+      "duration": "Instantaneous",
+      "classes": [
+        "Cleric"
+      ],
+      "expandedSubclass": [
+        "Divine Soul",
+        "The Celestial"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "5",
+      "prepared": "False",
+      "name": "Edju's Repulsion",
+      "description": "You cause a field of arcane energy to burst from yourself. A faintly shimmering barrier springs into existence in a 10-foot radius around you and moves with you for the duration. For the duration, any attack against you and any creature within field the from non magical weapons and ammunitions, such as arrows or throwing knives, are completely nullified.\n\nIn addition, any damage from spells up to 3rd level that deal bludgeoning, piercing or slashing damage are halved. Spells above 3rd level are unaffected.\n\nAt Higher Levels When you cast this spell using a spell slot of 6th level or higher, the field blocks spells of one level higher for each slot level above 4th.",
+      "school": "Abjuration",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Self",
+      "target": "Self",
+      "components": "V, S, M",
+      "material": "Round glass bead",
+      "duration": "Concentration, 1 Minute",
+      "classes": [
+        "Artificer",
+        "Wizard",
+        "Sorcerer"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "5",
+      "prepared": "False",
+      "name": "Necrotic Pulse",
+      "description": "You emanate pulses of necrotic, withering wave centred on yourself. On each turn, a pulse shoots out affecting every creature within a 10ft. radius except you. Each creature within range suffers 1d4 necrotic damage.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Self",
+      "target": "10 feet",
+      "components": "V, S, M",
+      "material": "a large pinch of bone shavings, which you consume in the casting",
+      "duration": "Concentration, 1 Minute",
+      "classes": [
+        "Warlock"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "5",
+      "prepared": "False",
+      "name": "Power Chord: Breakdown",
+      "description": "You imbue your words with song and magic, allowing you to magically channel arcane energy towards your allies and enemies alike. \n\nYou strike a powerful chord or sound, causing immense arcane pressure to burst outwards from you. Each creature within 15ft. of you must succeed a Constitution saving throw, or suffer 5d8 thunder damage, and is deafened until the end of their next round. Creatures that succeed the saving throw take half as much damage, and isn't deafened. This also deals damage to structural buildings, which deals 5d8 siege damage.\n\nAt Higher Levels. When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d8 for each slot level above 5th.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Self",
+      "target": "Self",
+      "components": "V",
+      "material": "-",
+      "duration": "Instantaneous",
+      "classes": [
+        "Bard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "6",
+      "prepared": "False",
+      "name": "Aegis Weapon",
+      "description": "You imbue a weapon you touch with protective power. Until the spell ends, the weapon emits dim light in a 10-foot radius. In addition, weapon attacks made with it heals the wielder for half of the damage dealt. If the weapon isn’t already a magic weapon, it becomes one for the duration.\n\nAs a bonus action on your turn, you can dismiss this spell and cause the weapon to emit a burst of radiance. Up to 6 creatures of your choice that you can see within 30 feet of the weapon heals 4d8 health.\n\nAt Higher Levels. When you cast this spell using a spell slot of 6th level or higher, the amount of health healed is increased by 1d8 per spell slot above 5th.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Touch",
+      "target": "1 Weapon",
+      "components": "V, S, M",
+      "material": "a platinum rod worth at least 100gp, placed upon the weapon, which the spell consumes",
+      "duration": "Concentration, 1 Minute",
+      "classes": [
+        "Cleric"
+      ],
+      "expandedSubclass": [
+        "Divine Soul",
+        "The Celestial"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "6",
+      "prepared": "False",
+      "name": "Alightment Field",
+      "description": "You cleanse the area within 30ft, centred on you from unholy essence. For the duration, every undead within this range suffers from the Turn Undead feature. If an undead creature ends their turn within range, it must then make a Wisdom saving throw, or immediately suffer from the effects of the spell.\n\nUndead creatures that fail it's saving throw is turned for 1 minute or until it takes any damage.\n\nA turned creature must spend its turns trying to move as far away from you as it can, and it can't willingly move to a space within 60 feet of you. It also can't take Reactions. For its action, it can use only the Dash action or try to Escape from an Effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action.",
+      "school": "Abjuration",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Self",
+      "target": "30 Feet",
+      "components": "V, S",
+      "material": "-",
+      "duration": "Concentration, 1 Minute",
+      "classes": [
+        "Cleric"
+      ],
+      "expandedSubclass": [
+        "Divine Soul",
+        "The Celestial"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "6",
+      "prepared": "False",
+      "name": "Bottomless Swap",
+      "description": "You conjure a one way portal on the ground on a space you can see within range. The portal is a 5ft. circular opening, wisps of toxic fumes waff out of the portal.\n\nAny medium or smaller sized creature caught within the portal must succeed a Charisma saving throw, or be teleported to a random location within the endless swamps of Shedaklah. The creature must find it's own way back.",
+      "school": "Conjuration",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Touch",
+      "target": "1 Creature",
+      "components": "V, S, M",
+      "material": "a yellow sapphire worth at least 2500gp, which the spell consumes",
+      "duration": "Instantaneous",
+      "classes": [
+        "Warlock"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "6",
+      "prepared": "False",
+      "name": "Divine Word: Ruin",
+      "description": "You utter a divine word, bringing destruction to your foes. As an action, you choose one creature you can see within 60 feet of you, cursing it for 1 minute, or until the end the spell. The next time you or an ally of yours damages the cursed creature with an attack or spell, the creature has vulnerability to all of that attack's damage, and then the curse ends.",
+      "school": "Transmutation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "60 Feet",
+      "target": "1 Creature",
+      "components": "V",
+      "material": "-",
+      "duration": "Special 1 Minute",
+      "classes": [
+        "Cleric"
+      ],
+      "expandedSubclass": [
+        "Divine Soul",
+        "The Celestial"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "6",
+      "prepared": "False",
+      "name": "Edju's Sparkstream",
+      "description": "You and up to ten willing creatures you can see within range assume the form of electricity for the duration, appearing as a small spark. While in this spark form, a creature has a flying speed of 300 feet and has resistance to damage from nonmagical weapons. The only actions a creature can take in this form are the Dash action or to revert to its normal form. Reverting takes 1 minute, during which time a creature is incapacitated and can't move. Until the spell ends, a creature can revert to spark form, which also requires the 1-minute transformation.\n\nIf a creature is in spark form and flying when the effect ends, the creature descends 60 feet per round for 1 minute until it lands, which it does safely. If it can't land after 1 minute, the creature falls the remaining distance.",
+      "school": "Transmutation",
+      "ritual": "-",
+      "castingTime": "1 minute",
+      "range": "30 feet",
+      "target": "You and up to 10 creatures",
+      "components": "V, S, M",
+      "material": "Small metal rod",
+      "duration": "8 Hours",
+      "classes": [
+        "Artificer",
+        "Wizard",
+        "Sorcerer"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "6",
+      "prepared": "False",
+      "name": "Minor Oration",
+      "description": "You have a telepathic conversation to a creature with which you are familiar.  The conversation lasts for ten minutes. The creature hears the message in its mind, and recognises you as the sender. The conversation can be had across any distance and even to other planes of existence, but if the target is on a different plane than you, there is a 5 percent chance that the spell fails.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Minute",
+      "range": "Self",
+      "target": "1 Creature",
+      "components": "V, M",
+      "material": "a copper ring",
+      "duration": "Concentration, 10 Minutes",
+      "classes": [
+        "Artificer",
+        "Bard",
+        "Sorcerer",
+        "Wizard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "6",
+      "prepared": "False",
+      "name": "Phaselock",
+      "description": "You gesture towards a creature you can see within range. The target must make a Constitution saving throw or be wrapped in arcane energy, hovering 5ft. in the air. During this time, the target considered incapacitated until dispelled, or at the end of your next turn.",
+      "school": "Enchantment",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "20 Feet",
+      "target": "1 Creature",
+      "components": "V, S",
+      "material": "-",
+      "duration": "1 Round",
+      "classes": [
+        "Bard",
+        "Sorcerer",
+        "Wizard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "6",
+      "prepared": "False",
+      "name": "Power Chord: Pick Up",
+      "description": "You imbue your words with song and magic, allowing you to magically channel arcane energy towards your allies and enemies alike. \n\nYour magic fuels your allies with much determination and grit, that death is but a temporary dance. Whenever a creature that you can see within range drops to 0 hit points, you instantly empower that creature with arcane magic, temporarily bolstering the target's life force. \n\nDuring the duration, the creature gains temporary hit points equal to your Charisma Modifier + twice your proficiency bonus. Once these hit points are reduce to 0, or when the spell ends, the creature instantly drops to 0 hit points, making death saving throws on it's turn",
+      "school": "Necromancy",
+      "ritual": "-",
+      "castingTime": "1 Reaction",
+      "range": "30 Feet",
+      "target": "1 Creature",
+      "components": "V",
+      "material": "-",
+      "duration": "Concentration, 1 Minute",
+      "classes": [
+        "Bard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "6",
+      "prepared": "False",
+      "name": "Wall of Rot",
+      "description": "You create a wall of tough, jagged bone with rotting sinew. Alternatively the wall can be made of rotting flesh. The wall appears within range on a solid surface and lasts for the duration. You choose to make the wall up to 60 feet long, 10 feet high, and 5 feet thick or a circle that has a 20-foot diameter and is up to 20 feet high and 5 feet thick. The wall blocks line of sight.\n\nWhen the wall appears, each creature within its area must make a Dexterity saving throw. On a failed save, a creature takes 7d8 bludgeoning or piercing damage (your choice), or half as much damage on a successful save.\n\nA creature cannot move through the wall. Furthermore, the first time a creature ends its turn within 5ft. Of the wall, the creature must make a Constitution saving throw. It takes 4d8 necrotic damage on a failed save, or half as much damage on a successful one, as the rot of the wall emanates a constant miasma of decay.\n\nAt Higher Levels. When you cast this spell using a spell slot of 7th level or higher, both types of damage increase by 1d8 for each slot level above 6th.",
+      "school": "Necromancy",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "120 Feet",
+      "target": "Special",
+      "components": "V, S, M",
+      "material": "A handful of bone shavings and a mummified finger",
+      "duration": "Concentration, 10 Minutes",
+      "classes": [
+        "Warlock"
+      ],
+      "expandedSubclass": [
+        "Circle of Spores",
+        "Death Domain"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "7",
+      "prepared": "False",
+      "name": "Divine Word: Reveal",
+      "description": "You utter a divine word, focusing your attention on an object or creature. If the focus is a specific object, the spell reveals to you it's exact location. If the focus is a creature, you must speak it's true name, it's origin, or past interaction with you or a known event. If none are provided, the spell reveals the closest approximate. The spell works across any distance and even to other planes of existence. \n\nAdditionally, if you can see the creature when you cast this spell, the spell reveals the creature's resistances, immunities, or vulnerabilities if any. If it's an object, the spell reveals the object's magical properties, curses, attunement requirement, if any,",
+      "school": "Divination",
+      "ritual": "-",
+      "castingTime": "10 Minutes",
+      "range": "Self",
+      "target": "Creature or Object",
+      "components": "V, S, M",
+      "material": "A small lens worth at least 100gp",
+      "duration": "Instantaneous",
+      "classes": [
+        "Cleric"
+      ],
+      "expandedSubclass": [
+        "Divine Soul",
+        "The Celestial"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "7",
+      "prepared": "False",
+      "name": "Major Oration",
+      "description": "You have a 10 minute telemetric conversation to a creature with which you are familiar. A live preview of the creature appears in front of you. The creature also has a preview of you as the sender. The preview only shows the target profile, and not it's surroundings. You may end the spell if you wish (no action required). The conversation can be had across any distance and even to other planes of existence, but if the target is on a different plane than you, there is a 5 percent chance that the spell fails.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Minute",
+      "range": "Self",
+      "target": "1 Creature",
+      "components": "V, M",
+      "material": "A clear glass ball worth at least 100gp, attached to inside of a copper ring",
+      "duration": "Concentration, 10 Minutes",
+      "classes": [
+        "Artificer",
+        "Bard",
+        "Sorcerer",
+        "Wizard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "7",
+      "prepared": "False",
+      "name": "Power Chord: Hook",
+      "description": "You imbue your words with song and magic, allowing you to magically channel arcane energy towards your allies and enemies alike. \n\nYou utter a song so catchy, it turns into an earworm. Each creature within range that can hear you must succeed Wisdom saving throw, or be grappled by arcane strings. Creatures grappled by the spell can use an action to make a Strength saving throw against your spell DC to break from the spell's effects.\n\nIn addition, allies within range already suffering from the grappled is freed from the condition.",
+      "school": "Enchantment",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Self",
+      "target": "30 feet",
+      "components": "V",
+      "material": "-",
+      "duration": "Concentration, 1 Minute",
+      "classes": [
+        "Bard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "7",
+      "prepared": "False",
+      "name": "Unbalanced Divergence",
+      "description": "Up to 6 creature you can see within range suffers 1d4 necrotic damage. Total the damage roll, then choose an ally you can see within range, then apply the total as healing.\n\nAt Higher Levels. When you cast this spell using a spell slot of 8th level or higher, the number of damage you deal increases by 1d4 for each slot level above 7th.",
+      "school": "Necromancy",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "30 Feet",
+      "target": "6 Creatures",
+      "components": "V, S, M",
+      "material": "Mummified tail of a tiny reptile",
+      "duration": "Instantaneous",
+      "classes": [
+        "Warlock"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "8",
+      "prepared": "False",
+      "name": "Divine Word: Sanctify",
+      "description": "You utter a powerful divine word, cleansing the area within range of any foul and harmful presence. When you cast the spell as an action, any harmful conditions, spells, magical effects, within range are suppressed until the end of your next turn. If there are creatures within range, they gain the following benefits.\n\n• Mundane and magical diseases are suppressed until the end of your next turn. If the creature remains within the range of the spell for the full duration, they are healed of any disease. If the creature suffered physical harm from the disease, such as flesh rot, it is also restored to it's original state.\n\n• Harmful and debilitating spells such Hex or Geas are suppressed until the end of your next turn. If the creature remains within the range of the spell for the full duration, spells 5th level and below are instantly dispelled. Otherwise, the creature makes a Wisdom saving throw with advantage at the end of the spell, ending the harmful effect on a success.\n\n• Any cursed items, artefacts, or spells such as Bestow Curse is suppressed until the end of your next turn. If the creature remains within the range of the spell for the full duration, the curse ends, along with any attunement to the items.\n\n• A creature gains temporary hit points equal to your proficiency bonus while remaining within the range of the spell. At the end of the full spell duration, the regain hit points up to half of it's hit point maximum.\nIn addition, while concentrating on the spell for the full duration, celestials of your opposite alignment, fiends, and undead find it difficult to remain within the range of the spell. Any celestial, fiend or undead in the area must succeed a Wisdom saving throw against your spellcasting DC, or be forced to be flee from the area using all of it's available movement.",
+      "school": "Abjuration",
+      "ritual": "-",
+      "castingTime": "Special",
+      "range": "120 Feet",
+      "target": "Creatures within the area",
+      "components": "V, S, M",
+      "material": "500gp worth of holy water, and 1 polished platinum coin placed inside the holy water, both which the spell consumes",
+      "duration": "Concentration, 8 hours",
+      "classes": [
+        "Cleric"
+      ],
+      "expandedSubclass": [
+        "Divine Soul",
+        "The Celestial"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "8",
+      "prepared": "False",
+      "name": "Power Chord: Concert",
+      "description": "You imbue your words with song and magic, allowing you to magically channel arcane energy towards your allies and enemies alike. \n\nWhen you begin casting this spell, you begin performing your masterpiece. This performance will take 1 hour, which cannot be interrupted. While performing, you have advantage on all Dexterity and Charisma checks. Your performance is magically amplified, accompanied by spectacles of magical pyrotechnics and fantastical lights. \n\nAt the beginning of your performance, all creatures you can see within 120ft. of your performance of your choosing must succeed a Charisma saving throw or be Charmed for the duration of the spell. During this time, you may grant any number of creatures temporary hit points equal to your bard level + your Charisma modifier + your proficiency bonus. These temporary hit points only disappear after 1d4 days, or upon suffering damage, having left a mark from your wondrous performance. \n\nIn addition, you may grant creatures a Bardic Inspiration without expending any use of your Bardic Inspirations. The number of creatures equal to your proficiency bonus.",
+      "school": "Enchantment",
+      "ritual": "-",
+      "castingTime": "1 Hour",
+      "range": "Self",
+      "target": "Self",
+      "components": "V, M",
+      "material": "a rare and exquisite instrument which you are proficient in, and jewellery worth 500gp which is worn on your person",
+      "duration": "1 Hour",
+      "classes": [
+        "Bard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "9",
+      "prepared": "False",
+      "name": "Divine Word: Salvation",
+      "description": "You utter a divine word, bringing down the power of your deity's mercy. A flood of restorative energy flows from you into creatures that have perished around you. The creature must not be dead for longer than 1 minute for this spell to take effect. You restore up to 100 hit points, divided as you choose among any number of perished creatures that you can see within range. This spell has no effect on undead or constructs.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "30 Feet",
+      "target": "Creatures within the area",
+      "components": "V",
+      "material": "-",
+      "duration": "Instantaneous",
+      "classes": [
+        "Cleric"
+      ],
+      "expandedSubclass": [
+        "Divine Soul",
+        "The Celestial"
+      ],
+      "homebrew": true
+    },
+    {
+      "level": "9",
+      "prepared": "False",
+      "name": "Explosion",
+      "description": "\"Darker than black, darker than darkness, combine with my intense crimson. Time to wake up, descend to these borders and appear as an intangible distortion. Dance, dance, dance! Destructive force without equal! Return all creation to cinders, and come from the abyss! Explosion!\" \n\nArcane symbols appear at a point you choose within range. A streak of light strikes down, causing an immense explosion. Every creature within 60 feet of the point of explosion must succeed a Constitution saving throw, or suffer 16d20 fire damage and 16d20 force damage, while creatures who succeed suffer halved damage. The spell ignores resistance, while creatures immune to fire or force are instead resistant to the spell. The explosion spreads around corners, and damages objects in the area and ignites flammable objects that aren't being worn or carried. This spell also deals double damage to structures and objects.\n\nCasting this spell requires immense concentration and constitution, thus temporarily weakening you. Immediately after casting this spell, you gain 1 point of exhaustion, and you are Stunned for 10 minutes, though you may still speak to a certain extent. This point of exhaustion can be removed with a short rest, or a lesser restoration spell.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "1 kilometer",
+      "target": "60 feet",
+      "components": "V, M",
+      "material": "A ruby worth at least 500gp",
+      "duration": "Instantaneous",
+      "classes": [
+        "Sorcerer",
+        "Wizard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "9",
+      "prepared": "False",
+      "name": "Power Chord: Encore",
+      "description": "You imbue your words with song and magic, allowing you to magically channel arcane energy towards your allies and enemies alike. \n\nYou sing a powerful arcane song, elevating you once more with vigour and adrenaline. You gain the following benefits:\n• You regain all expended use of your Bardic Inspiration.\n• You gain temporary hit points equal to 5d8 + your Charisma modifier.\n• You have Advantage on all Strength and Dexterity saving throws until the end of your next turn.\n\nOnce you cast this spell, lethargy fills your body as you regain yourself. Until the end of your next turn, when you cast a spell you receive 1d8 necrotic damage per spell level above 1st level. This damage ignores resistance and immunities.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "Self",
+      "target": "Self",
+      "components": "V",
+      "material": "-",
+      "duration": "Instantaneous",
+      "classes": [
+        "Bard"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    },
+    {
+      "level": "9",
+      "prepared": "False",
+      "name": "Tempest Fall",
+      "description": "Roiling dark clouds, showering the area with cold hard snow and hail to appear at four different points you can see within range. Each creature in a 40-foot-radius sphere centred on each point you choose must make a Constitution saving throw. The sphere spreads around corners. A creature takes 20d6 cold damage and 20d6 bludgeoning damage on a failed save, or half as much damage on a successful one. A creature in the area of more than one cold burst is affected only once. Alternatively, the tempest may be a thunderstorm, dealing thunder or lightning damage.\n\nThe spell damages objects in the area and extinguishes magical or non magical flame.",
+      "school": "Evocation",
+      "ritual": "-",
+      "castingTime": "1 Action",
+      "range": "1 Kilometer",
+      "target": "40 Feet Radius",
+      "components": "V, S",
+      "material": "-",
+      "duration": "Instantaneous",
+      "classes": [
+        "Bard",
+        "Druid"
+      ],
+      "expandedSubclass": [],
+      "homebrew": true
+    }
+  ],
+  "speciesAllow": [
+    {
+      "race": "Aarakocra",
+      "subrace": "",
+      "source": "Elemental Evil Player's Companion",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Aarakocra",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Aasimar",
+      "subrace": "",
+      "source": "DMG 2014",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Aasimar",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Aasimar",
+      "subrace": "Fallen Aasimar",
+      "source": "VGTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Aasimar",
+      "subrace": "Protector Aasimar",
+      "source": "VGTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Aasimar",
+      "subrace": "Scourge Aasimar",
+      "source": "VGTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Bugbear",
+      "subrace": "",
+      "source": "VGTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Bugbear",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Centaur",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Changeling",
+      "subrace": "",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Changeling",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Chitinoid",
+      "subrace": "Arachnid",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": false
+    },
+    {
+      "race": "Chitinoid",
+      "subrace": "Carapid",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": false
+    },
+    {
+      "race": "Chitinoid",
+      "subrace": "Lepid",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": false
+    },
+    {
+      "race": "Chitinoid",
+      "subrace": "Mantid",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": false
+    },
+    {
+      "race": "Chromatic Dragonborn",
+      "subrace": "Black",
+      "source": "Fizban's Treasury of Dragons",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Chromatic Dragonborn",
+      "subrace": "Blue",
+      "source": "Fizban's Treasury of Dragons",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Chromatic Dragonborn",
+      "subrace": "Green",
+      "source": "Fizban's Treasury of Dragons",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Chromatic Dragonborn",
+      "subrace": "Red",
+      "source": "Fizban's Treasury of Dragons",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Chromatic Dragonborn",
+      "subrace": "White",
+      "source": "Fizban's Treasury of Dragons",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Gem Dragonborn",
+      "subrace": "Amethyst",
+      "source": "Fizban's Treasury of Dragons",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Gem Dragonborn",
+      "subrace": "Crystal",
+      "source": "Fizban's Treasury of Dragons",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Gem Dragonborn",
+      "subrace": "Emerald",
+      "source": "Fizban's Treasury of Dragons",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Gem Dragonborn",
+      "subrace": "Sapphire",
+      "source": "Fizban's Treasury of Dragons",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Gem Dragonborn",
+      "subrace": "Topaz",
+      "source": "Fizban's Treasury of Dragons",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Metallic Dragonborn",
+      "subrace": "Brass",
+      "source": "Fizban's Treasury of Dragons",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Metallic Dragonborn",
+      "subrace": "Bronze",
+      "source": "Fizban's Treasury of Dragons",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Metallic Dragonborn",
+      "subrace": "Copper",
+      "source": "Fizban's Treasury of Dragons",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Metallic Dragonborn",
+      "subrace": "Gold",
+      "source": "Fizban's Treasury of Dragons",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Metallic Dragonborn",
+      "subrace": "Silver",
+      "source": "Fizban's Treasury of Dragons",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Dryad",
+      "subrace": "",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": false
+    },
+    {
+      "race": "Dwarf",
+      "subrace": "Duergar",
+      "source": "MTOF",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Dwarf",
+      "subrace": "Hill Dwarf",
+      "source": "PHB 2014",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Dwarf",
+      "subrace": "Mark of Warding",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Dwarf",
+      "subrace": "Mountain Dwarf",
+      "source": "PHB 2014",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Dwarf",
+      "subrace": "Snow Dwarf",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": false
+    },
+    {
+      "race": "Elf",
+      "subrace": "Drow",
+      "source": "PHB 2014",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Elf",
+      "subrace": "Eladrin",
+      "source": "MTOF",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Elf",
+      "subrace": "High Elf",
+      "source": "PHB 2014",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Elf",
+      "subrace": "Mark of Shadow",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Elf",
+      "subrace": "Sea Elf",
+      "source": "MTOF",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Elf",
+      "subrace": "Shadar-kai",
+      "source": "MTOF",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Elf",
+      "subrace": "Wood Elf",
+      "source": "PHB 2014",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Firbolg",
+      "subrace": "",
+      "source": "VGTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Firbolg",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Genasi",
+      "subrace": "Air",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Genasi",
+      "subrace": "Earth",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Genasi",
+      "subrace": "Fire",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Genasi",
+      "subrace": "Water",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Gith",
+      "subrace": "Githyanki",
+      "source": "MTOF",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Gith",
+      "subrace": "Githzerai",
+      "source": "MTOF",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Gnome",
+      "subrace": "Deep Gnome (Svirfneblin)",
+      "source": "MTOF",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Gnome",
+      "subrace": "Forest Gnome",
+      "source": "PHB 2014",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Gnome",
+      "subrace": "Mark of Scribing",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Gnome",
+      "subrace": "Rock Gnome",
+      "source": "PHB 2014",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Goblin",
+      "subrace": "",
+      "source": "VGTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Goblin",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Goliath",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Half-Elf",
+      "subrace": "",
+      "source": "PHB 2014",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Half-Elf",
+      "subrace": "Mark of Detection",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Half-Elf",
+      "subrace": "Mark of Storm",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Half-Orc",
+      "subrace": "",
+      "source": "PHB 2014",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Half-Orc",
+      "subrace": "Mark of Finding",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Halfling",
+      "subrace": "Lightfoot Halfling",
+      "source": "PHB 2014",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Halfling",
+      "subrace": "Mark of Healing",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Halfling",
+      "subrace": "Mark of Hospitality",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Halfling",
+      "subrace": "Stout Halfling",
+      "source": "PHB 2014",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Harengon",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Hobgoblin",
+      "subrace": "",
+      "source": "VGTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Hobgoblin",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Human",
+      "subrace": "Mark of Finding",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Human",
+      "subrace": "Mark of Handling",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Human",
+      "subrace": "Mark of Making",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Human",
+      "subrace": "Mark of Passage",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Human",
+      "subrace": "Standard Human",
+      "source": "PHB 2014",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Human",
+      "subrace": "Variant Human",
+      "source": "PHB 2014",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Kalashtar",
+      "subrace": "",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Kenku",
+      "subrace": "",
+      "source": "VGTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Kenku",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Kobold",
+      "subrace": "",
+      "source": "VGTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Kobold",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Lizardfolk",
+      "subrace": "",
+      "source": "VGTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Lizardfolk",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Minotaur",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Nephilim",
+      "subrace": "",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": false
+    },
+    {
+      "race": "Orc",
+      "subrace": "",
+      "source": "VGTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Orc",
+      "subrace": "",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Orc",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Paragon",
+      "subrace": "",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": false
+    },
+    {
+      "race": "Satyr",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Shifter",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Shifter",
+      "subrace": "Beasthide",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Shifter",
+      "subrace": "Longstride",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Shifter",
+      "subrace": "Swiftstride",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Shifter",
+      "subrace": "Wildhunt",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Tabaxi",
+      "subrace": "",
+      "source": "VGTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Tabaxi",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Tiefling",
+      "subrace": "",
+      "source": "PHB 2014",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Tiefling",
+      "subrace": "Bloodline of Asmodeus",
+      "source": "MTOF",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Tiefling",
+      "subrace": "Bloodline of Baalzebul",
+      "source": "MTOF",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Tiefling",
+      "subrace": "Bloodline of Dispater",
+      "source": "MTOF",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Tiefling",
+      "subrace": "Bloodline of Fieryna",
+      "source": "MTOF",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Tiefling",
+      "subrace": "Bloodline of Glasya",
+      "source": "MTOF",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Tiefling",
+      "subrace": "Bloodline of Levistus",
+      "source": "MTOF",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Tiefling",
+      "subrace": "Bloodline of Mammon",
+      "source": "MTOF",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Tiefling",
+      "subrace": "Bloodline of Mephistopheles",
+      "source": "MTOF",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Tiefling",
+      "subrace": "Bloodline of Zariel",
+      "source": "MTOF",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Tortle",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Triton",
+      "subrace": "",
+      "source": "VGTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Triton",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Ursanin",
+      "subrace": "RESTRICTED",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": true
+    },
+    {
+      "race": "Warforged",
+      "subrace": "",
+      "source": "ERTLW",
+      "homebrew": false,
+      "restricted": false
+    },
+    {
+      "race": "Yuan-ti",
+      "subrace": "",
+      "source": "MOTM",
+      "homebrew": false,
+      "restricted": false
+    }
+  ],
+  "homebrewSpecies": [
+    {
+      "race": "Chitinoid",
+      "subrace": "Arachnid",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": false
+    },
+    {
+      "race": "Chitinoid",
+      "subrace": "Carapid",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": false
+    },
+    {
+      "race": "Chitinoid",
+      "subrace": "Lepid",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": false
+    },
+    {
+      "race": "Chitinoid",
+      "subrace": "Mantid",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": false
+    },
+    {
+      "race": "Dryad",
+      "subrace": "",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": false
+    },
+    {
+      "race": "Dwarf",
+      "subrace": "Snow Dwarf",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": false
+    },
+    {
+      "race": "Nephilim",
+      "subrace": "",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": false
+    },
+    {
+      "race": "Paragon",
+      "subrace": "",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": false
+    },
+    {
+      "race": "Ursanin",
+      "subrace": "RESTRICTED",
+      "source": "Homebrew",
+      "homebrew": true,
+      "restricted": true
+    }
+  ],
+  "backgroundsAllow": [
+    {
+      "name": "Acolyte",
+      "source": "PHB 145"
+    },
+    {
+      "name": "Anthropologist",
+      "source": "ToA 191"
+    },
+    {
+      "name": "Archaeologist",
+      "source": "ToA 192"
+    },
+    {
+      "name": "Ashari",
+      "source": "CCN 21"
+    },
+    {
+      "name": "Ashen Waste Survivor",
+      "source": "Homebrew"
+    },
+    {
+      "name": "Charlatan",
+      "source": "PHB 128"
+    },
+    {
+      "name": "City Watch",
+      "source": "SCAG 145"
+    },
+    {
+      "name": "Clan Crafter",
+      "source": "SCAG 145"
+    },
+    {
+      "name": "Cloistered Scholar",
+      "source": "SCAG 146"
+    },
+    {
+      "name": "Courtier",
+      "source": "SCAG 146"
+    },
+    {
+      "name": "Criminal",
+      "source": "PHB 129"
+    },
+    {
+      "name": "Entertainer",
+      "source": "PHB 130"
+    },
+    {
+      "name": "Exiled Cultist",
+      "source": "Homebrew"
+    },
+    {
+      "name": "Faction Agent",
+      "source": "SCAG 147"
+    },
+    {
+      "name": "Failed Merchant",
+      "source": "AcqInc 50"
+    },
+    {
+      "name": "Far Traveler",
+      "source": "SCAG 148"
+    },
+    {
+      "name": "Feylost",
+      "source": "WBW 21"
+    },
+    {
+      "name": "Fisher",
+      "source": "GoS 29"
+    },
+    {
+      "name": "Folk Hero",
+      "source": "PHB 131"
+    },
+    {
+      "name": "Fugitive",
+      "source": "Homebrew"
+    },
+    {
+      "name": "Gambler",
+      "source": "AcqInc 51"
+    },
+    {
+      "name": "Giant Foundling",
+      "source": "BGG 28"
+    },
+    {
+      "name": "Gladiator",
+      "source": "PHB 131"
+    },
+    {
+      "name": "Guild Artisan",
+      "source": "PHB 132"
+    },
+    {
+      "name": "Hermit",
+      "source": "PHB 134"
+    },
+    {
+      "name": "High Society Fixer",
+      "source": "Homebrew"
+    },
+    {
+      "name": "Hollow One",
+      "source": "EGW 181"
+    },
+    {
+      "name": "House Agent",
+      "source": "ERLW 54"
+    },
+    {
+      "name": "Inheritor",
+      "source": "SCAG 150"
+    },
+    {
+      "name": "Investigator",
+      "source": "SCAG 145"
+    },
+    {
+      "name": "Knight",
+      "source": "PHB 136"
+    },
+    {
+      "name": "Knight of the Order",
+      "source": "SCAG 151"
+    },
+    {
+      "name": "Marine",
+      "source": "GoS 31"
+    },
+    {
+      "name": "Mercenary Veteran",
+      "source": "SCAG 152"
+    },
+    {
+      "name": "Noble",
+      "source": "PHB 135"
+    },
+    {
+      "name": "Outlander",
+      "source": "PHB 136"
+    },
+    {
+      "name": "Pirate",
+      "source": "PHB 139"
+    },
+    {
+      "name": "Plaintiff",
+      "source": "AcqInc 53"
+    },
+    {
+      "name": "Sage",
+      "source": "PHB 137"
+    },
+    {
+      "name": "Sailor",
+      "source": "PHB 139"
+    },
+    {
+      "name": "Scapegoat",
+      "source": "Homebrew"
+    },
+    {
+      "name": "Shipwright",
+      "source": "GoS 32"
+    },
+    {
+      "name": "Smuggler",
+      "source": "GoS 33"
+    },
+    {
+      "name": "Soldier",
+      "source": "PHB 140"
+    },
+    {
+      "name": "Spy",
+      "source": "PHB 130"
+    },
+    {
+      "name": "Urban Bounty Hunter",
+      "source": "SCAG 153"
+    },
+    {
+      "name": "Urchin",
+      "source": "PHB 141"
+    }
+  ],
+  "homebrewBackgrounds": [
+    {
+      "name": "Ashen Waste Survivor",
+      "source": "Homebrew",
+      "skills": "Athletics, Perception",
+      "tools": "Herbalism kit",
+      "languages": "None",
+      "feature": "Scavenger's Eye",
+      "featureDescription": "You can find food, clean water, and basic shelter for yourself and up to five other people even in completely desolated, ruined, or barren environments that others would deem completely uninhabitable. Additionally, you are expert at assessing ruins to locate structural pockets that are safe from collapse or toxic environmental hazards.",
+      "homebrew": true
+    },
+    {
+      "name": "Exiled Cultist",
+      "source": "Homebrew",
+      "skills": "Deception, Religion",
+      "tools": "Disguise Kit",
+      "languages": "One of your choice",
+      "feature": "Unsettling Presence",
+      "featureDescription": "Your intimate knowledge of forbidden rites and taboo customs makes ordinary citizens deeply uncomfortable around you. While this prevents you from blending into high society, you can exploit this dread. You can secure cheap lodging or purchase mundane items from superstitious merchants at market price without them trying to swindle or shortchange you, simply because they want you out of their shop as quickly as possible.",
+      "homebrew": true
+    },
+    {
+      "name": "Fugitive",
+      "source": "Homebrew",
+      "skills": "Athretics, Insight",
+      "tools": "One type of artisan's tools",
+      "languages": "None",
+      "feature": "Pariah",
+      "featureDescription": "Your status as a marked fugitive makes you highly unsavoury to polite society, but it gives you instant kinship with other outcasts. You can recognize the subtle signs, graffiti, or body language used by runaways, indentured labourers, and escaped thralls. They will share reliable intelligence regarding local bounty hunter movements, active watch checkpoints, and safe paths out of town that allow you to evade capture.",
+      "homebrew": true
+    },
+    {
+      "name": "High Society Fixer",
+      "source": "Homebrew",
+      "skills": "Deception, Insight",
+      "tools": "Disguise kit or Thieves Tools",
+      "languages": "One of your choice",
+      "feature": "Elite Discretion",
+      "featureDescription": "Lower-class citizens and servants naturally trust you because you aren't a noble, while the elite value your professional silence. You can easily secure private meetings with high-ranking aristocrats or guild leaders by dropping hints of common acquaintances or past favors, and you can slip into noble estates or exclusive parties unnoticed by blending in with the service staff.",
+      "homebrew": true
+    },
+    {
+      "name": "Scapegoat",
+      "source": "Homebrew",
+      "skills": "Stealth, Investigation",
+      "tools": "Forgery Kit",
+      "languages": "None",
+      "feature": "Under The Radar",
+      "featureDescription": "Because your face and name bring immediate hostility, you have mastered the art of non-existence. You can easily find abandoned buildings, sewer tunnels, or structural ruins within a city to use as safe, untraceable long-rest sites for your party. Additionally, you know exactly how to navigate public spaces without drawing the attention of the city watch, provided you are disguised or actively avoiding direct interaction.",
+      "homebrew": true
+    }
+  ],
+  "subclassesAllow": [
+    {
+      "class": "Artificer\n\nSpecialisation",
+      "name": "Alchemist",
+      "source": "EB 58",
+      "homebrew": false
+    },
+    {
+      "class": "Artificer\n\nSpecialisation",
+      "name": "Arcane Demolitionist",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Artificer\n\nSpecialisation",
+      "name": "Armorer",
+      "source": "TASHA 15",
+      "homebrew": false
+    },
+    {
+      "class": "Artificer\n\nSpecialisation",
+      "name": "Artillerist",
+      "source": "EB 59",
+      "homebrew": false
+    },
+    {
+      "class": "Artificer\n\nSpecialisation",
+      "name": "Battle Smith",
+      "source": "EB 60",
+      "homebrew": false
+    },
+    {
+      "class": "Artificer\n\nSpecialisation",
+      "name": "Forgepriest",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Barbarian\n\nPath of the",
+      "name": "Ancestral Guardian",
+      "source": "XAN 9",
+      "homebrew": false
+    },
+    {
+      "class": "Barbarian\n\nPath of the",
+      "name": "Battlerager",
+      "source": "SCAG 121",
+      "homebrew": false
+    },
+    {
+      "class": "Barbarian\n\nPath of the",
+      "name": "Beast",
+      "source": "TASHA 24",
+      "homebrew": false
+    },
+    {
+      "class": "Barbarian\n\nPath of the",
+      "name": "Berserker",
+      "source": "PHB 49",
+      "homebrew": false
+    },
+    {
+      "class": "Barbarian\n\nPath of the",
+      "name": "Deathseeker",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Barbarian\n\nPath of the",
+      "name": "Giant",
+      "source": "UA: Giant Options",
+      "homebrew": false
+    },
+    {
+      "class": "Barbarian\n\nPath of the",
+      "name": "Spectre",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Barbarian\n\nPath of the",
+      "name": "Storm Herald",
+      "source": "XAN 10",
+      "homebrew": false
+    },
+    {
+      "class": "Barbarian\n\nPath of the",
+      "name": "Totem Warrior",
+      "source": "PHB 50",
+      "homebrew": false
+    },
+    {
+      "class": "Barbarian\n\nPath of the",
+      "name": "Veil",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Barbarian\n\nPath of the",
+      "name": "Wild Magic",
+      "source": "TASHA 25",
+      "homebrew": false
+    },
+    {
+      "class": "Barbarian\n\nPath of the",
+      "name": "Zealot",
+      "source": "XAN 11",
+      "homebrew": false
+    },
+    {
+      "class": "Bard\n\nCollege of",
+      "name": "Creation",
+      "source": "TASHA 28",
+      "homebrew": false
+    },
+    {
+      "class": "Bard\n\nCollege of",
+      "name": "Devotion",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Bard\n\nCollege of",
+      "name": "Eloquence",
+      "source": "MOT 28, TASHA 29",
+      "homebrew": false
+    },
+    {
+      "class": "Bard\n\nCollege of",
+      "name": "Glamour",
+      "source": "XAN 14",
+      "homebrew": false
+    },
+    {
+      "class": "Bard\n\nCollege of",
+      "name": "Lore",
+      "source": "PHB 54",
+      "homebrew": false
+    },
+    {
+      "class": "Bard\n\nCollege of",
+      "name": "Swords",
+      "source": "XAN 15",
+      "homebrew": false
+    },
+    {
+      "class": "Bard\n\nCollege of",
+      "name": "Valor",
+      "source": "PHB 55",
+      "homebrew": false
+    },
+    {
+      "class": "Bard\n\nCollege of",
+      "name": "Whispers",
+      "source": "XAN 16",
+      "homebrew": false
+    },
+    {
+      "class": "Bard\n\nCollege of",
+      "name": "Wild Magic",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Arcana",
+      "source": "SCAG 125",
+      "homebrew": false
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Blade",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Blood",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Clarity",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Death",
+      "source": "DMG 96",
+      "homebrew": false
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Forge",
+      "source": "XAN 18",
+      "homebrew": false
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Grave",
+      "source": "XAN 19",
+      "homebrew": false
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Knowledge",
+      "source": "PHB 59",
+      "homebrew": false
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Life",
+      "source": "PHB 60",
+      "homebrew": false
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Light",
+      "source": "PHB 60",
+      "homebrew": false
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Nature",
+      "source": "PHB 61",
+      "homebrew": false
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Order",
+      "source": "GGR 25, TASHA 31",
+      "homebrew": false
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Peace",
+      "source": "TASHA 32",
+      "homebrew": false
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Tempest",
+      "source": "PHB 62",
+      "homebrew": false
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Trickery",
+      "source": "PHB 62",
+      "homebrew": false
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Twilight",
+      "source": "TASHA 34",
+      "homebrew": false
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "War",
+      "source": "PHB 63",
+      "homebrew": false
+    },
+    {
+      "class": "Druid\n\nCircle of",
+      "name": "Deep",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Druid\n\nCircle of",
+      "name": "Dreams",
+      "source": "XAN 22",
+      "homebrew": false
+    },
+    {
+      "class": "Druid\n\nCircle of",
+      "name": "Land",
+      "source": "PHB 68",
+      "homebrew": false
+    },
+    {
+      "class": "Druid\n\nCircle of",
+      "name": "Moon",
+      "source": "PHB 69",
+      "homebrew": false
+    },
+    {
+      "class": "Druid\n\nCircle of",
+      "name": "Shepherd",
+      "source": "XAN 23",
+      "homebrew": false
+    },
+    {
+      "class": "Druid\n\nCircle of",
+      "name": "Spores",
+      "source": "GGR 26, TASHA 36",
+      "homebrew": false
+    },
+    {
+      "class": "Druid\n\nCircle of",
+      "name": "Stars",
+      "source": "TASHA 38",
+      "homebrew": false
+    },
+    {
+      "class": "Druid\n\nCircle of",
+      "name": "Wildfire",
+      "source": "TASHA 39",
+      "homebrew": false
+    },
+    {
+      "class": "Druid\n\nCircle of",
+      "name": "Winter",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Arcane Archer",
+      "source": "XAN 28",
+      "homebrew": false
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Battle Master",
+      "source": "PHB 73",
+      "homebrew": false
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Beacon",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Cavalier",
+      "source": "XAN 30",
+      "homebrew": false
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Champion",
+      "source": "PHB 72",
+      "homebrew": false
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Combat Medic",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Echo Knight",
+      "source": "EGW 183",
+      "homebrew": false
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Eldritch Knight",
+      "source": "PHB 74",
+      "homebrew": false
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Gunslinger",
+      "source": "Unofficial",
+      "homebrew": true
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Knight",
+      "source": "UA: Fighter",
+      "homebrew": false
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Psi Warrior",
+      "source": "TASHA 42",
+      "homebrew": false
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Purple Dragon Knight (Banneret)",
+      "source": "SCAG 128",
+      "homebrew": false
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Rune Knight",
+      "source": "TASHA 44",
+      "homebrew": false
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Samurai",
+      "source": "XAN 31",
+      "homebrew": false
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Senjin",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Monk\n\nWay of the",
+      "name": "Astral Self",
+      "source": "TASHA 50",
+      "homebrew": false
+    },
+    {
+      "class": "Monk\n\nWay of the",
+      "name": "Drunken Master",
+      "source": "XAN 33",
+      "homebrew": false
+    },
+    {
+      "class": "Monk\n\nWay of the",
+      "name": "Four Elements",
+      "source": "PHB 80",
+      "homebrew": false
+    },
+    {
+      "class": "Monk\n\nWay of the",
+      "name": "Kensei",
+      "source": "XAN 34",
+      "homebrew": false
+    },
+    {
+      "class": "Monk\n\nWay of the",
+      "name": "Long Death",
+      "source": "SCAG 130",
+      "homebrew": false
+    },
+    {
+      "class": "Monk\n\nWay of the",
+      "name": "Mercy",
+      "source": "TASHA 49",
+      "homebrew": false
+    },
+    {
+      "class": "Monk\n\nWay of the",
+      "name": "Open Hand",
+      "source": "PHB 79",
+      "homebrew": false
+    },
+    {
+      "class": "Monk\n\nWay of the",
+      "name": "Orochi",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Monk\n\nWay of the",
+      "name": "Shadow",
+      "source": "PHB 80",
+      "homebrew": false
+    },
+    {
+      "class": "Monk\n\nWay of the",
+      "name": "Sun Soul",
+      "source": "XAN 35, SCAG 131",
+      "homebrew": false
+    },
+    {
+      "class": "Monk\n\nWay of the",
+      "name": "Wicked",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Monk\n\nWay of the",
+      "name": "Windwalker",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Ancients",
+      "source": "PHB 60",
+      "homebrew": false
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Conquest",
+      "source": "XAN 37",
+      "homebrew": false
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Crown",
+      "source": "SCAG 132",
+      "homebrew": false
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Devotion",
+      "source": "PHB 85",
+      "homebrew": false
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Glory",
+      "source": "MOT 29, TASHA 53",
+      "homebrew": false
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Oathbreaker",
+      "source": "DMG 97",
+      "homebrew": false
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Open Sea",
+      "source": "DBB, Unofficial",
+      "homebrew": true
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Redemption",
+      "source": "XAN 38",
+      "homebrew": false
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Shadows",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Silence",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Vengeance",
+      "source": "PHB 87",
+      "homebrew": false
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Virulence",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Watchers",
+      "source": "TASHA 54",
+      "homebrew": false
+    },
+    {
+      "class": "Ranger\n\nRanger Conclave",
+      "name": "Beast Master",
+      "source": "PHB 93, TASHA 56",
+      "homebrew": false
+    },
+    {
+      "class": "Ranger\n\nRanger Conclave",
+      "name": "Drakewarden",
+      "source": "FIZ 15",
+      "homebrew": false
+    },
+    {
+      "class": "Ranger\n\nRanger Conclave",
+      "name": "Fey Wanderer",
+      "source": "TASHA 58",
+      "homebrew": false
+    },
+    {
+      "class": "Ranger\n\nRanger Conclave",
+      "name": "Gloom Stalker",
+      "source": "XAN 41",
+      "homebrew": false
+    },
+    {
+      "class": "Ranger\n\nRanger Conclave",
+      "name": "Horizon Walker",
+      "source": "XAN 42",
+      "homebrew": false
+    },
+    {
+      "class": "Ranger\n\nRanger Conclave",
+      "name": "Hunter",
+      "source": "PHB 93, UA: Revised Ranger",
+      "homebrew": false
+    },
+    {
+      "class": "Ranger\n\nRanger Conclave",
+      "name": "Monster Slayer",
+      "source": "XAN 43",
+      "homebrew": false
+    },
+    {
+      "class": "Ranger\n\nRanger Conclave",
+      "name": "Nullifier",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Ranger\n\nRanger Conclave",
+      "name": "Revenant Huntsman",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Ranger\n\nRanger Conclave",
+      "name": "Swarmkeeper",
+      "source": "TASHA 59",
+      "homebrew": false
+    },
+    {
+      "class": "Rogue\n\nRogueish \nArchetype",
+      "name": "Arcane Trickster",
+      "source": "PHB 97",
+      "homebrew": false
+    },
+    {
+      "class": "Rogue\n\nRogueish \nArchetype",
+      "name": "Assassin",
+      "source": "PHB 97",
+      "homebrew": false
+    },
+    {
+      "class": "Rogue\n\nRogueish \nArchetype",
+      "name": "Inquisitive",
+      "source": "XAN 45",
+      "homebrew": false
+    },
+    {
+      "class": "Rogue\n\nRogueish \nArchetype",
+      "name": "Juggernaut",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Rogue\n\nRogueish \nArchetype",
+      "name": "Mastermind",
+      "source": "XAN 46, SCAG 135",
+      "homebrew": false
+    },
+    {
+      "class": "Rogue\n\nRogueish \nArchetype",
+      "name": "Phantom",
+      "source": "TASHA 62",
+      "homebrew": false
+    },
+    {
+      "class": "Rogue\n\nRogueish \nArchetype",
+      "name": "Scout",
+      "source": "XAN 47",
+      "homebrew": false
+    },
+    {
+      "class": "Rogue\n\nRogueish \nArchetype",
+      "name": "Soulknife",
+      "source": "TASHA 63",
+      "homebrew": false
+    },
+    {
+      "class": "Rogue\n\nRogueish \nArchetype",
+      "name": "Spellscourge",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Rogue\n\nRogueish \nArchetype",
+      "name": "Swashbuckler",
+      "source": "XAN 47, SCAG 135",
+      "homebrew": false
+    },
+    {
+      "class": "Rogue\n\nRogueish \nArchetype",
+      "name": "Thief",
+      "source": "PHB 97",
+      "homebrew": false
+    },
+    {
+      "class": "Rogue\n\nRogueish \nArchetype",
+      "name": "Witch Hunter",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Sorcerer\n\nSorcerous Origin",
+      "name": "Aberrant Mind",
+      "source": "TASHA 66",
+      "homebrew": false
+    },
+    {
+      "class": "Sorcerer\n\nSorcerous Origin",
+      "name": "Clockwork Soul",
+      "source": "TASHA 68",
+      "homebrew": false
+    },
+    {
+      "class": "Sorcerer\n\nSorcerous Origin",
+      "name": "Divine Soul",
+      "source": "XAN 50",
+      "homebrew": false
+    },
+    {
+      "class": "Sorcerer\n\nSorcerous Origin",
+      "name": "Draconic Bloodline",
+      "source": "PHB 102",
+      "homebrew": false
+    },
+    {
+      "class": "Sorcerer\n\nSorcerous Origin",
+      "name": "Solar",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Sorcerer\n\nSorcerous Origin",
+      "name": "Temporal Pulseweaver",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Sorcerer\n\nSorcerous Origin",
+      "name": "Shadow Magic",
+      "source": "XAN 50",
+      "homebrew": false
+    },
+    {
+      "class": "Sorcerer\n\nSorcerous Origin",
+      "name": "Storm Sorcery",
+      "source": "XAN 51, SCAG 137",
+      "homebrew": false
+    },
+    {
+      "class": "Sorcerer\n\nSorcerous Origin",
+      "name": "Wild Magic",
+      "source": "PHB 103",
+      "homebrew": false
+    },
+    {
+      "class": "Warlock\n\nOtherworldly \nPatron",
+      "name": "Archfey",
+      "source": "PHB 108",
+      "homebrew": false
+    },
+    {
+      "class": "Warlock\n\nOtherworldly \nPatron",
+      "name": "Celestial",
+      "source": "XAN 54",
+      "homebrew": false
+    },
+    {
+      "class": "Warlock\n\nOtherworldly \nPatron",
+      "name": "Fathomless",
+      "source": "TASHA 72",
+      "homebrew": false
+    },
+    {
+      "class": "Warlock\n\nOtherworldly \nPatron",
+      "name": "Fiend",
+      "source": "PHB 108",
+      "homebrew": false
+    },
+    {
+      "class": "Warlock\n\nOtherworldly \nPatron",
+      "name": "Genie",
+      "source": "TASHA 73",
+      "homebrew": false
+    },
+    {
+      "class": "Warlock\n\nOtherworldly \nPatron",
+      "name": "Electric Priest (INCOMPLETE)",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Warlock\n\nOtherworldly \nPatron",
+      "name": "Great Old One",
+      "source": "PHB 109",
+      "homebrew": false
+    },
+    {
+      "class": "Warlock\n\nOtherworldly \nPatron",
+      "name": "Hexblade",
+      "source": "XAN 55",
+      "homebrew": false
+    },
+    {
+      "class": "Warlock\n\nOtherworldly \nPatron",
+      "name": "Parasite",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Warlock\n\nOtherworldly \nPatron",
+      "name": "Phoenix",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Warlock\n\nOtherworldly \nPatron",
+      "name": "Undead",
+      "source": "VGR 30",
+      "homebrew": false
+    },
+    {
+      "class": "Warlock\n\nOtherworldly \nPatron",
+      "name": "Undying",
+      "source": "SCAG 139",
+      "homebrew": false
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "Abjuration",
+      "source": "PHB 115",
+      "homebrew": false
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "Bladesinging",
+      "source": "SCAG 141, TASHA 76",
+      "homebrew": false
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "Blight Witch",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "Chronurgist",
+      "source": "EGW 184",
+      "homebrew": false
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "Conjuration",
+      "source": "PHB 116",
+      "homebrew": false
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "Divination",
+      "source": "PHB 116",
+      "homebrew": false
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "Enchantment",
+      "source": "PHB 117",
+      "homebrew": false
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "Evocation",
+      "source": "PHB 117",
+      "homebrew": false
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "Graviturgist",
+      "source": "EGW 185",
+      "homebrew": false
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "Illusion",
+      "source": "PHB 118",
+      "homebrew": false
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "Necromancy",
+      "source": "PHB 118",
+      "homebrew": false
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "Order Of Scribes",
+      "source": "TASHA 77",
+      "homebrew": false
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "Runeweaver",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "Transmutation",
+      "source": "PHB 119",
+      "homebrew": false
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "War Magic",
+      "source": "XAN 59",
+      "homebrew": false
+    },
+    {
+      "class": "Heartbound\n\nAnatomy",
+      "name": "Inner Heart",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Heartbound\n\nAnatomy",
+      "name": "Pillarheart",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Heartbound\n\nAnatomy",
+      "name": "Unyielding Heart",
+      "source": "Homebrew",
+      "homebrew": true
+    }
+  ],
+  "homebrewSubclasses": [
+    {
+      "class": "Artificer\n\nSpecialisation",
+      "name": "Arcane Demolitionist",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Artificer\n\nSpecialisation",
+      "name": "Forgepriest",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Barbarian\n\nPath of the",
+      "name": "Deathseeker",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Barbarian\n\nPath of the",
+      "name": "Spectre",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Barbarian\n\nPath of the",
+      "name": "Veil",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Bard\n\nCollege of",
+      "name": "Devotion",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Bard\n\nCollege of",
+      "name": "Wild Magic",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Blade",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Blood",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Cleric\n\nDomain",
+      "name": "Clarity",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Druid\n\nCircle of",
+      "name": "Deep",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Druid\n\nCircle of",
+      "name": "Winter",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Beacon",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Combat Medic",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Gunslinger",
+      "source": "Unofficial",
+      "homebrew": true
+    },
+    {
+      "class": "Fighter\n\nMartial \nArchetype",
+      "name": "Senjin",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Monk\n\nWay of the",
+      "name": "Orochi",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Monk\n\nWay of the",
+      "name": "Wicked",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Monk\n\nWay of the",
+      "name": "Windwalker",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Open Sea",
+      "source": "DBB, Unofficial",
+      "homebrew": true
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Shadows",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Silence",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Paladin\n\nOath Of",
+      "name": "Virulence",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Ranger\n\nRanger Conclave",
+      "name": "Nullifier",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Ranger\n\nRanger Conclave",
+      "name": "Revenant Huntsman",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Rogue\n\nRogueish \nArchetype",
+      "name": "Juggernaut",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Rogue\n\nRogueish \nArchetype",
+      "name": "Spellscourge",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Rogue\n\nRogueish \nArchetype",
+      "name": "Witch Hunter",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Sorcerer\n\nSorcerous Origin",
+      "name": "Solar",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Sorcerer\n\nSorcerous Origin",
+      "name": "Temporal Pulseweaver",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Warlock\n\nOtherworldly \nPatron",
+      "name": "Electric Priest (INCOMPLETE)",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Warlock\n\nOtherworldly \nPatron",
+      "name": "Parasite",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Warlock\n\nOtherworldly \nPatron",
+      "name": "Phoenix",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "Blight Witch",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Wizard\n\nSchool of Magic",
+      "name": "Runeweaver",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Heartbound\n\nAnatomy",
+      "name": "Inner Heart",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Heartbound\n\nAnatomy",
+      "name": "Pillarheart",
+      "source": "Homebrew",
+      "homebrew": true
+    },
+    {
+      "class": "Heartbound\n\nAnatomy",
+      "name": "Unyielding Heart",
+      "source": "Homebrew",
+      "homebrew": true
+    }
+  ],
+  "classesAllow": [
+    "Artificer",
+    "Barbarian",
+    "Bard",
+    "Cleric",
+    "Druid",
+    "Fighter",
+    "Monk",
+    "Paladin",
+    "Ranger",
+    "Rogue",
+    "Sorcerer",
+    "Warlock",
+    "Wizard",
+    "Heartbound"
+  ],
+  "featsAllow": [
+    {
+      "name": "Actor",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Alert",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Athlete",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Charger",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Crossbow Expert",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Defensive Duelist",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Dual Wielder",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Dungeon Delver",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Durable",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Elemental Adept",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Grappler",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Great Weapon Master",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Healer",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Heavily Armored",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Heavy Armor Master",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Inspiring Leader",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Keen Mind",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Lightly Armored",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Linguist",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Lucky",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Mage Slayer",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Magic Initiate",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Medium Armor Master",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Mobile",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Moderately Armored",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Mounted Combatant",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Observant",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Polearm Master",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Resilient",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Ritual Caster",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Savage Attacker",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Sentinel",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Sharpshooter",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Shield Master",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Skilled",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Skulker",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Spell Sniper",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Tavern Brawler",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Tough",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "War Caster",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Weapon Master",
+      "source": "Player's Handbook"
+    },
+    {
+      "name": "Artificer Initiate",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "name": "Chef",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "name": "Crusher",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "name": "Eldritch Adept",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "name": "Fey Touched",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "name": "Fighting Initiate",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "name": "Gunner",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "name": "Metamagic Adept",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "name": "Piercer",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "name": "Poisoner",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "name": "Shadow Touched",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "name": "Skill Expert",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "name": "Slasher",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "name": "Telekinetic",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "name": "Telepathic",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "name": "Bountiful Luck",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "name": "Dragon Fear",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "name": "Dragon Hide",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "name": "Dwarven Fortitude",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "name": "Elven Accuracy",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "name": "Fade Away",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "name": "Fey Teleportation",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "name": "Flames of Phlegethos",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "name": "Infernal Constitution",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "name": "Orcish Fury",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "name": "Prodigy",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "name": "Second Chance",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "name": "Squat Nimbleness",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "name": "Wood Elf Magic",
+      "source": "Xanathar's Guide to Everything"
+    }
+  ]
+}

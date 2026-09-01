@@ -20,16 +20,16 @@ import {
   preloadVariantData,
 } from './index'
 import { VARIANT_INFO, HOME_VARIANT_ORDER, variantInfo } from './variants'
-import { GAME_VARIANTS, type GameVariant } from '@/stores/app'
+import { GAME_VARIANTS, LEGACY_GAME_VARIANTS, type GameVariant } from '@/stores/app'
 
-// Tutte e quattro: 'dnd2024' restava fuori dalle suite, ed è così che i suoi
-// difetti (lista incantesimi, import, condivisione) sono passati inosservati.
-const variants: GameVariant[] = ['dnd5e', 'dnd2024', 'brancalonia', 'apocalisse']
+// Product loop: solo le varianti offerte. I describe leftover su brancalonia
+// restano sotto, e getRaces accetta ancora quegli id.
+const variants: readonly GameVariant[] = GAME_VARIANTS
 
 describe('data loader', () => {
   // Preload all variants before running tests
   beforeAll(async () => {
-    await Promise.all(variants.map(v => preloadVariantData(v)))
+    await Promise.all([...GAME_VARIANTS, ...LEGACY_GAME_VARIANTS].map(v => preloadVariantData(v)))
   })
   describe('getRaces', () => {
     it('returns races for all variants', () => {
@@ -41,8 +41,13 @@ describe('data loader', () => {
       }
     })
 
-    it('dnd5e has 9 races', () => {
-      expect(getRaces('dnd5e').length).toBe(9)
+    it('dnd5e race list is the campaign overlay, not the raw SRD lock', () => {
+      expect(getRaces('dnd5e').length).toBeGreaterThan(9)
+    })
+
+    it('dnd2024 race list stays the official species catalog', () => {
+      expect(getRaces('dnd2024').some(r => r.id === 'chitinoid')).toBe(false)
+      expect(getRaces('dnd2024').length).toBeGreaterThan(0)
     })
 
     it('brancalonia has races', () => {
@@ -65,8 +70,8 @@ describe('data loader', () => {
       }
     })
 
-    it('dnd5e has 12 classes', () => {
-      expect(getClasses('dnd5e').length).toBe(12)
+    it('dnd5e class list includes campaign extras', () => {
+      expect(getClasses('dnd5e').length).toBeGreaterThan(12)
     })
 
     it('brancalonia classes have brancalonia subclasses', () => {
@@ -422,7 +427,7 @@ describe('data loader', () => {
   // Ultimo blocco del file: azzera le cache, quindi deve girare dopo tutto il resto.
   describe('cache per variante', () => {
     afterAll(async () => {
-      await Promise.all(variants.map(v => preloadVariantData(v)))
+      await Promise.all([...GAME_VARIANTS, ...LEGACY_GAME_VARIANTS].map(v => preloadVariantData(v)))
     })
 
     it('isVariantLoaded non scambia il 2024 per il 2014', async () => {

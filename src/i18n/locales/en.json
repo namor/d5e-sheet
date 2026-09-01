@@ -12,7 +12,7 @@
   },
   "home": {
     "welcome": "Welcome to Character Builder",
-    "description": "Create and manage your characters for D&D 5e, D&D 2024, Brancalonia and Apocalisse. Works entirely in your browser, no sign-up required and no data sent to any server.",
+    "description": "Create and manage your characters for D&D 5e (2014) and D&D 2024. Works entirely in your browser, no sign-up required and no data sent to any server.",
     "startButton": "Create a New Character",
     "randomButton": "Random",
     "randomDnd5e": "Random D&D 5e",
@@ -424,7 +424,7 @@
     },
     "meta": {
       "listTitle": "Pre-Made Characters | D&D Character Builder",
-      "listDescription": "Browse and download ready-to-play characters for D&D 5e, D&D 2024, Brancalonia, and Apocalisse. Free PDF sheets, JSON export, and more."
+      "listDescription": "Browse and download ready-to-play characters for D&D 5e and D&D 2024. Free PDF sheets, JSON export, and more."
     },
     "characters": {
       "ranger-elf-elara-nightwhisper": {
@@ -702,6 +702,11 @@
         "eyes": "Warm brown",
         "hair": "Curly chestnut",
         "skin": "Olive"
+      },
+      "cleric-elf-samira-al-nadim": {
+        "description": "Samira al-Nadim is a Level 6 Eladrin Cleric of the Clarity Domain: a sage who reads through veils and fights with a yklwa in scale mail.",
+        "bio": "An autumn Eladrin of twenty, Samira keeps a researcher's habits and a cleric's vows. Clarity taught her luminous insight, how to turn otherworldly creatures, and how to tear shapeshifters out of their disguises. She prepares command, cure wounds, guiding bolt, inflict wounds, locate object, spiritual weapon, warding bond, magic circle, revivify, and spirit guardians, and she carries Toll the Dead among her cantrips.",
+        "hair": "White"
       },
       "barbarian-morgant-ruggo-testagrossa": {
         "description": "Ruggo Testagrossa is a Level 4 Morgant Barbarian (Pagan) who towers over the taverns of Brancalonia, smashing tables and skulls with equal enthusiasm. This half-giant brawler roams the Bel Paese fueled by polenta, wild boar, and a temper as short as his patience for cold pasta.",
@@ -1223,5 +1228,28 @@
     "experiencePoints": "Experience Points",
     "proficiencies": "Saving throw and skill proficiencies",
     "proficienciesHint": "Class and background already grant some: add or remove whatever your sheet has on top of those."
+  },
+  "rest": {
+    "title": "Rest",
+    "hint": "Short rest: spend hit dice, recover Pact Magic and short-rest features. Long rest: all HP, half your hit dice (all of them in 2024), every spell slot and class feature. You need at least 1 HP to take a long rest.",
+    "hitDice": "Hit dice {remaining}/{total} ({die})",
+    "roll": "Roll",
+    "rollHint": "Optional d{die} result; leave empty to use the average.",
+    "spendHitDie": "Spend a hit die",
+    "shortRest": "Short rest",
+    "longRest": "Long rest",
+    "healed": "Regained {hp} HP.",
+    "noHitDice": "No hit dice left, or none to spend.",
+    "shortRestDone": "Short rest finished. Pact Magic and short-rest features recovered.",
+    "longRestDone": "Long rest finished.",
+    "longRestBlocked": "A long rest needs at least 1 hit point.",
+    "expendSlot": "Expend a level {level} slot, {remaining} of {max} remaining",
+    "expendPact": "Expend a Pact Magic slot, {remaining} of {max} remaining",
+    "classResources": "Class features",
+    "expendResource": "Use {name}, {remaining} of {max} remaining",
+    "usedResource": "Used {name}.",
+    "noUses": "{name}: no uses left.",
+    "secondWindHealed": "Second Wind: regained {hp} HP.",
+    "slotRecovery": "{name}: restored {levels} levels of spell slots."
   }
 }

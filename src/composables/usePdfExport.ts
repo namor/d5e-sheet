@@ -1,5 +1,4 @@
 import { ref } from 'vue'
-import { PDFDocument } from 'pdf-lib'
 import { useCharacterStore } from '@/stores/character'
 import { useAppStore } from '@/stores/app'
 import type { CharacterData } from '@/stores/character'
@@ -55,7 +54,10 @@ export function usePdfExport() {
       }
       const pdfUrl = `${base}pdf/${MODELLI[char.variant] ?? 'dnd-5e-sheet.pdf'}`
 
-      const pdfBytes = await fetch(pdfUrl).then(r => r.arrayBuffer())
+      const response = await fetch(pdfUrl)
+      if (!response.ok) throw new Error(`PDF template request failed (${response.status})`)
+      const pdfBytes = await response.arrayBuffer()
+      const { PDFDocument } = await import('pdf-lib')
       const pdfDoc = await PDFDocument.load(pdfBytes)
       const form = pdfDoc.getForm()
 

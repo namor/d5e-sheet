@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils'
 import { createI18n } from 'vue-i18n'
 import { setActivePinia, createPinia } from 'pinia'
 import HomeView from './HomeView.vue'
-import { useAppStore } from '@/stores/app'
+import { useAppStore, GAME_VARIANTS } from '@/stores/app'
 import { useCharacterStore } from '@/stores/character'
 import { preloadVariantData } from '@/data'
 
@@ -52,11 +52,13 @@ describe('home — ricopia una scheda', () => {
 
   it('ogni variante lo offre accanto a "Da Zero"', () => {
     const wrapper = mountHome()
-    const varianti = ['dnd5e', 'dnd2024', 'brancalonia', 'apocalisse']
-    for (const v of varianti) {
+    expect(wrapper.findAll('article')).toHaveLength(GAME_VARIANTS.length)
+    for (const v of GAME_VARIANTS) {
       expect(button(wrapper, v, 'home.copySheet'), v).toBeDefined()
       expect(button(wrapper, v, 'home.newFrom'), v).toBeDefined()
     }
+    expect(wrapper.text()).not.toContain('variant.brancalonia')
+    expect(wrapper.text()).not.toContain('variant.apocalisse')
   })
 
   it('apre il builder sulla variante scelta, in modalità trascrizione', async () => {
@@ -95,6 +97,19 @@ describe('home — ricopia una scheda', () => {
     await new Promise(r => setTimeout(r, 0))
 
     expect(app.transcribing).toBe(false)
+  })
+
+  it('carica le traduzioni dei termini solo quando ci sono schede salvate', async () => {
+    const chars = useCharacterStore()
+    chars.character.name = 'Ada'
+    chars.character.race = 'human'
+    chars.character.className = 'fighter'
+    chars.saveCharacter()
+
+    const wrapper = mountHome()
+    await vi.waitFor(() => {
+      expect(wrapper.text()).toContain('Human fighter Lv.1')
+    })
   })
 
   it('nemmeno un JSON importato lo è', async () => {

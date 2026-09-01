@@ -12,13 +12,19 @@ import { spellNamesIt } from '@/i18n/gameTerms'
  * Handbook. Restano senza testo integrale di proposito — vedi DATA-SOURCES.md.
  */
 const FUORI_SRD_2014 = ['blade-ward', '1-hex']
+/** SRD 5.1: in lista inglese, testo italiano ancora da importare dal compendio. */
+const SRD_2014_SENZA_IT = [
+  '1-animal-friendship', '1-find-familiar', '1-goodberry',
+  '2-branding-smite', '2-phantasmal-force', '3-feign-death',
+]
+const SENZA_TESTO_2014 = [...FUORI_SRD_2014, 'friends', 'thorn-whip', ...SRD_2014_SENZA_IT]
 
 const spells2024 = toDnd2024Spells(spells)
 
 /** Ogni caso di questo file gira due volte, una per edizione. */
 const EDIZIONI = [
-  { nome: '2014', testi: dnd5eSpellTextsIt, lista: spells, fuoriSrd: FUORI_SRD_2014 },
-  { nome: '2024', testi: dnd2024SpellTextsIt, lista: spells2024, fuoriSrd: [] as string[] },
+  { nome: '2014', testi: dnd5eSpellTextsIt, lista: spells, fuoriSrd: SENZA_TESTO_2014 },
+  { nome: '2024', testi: dnd2024SpellTextsIt, lista: spells2024, fuoriSrd: ['2-phantasmal-force', '3-feign-death'] },
 ] as const
 
 describe.each(EDIZIONI)('testo italiano degli incantesimi — $nome', ({ testi, lista, fuoriSrd }) => {
@@ -170,7 +176,7 @@ describe('forma dei record', () => {
     // generati: se cambiano, va aggiornata anche la documentazione.
     expect(Object.keys(dnd5eSpellTextsIt).length).toBe(315)
     expect(Object.keys(dnd2024SpellTextsIt).length).toBe(338)
-    expect(spells.length).toBe(317)
-    expect(spells2024.length).toBe(338)
+    expect(spells.length).toBe(325)
+    expect(spells2024.length).toBe(340)
   })
 })

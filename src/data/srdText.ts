@@ -90,9 +90,11 @@ export function testoPrivilegio(
 }
 
 /**
- * Il testo di un tratto razziale. Nei dati il tratto è un solo id, senza
- * descrizione: l'inglese, quando esiste, sta nelle mappe di Brancalonia e
- * Apocalisse, che i loro manuali descrivono in entrambe le lingue.
+ * Il testo di un tratto razziale. Nei dati il tratto è un solo id: l'inglese
+ * 2014 sta in `dnd5e/traits.ts` (SRD 5.1), il 2024 in `dnd2024/traits.ts`
+ * (SRD 5.2.1). Brancalonia e Apocalisse hanno mappe proprie in entrambe le
+ * lingue. L'SRD italiano non ha i corpi dei tratti, quindi in italiano lo
+ * stato è `soloInglese`.
  */
 export function testoTratto(
   variant: GameVariant,

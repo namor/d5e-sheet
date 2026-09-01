@@ -5,13 +5,15 @@ import { setActivePinia, createPinia } from 'pinia'
 import { useCharacterStore } from '@/stores/character'
 import type { GameVariant } from '@/stores/app'
 import { getClasses, preloadVariantData } from '@/data'
+import { translateGameTerm } from '@/i18n/gameTerms'
 import Step9Review from './Step9Review.vue'
+import messaggiEn from '@/i18n/locales/en.json'
 
 const i18n = createI18n({
   legacy: false,
   locale: 'it',
   fallbackLocale: 'it',
-  messages: { it: {} },
+  messages: { it: {}, en: messaggiEn },
   missingWarn: false,
   fallbackWarn: false,
 })
@@ -48,20 +50,21 @@ describe('Step9Review', () => {
    * la forma composta 'Matador (Mattatore)' in Brancalonia e Apocalisse —
    * mentre il selettore del passo 3 la mostrava già tradotta.
    */
-  it('mostra la sottoclasse in italiano, come il passo 3', () => {
-    const cases: [GameVariant, string, string, string, number][] = [
-      ['dnd5e', 'monk', 'open-hand', 'Via della Mano Aperta', 3],
-      ['dnd2024', 'wizard', 'evoker', 'Invocatore', 3],
-      ['brancalonia', 'ranger', 'mattatore', 'Mattatore', 3],
-      ['apocalisse', 'barbarian', 'path-of-the-horseman', 'Cammino del Martirio', 3],
+  it('mostra la sottoclasse in inglese sulla scheda', () => {
+    const cases: [GameVariant, string, string, number][] = [
+      ['dnd5e', 'monk', 'open-hand', 3],
+      ['dnd2024', 'wizard', 'evoker', 3],
+      ['brancalonia', 'ranger', 'mattatore', 3],
+      ['apocalisse', 'barbarian', 'path-of-the-horseman', 3],
     ]
-    for (const [variant, classId, subclassId, expected, level] of cases) {
+    for (const [variant, classId, subclassId, level] of cases) {
       setActivePinia(createPinia())
       const wrapper = mountReview(variant, classId, subclassId, level)
-      expect(wrapper.text(), `${variant}/${subclassId}`).toContain(expected)
-      // E niente più il dato grezzo dei file di gioco
       const raw = getClasses(variant).find(c => c.id === classId)!
         .subclasses.find(s => s.id === subclassId)!.name
+      const viaTerm = translateGameTerm(subclassId, 'en', 'subclass')
+      const expected = viaTerm !== subclassId ? viaTerm : raw.replace(/ \([^)]+\)$/, '')
+      expect(wrapper.text(), `${variant}/${subclassId}`).toContain(expected)
       if (raw !== expected) {
         expect(wrapper.text(), `${variant}/${subclassId}: nome grezzo`).not.toContain(raw)
       }
